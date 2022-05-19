@@ -1,7 +1,12 @@
 ## Getting Started
 
 To create a geoprocessing project on your local system:
-* Install [Node JS](https://nodejs.org/en/download/) version 16 or greater and the [NPM](https://www.npmjs.com/) package manager (these often come together).
+* Install [Node JS](https://nodejs.org/en/download/) >= v16.0.0
+  * nvm is great for this
+  * `node -v` to check version
+* Install [NPM](https://www.npmjs.com/) package manager >- v8.5.0.  The version that comes with node may not be recent enough.
+  * `npm --version` to check
+  * `npm install -g latest
 * Install [Docker Desktop](https://www.docker.com/products/docker-desktop)
 
 When you're ready to deploy your first project to the Amazon Cloud you will need to:

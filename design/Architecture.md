@@ -10,7 +10,7 @@ Geoprocessing projects consist of [geoprocessing](./docs/geoprocessing.md) or [p
 
 All the infrastructure pictured above is created for each geoprocessing project implementation. Resources are not shared in order to avoid issues of version mismatches and so that report authors can deploy to their own AWS account.
 
-[Original Architecture](Historical.md)
+[Original Architecture](design/Historical)
 
 ## Framework Limitations
 

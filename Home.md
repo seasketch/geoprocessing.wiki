@@ -2,7 +2,7 @@
 * [Getting Started](/GettingStarted.md)
 * [API Docs](https://seasketch.github.io/geoprocessing/api)
 * [UI Components](https://seasketch.github.io/geoprocessing/storybook)
-* [Architecture](/design/architecture.md)
+* [Architecture](/design/Architecture.md)
 * [Contributing](/Contributing.md)
 * [Publishing](/Publishing.md)
 

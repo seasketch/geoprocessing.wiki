@@ -28,6 +28,10 @@
   - [new system arch](#new-system-arch)
     - [docker errors](#docker-errors)
 
+# Overview
+
+![Architecture overview](https://user-images.githubusercontent.com/511063/79143180-a1f22980-7d71-11ea-8624-6aacb73b94f3.png)
+
 # Developer Experience
 
 As simple as possible, but no simpler should be the goal. This framework needs to enable developers to 

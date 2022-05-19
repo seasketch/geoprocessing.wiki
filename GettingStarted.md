@@ -1,6 +1,6 @@
 ## Getting Started
 
-To develop projects initially on your local system you will need to:
+To create a geoprocessing project on your local system:
 * Install [Node JS](https://nodejs.org/en/download/) version 16 or greater and the [NPM](https://www.npmjs.com/) package manager (these often come together).
 * Install [Docker Desktop](https://www.docker.com/products/docker-desktop)
 

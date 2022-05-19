@@ -2,9 +2,9 @@
 * [Getting Started](/GettingStarted.md)
 * [API Docs](https://seasketch.github.io/geoprocessing/api)
 * [UI Components](https://seasketch.github.io/geoprocessing/storybook)
-* [Architecture](/design/Architecture.md)
+* [Architecture](Architecture)
 * [Contributing](Contributing)
-* [Publishing](/Publishing.md)
+* [Publishing](Publishing)
 
 ## What is this framework for?
 

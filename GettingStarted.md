@@ -76,6 +76,13 @@ To implement the geoprocessing function, modify the template to incoporate new s
 
 ### Preparing data for geoprocessing
 
+Data is typically maintained on your local system, outside of the project repository, and then linked in as the `project/data/src` folder.
+
+Assuming you are in a terminal in your project folder:
+```
+ln -s /path/to/my/data data/src
+```
+
 Implementing geoprocessing for vector data typically will involve data encoded as GeoJSON for use with libraries such as [turf](https://turfjs.org/) and [martinez-polygon-clipping](https://github.com/w8r/martinez). The efficiency of functions is largely determined by how these data are represented. Here are a few important points to keep in mind when preparing data:
 
   * Lambda functions are limited to 3gb of memory, max

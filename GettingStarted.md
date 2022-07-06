@@ -16,12 +16,17 @@ When you're ready to deploy your first project to the Amazon Cloud you will need
 
 ## Creating a new project
 
-Use the init command to create a new project
+Use the init command to create a new project with the `latest` version published to npm
 ```sh
 npx @seasketch/geoprocessing init
 ```
 
-This will download the framework, prompt you for project metadata, and then prompt you for which templates you would like to install.  Templates are sets of ready-to-use geoprocessing functions and clients using pre-compiled datasets.  You can extend them, install them at a later time, or quickly remove them if unused.  Finally, your new codebase will be initialized.
+To install something other than the `latest` version published to NPM, provide the explicit version.  For example:
+```sh
+npx @seasketch/geoprocessing@0.15.1-beta.1 init 0.15.1-beta.1
+```
+
+This will download the framework, prompt you for project metadata, and then prompt you for which templates you would like to install.  Templates are sets of ready-to-use functions and clients.  You can extend them, install them at a later time, or quickly remove them if unused.  Once initialized, your project is ready to build and deploy.  Even without templates installed you can deploy your project and it will publish a `datasets` bucket ready to start publishing data into.
 
 Each geoprocessing project you create may contain multiple data preparation routines, functions, and  report clients. For the most part it makes sense to create one new geoprocessing project for each SeaSketch project.
 

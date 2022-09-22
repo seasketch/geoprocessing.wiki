@@ -108,16 +108,18 @@ Rundown of the various test commands.  These are really just shortcuts to runnin
 | test:scripts:local | run all tests in scripts folder | unit, e2e | yes | no |
 | test:scripts:local:matching | run all tests in scripts folder | unit, e2e | no | yes |
 
-For example a command to run a specific test or set of tests could be as follows:
+### Matching test
+
+For example a matching test command to run a specific test or set of tests could be as follows:
 ```
 npm run test:matching keyBy
-
 or
-
 npm run test:scripts:local:matching importVectorDatasource
+or with a regular expression
+npm run test:scripts:local:matching "/import*Datasource/"
 ```
 
-It will match on the name you give within the test() call so choose your name to be unique enough to select the tests you want
+See Jest docs for more info.  The command will match on the name you give within a test() call so choose your name to be unique enough to select the tests you want.  Note that matching tests are run one at a time in order (aka `runInBand` for Jest) so that you get consistent output that you can debug
 
 ## Local web server
 

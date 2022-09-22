@@ -29,7 +29,7 @@ cd geoprocessing
 npm install
 ```
 
-You should now be able to run unit tests for all packages
+You should now be able to run tests for all packages
 ```sh
 npm run test
 ```
@@ -67,6 +67,70 @@ CLI - from packages/geoprocessing folder
 * `npm run prepare` - compile core Typescript library and scripts using `tsc`.  Also runs automatically on initial install and publish
 * `npm run watch` - build core library and watch for changes
 * `npm run watch:scripts` - build scripts only and watch for changes
+
+## Testing
+
+Within the geoprocessing package, there are numerous test commands that run different groups of tests.  Some of these test commands start an accompanying web server on port 8080 automatically, and some require that you do that on your own before running the test command.
+
+Test groups:
+* `unit`: bite size tests for a specific function or small component of the system.
+* `e2e`: end-to-end tests that test larger parts of the system. May make network calls, make system calls, or expect a web server on a specific port.  These tests may take longer, or only run locally, and therefore are often excluded by a test command, or not run in CI.  Be aware of this and have a regiment of running e2e tests.
+* `smoke`: tests that make sure a functions/components main functionality is working (e.g. reference to hardware that doesn't smoke when you turn it on).  The core geoprocessing library doesn't really have tests with this group name but it could, opting to just call them unit tests, but in project-space, every geoprocessing function has an accompanying smoke test, and suite of sketches for running against to verify successful output.
+
+To assign a test file to a specific group, add the following comment to the header of your test file.  Jest will only run the test if the `unit` group is included in the test run (by default all groups will be included unless you specifically whitelist or blacklist
+
+```
+/**
+ * @group unit
+ */
+```
+
+If your test file has dependencies (like Geoblaze for example) that requires a full node environment and all of its base modules to operate (Jest by default I think uses a lighter weight environment that runs faster?), then you need at add a directive for that in your test file.  For example:
+
+```
+/**
+ * @jest-environment node
+ * @group e2e
+ */
+```
+
+Rundown of the various test commands.  These are really just shortcuts to running jest commands.
+
+| command | description | test groups run | auto-starts web server | accepts matcher string/regex |
+|---|---|---|---|---|
+| test | run unit tests.  Used by Github CI | unit | no | no |
+| test:matching | run unit tests | unit | no | yes |
+| test:e2e | run e2e tests | e2e | yes | no |
+| test:local | run all tests | unit, e2e | yes | no |
+| test:scripts | run unit tests in scripts folder | unit | no | no |
+| test:scripts:matching | run unit tests in scripts folder | unit | no | yes |
+| test:scripts:e2e | run e2e tests | e2e | yes | no |
+| test:scripts:local | run all tests in scripts folder | unit, e2e | yes | no |
+| test:scripts:local:matching | run all tests in scripts folder | unit, e2e | no | yes |
+
+For example a command to run a specific test or set of tests could be as follows:
+```
+npm run test:matching keyBy
+
+or
+
+npm run test:scripts:local:matching importVectorDatasource
+```
+
+It will match on the name you give within the test() call so choose your name to be unique enough to select the tests you want
+
+## Local web server
+
+A local web server is used to serve test data on port 8080 within many e2e tests.  Test commands will only auto-start a web server if it includes the e2e group and isn't a matcher command.  If you want to run a matcher command that runs e2e tests, then you'll need to start your own web server using the following command:
+```
+npm run start-data
+```
+
+Be aware that geoprocessing projects also have a start-data command and they all use 8080 by default, but fallback to another port if 8080 isn't available without telling you.  e2e tests will expect to find data on 8080, so your tests may unexpectedly fail with network connection errors, or seemingly more vague errors about "block size" for a Cloud-optimized Geotiff. Just make sure you have a web server started and that you aren't running more than one.  Check other vscode windows for shells running start-data and kill them.
+
+If you use the VSCode launcher to debug tests you will also need to manually start a web server as it will not auto-start them.  Again look for connection or block size errors as a clue.
+
+You can alway open a browser and navigate to `http://127.0.0.1:8080` and see if you get back a file directory with the files you expect!
 
 ## Debugging
 

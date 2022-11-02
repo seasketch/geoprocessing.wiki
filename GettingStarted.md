@@ -3,11 +3,14 @@
 To create a geoprocessing project on your local system:
 * Install [Node JS](https://nodejs.org/en/download/) >= v16.0.0
   * nvm is great for this
-  * `node -v` to check version
+  * Then open your Terminal app of choice and run `node -v` to check version
 * Install [NPM](https://www.npmjs.com/) package manager >- v8.5.0.  The version that comes with node may not be recent enough.
   * `npm --version` to check
   * `npm install -g latest`
 * Install [Docker Desktop](https://www.docker.com/products/docker-desktop)
+* Install OGR/GDAL
+  * If on Mac, installing [Homebrew](https://docs.brew.sh/Installation) and then running `brew install gdal` Mac is probably the easiest
+  * Run `gdalinfo` in your Terminal to verify it works.
 
 When you're ready to deploy your first project to the Amazon Cloud you will need to:
 * Create an Amazon [AWS account] such that you can login and access the main AWS Console page (https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/).  You will find there is a fairly generous [free tier](https://aws.amazon.com/free)

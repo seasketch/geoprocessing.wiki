@@ -97,7 +97,7 @@ VSCode will re-open and you should see all your project files in the left hand f
 ToDo:
 * Explore project config (default datasources, metrics, objective)
 
-## Commit Initial Code To Github
+# Commit Initial Code To Github
 
 Before we go any further, let's establish a safe place to keep your code.
 
@@ -120,23 +120,7 @@ You should eventually see your code commit proceed in the VSCode terminal.  You 
 
 After this point, you can continue using git commands right in the terminal to stage code changes and commit them, or you can use VSCode's [built-in git support](https://code.visualstudio.com/docs/sourcecontrol/overview).
 
-## Bringing in your data
-
-## Importing a Datasource
-
-## Publishing a Datasource
-
-## Creating a preprocessing function
-
-ToDo: using global eez and land datasources
-
-## Creating a geoprocessing function
-
-Geoprocessing projects have a number of npm scripts available. Run `npm run create:function`, and choose "Geoprocessing" for the function type. After following the prompts a template function implementation and unit test file will appear under `src/functions`, as well as a new entry in `geoprocessing.json`. Run `npm test` to run these new unit tests against your examples and verify the initialization of the project if you'd like.
-
-To implement the geoprocessing function, modify the template to incoporate new spatial operations or data. The framework expects your function to accept a Sketch or Sketch Collection (GeoJSON will certain required properties), and it can return any json-serializable object. It can be very helpful to implement a Typescript interface definition to help debug your function and aid the development of the report client ui, and the template includes such a definition to start with.
-
-### Preparing data for geoprocessing
+# Preparing Data For Geoprocessing
 
 Data is typically maintained on your local system, outside of the project repository, and then linked in as the `project/data/src` folder.
 
@@ -154,7 +138,7 @@ Implementing geoprocessing for vector data typically will involve data encoded a
 
 Projects start with a location under `data/` designed to facilitate workflows to turn raw data into efficient encodings for use with lambda functions. It includes a Dockerfile and docker-compose setup with a PostGIS database and OGR/GDAL tools that can run data prep tasks without dependence on the configuration of the author's desktop machine. More details on this setup can be found in the [data/README.md](https://github.com/seasketch/geoprocessing/blob/master/packages/geoprocessing/templates/project/data/README.md) file.
 
-#### Packaging data with lambda vs serving over the network
+## Packaging data with lambda vs serving over the network
 
 For small datasets there's no need to complicate deployment. GeoJSON encodings of these data can be directly imported as a module and the framework will bundle these data into the lambda javascript code using webpack.
 
@@ -168,7 +152,21 @@ The solution for large datasets is to subdivide them into reasonably sized chunk
 
 ![subdivision process](https://user-images.githubusercontent.com/511063/79161015-a0375e80-7d8f-11ea-87a9-0658777f2f90.jpg)
 
-### Running unit tests
+# Importing a Datasource
+
+# Publishing a Datasource
+
+# Creating A Preprocessing Function
+
+ToDo: using global eez and land datasources
+
+# Creating A Geoprocessing Function
+
+Geoprocessing projects have a number of npm scripts available. Run `npm run create:function`, and choose "Geoprocessing" for the function type. After following the prompts a template function implementation and unit test file will appear under `src/functions`, as well as a new entry in `geoprocessing.json`. Run `npm test` to run these new unit tests against your examples and verify the initialization of the project if you'd like.
+
+To implement the geoprocessing function, modify the template to incoporate new spatial operations or data. The framework expects your function to accept a Sketch or Sketch Collection (GeoJSON will certain required properties), and it can return any json-serializable object. It can be very helpful to implement a Typescript interface definition to help debug your function and aid the development of the report client ui, and the template includes such a definition to start with.
+
+## Running unit tests
 
 When generating geoprocessing function templates using npm scripts, two test files will also be created (e.g. `functions/myFunctionSmoke.test.ts` and `functions/myFunctionUnit.test.ts` ). The smoke tests have 2 objectives: make sure your function exists and write out the results of the runs with the example sketches. The unit tests execute the functions and can be used to test correct output values. All unit tests can be run using `npm test`. This template by default will run your function against all sketches in `examples/sketches` and save the output to `examples/output`, which will be used when debugging the geoprocessing clients. 
 
@@ -183,11 +181,11 @@ You can also run a target test by using the -t option, for example, running just
 npm test -- -t=areaTest #run target test 'areaTest'
 ```
 
-### Debugging unit tests
+## Debugging unit tests
 
 Each project you create includes a debug launcher which is useful for debugging your function.  With the geoprocessing repo checked out and open in VSCode, just add a breakpoint or a `debugger` call in one of your tests or in one of your functions, click the `Debug` menu in the left toolbar (picture of a bug) and select the appropriate package.  The debugger should break at the appropriate place.
 
-### Creating a geoprocessing client
+## Creating a geoprocessing client
 
 Client report UI's are React components that run in iframes within SeaSketch. To generate a new report, run `npm run create:client`. This will create a template under `src/clients/` along with a simple unit test and entry in `geoprocessing.json`. 
 

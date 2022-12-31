@@ -21,6 +21,7 @@ Your system will interact with a number of building blocks when creating a geopr
   * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.  May ask you to first install XCode developer tools as well which is available through the App Store or follow the instructions provided when you try to install nvm.
   * Then open your Terminal app of choice and run `node -v` to check your node version
 * Install [VS Code](https://code.visualstudio.com)
+  * ToDo - Install recommended extensions
 * Setup Amazon Web Services
 
 #### Windows
@@ -32,6 +33,7 @@ For Windows, almost everything runs in a Ubuntu Docker container running on top 
 * Install [Java runtime](https://stackoverflow.com/questions/63866813/what-is-the-proper-way-of-using-jdk-on-wsl2-on-windows-10) in Ubuntu (required by AWS CDK library)
 * Install [Git in Ubuntu and Windows](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git)
 * Install [VS Code](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode) in Windows and setup with WSL2.
+  * ToDo - Install recommended extensions
 * Install [Node JS](https://nodejs.org/en/download/) >= v16.0.0 in Ubuntu
   * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.  May require installing XCode developer tool
   * Then open your Terminal app of choice and run `node -v` to check version

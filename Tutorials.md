@@ -1,24 +1,37 @@
-## Getting Started
+## Tutorials
 
-The building blocks of using the geoprocessing library include Github, NodeJS, VSCode, Docker Desktop, and Amazon Web Service (AWS).
+These tutorials walk through creating and managing a `geoprocessing` project from start to finish.  The [fsm-reports](https://github.com/seasketch/fsm-reports) code repository is an example of a fully established project.
 
-### MacOS
+### System Setup
 
+Your system will interact with a number of building blocks when creating a geoprocessing project. The main building blocks include:
+* [Github](https://github.com/seasketch/geoprocessing) - hosts the `geoprocessing` code repository.  It's also the recommended place to host your geoprocessing project.
+* [NPM](https://www.npmjs.com/package/@seasketch/geoprocessing) - the Node Package Manager or NPM, hosts the `geoprocessing` Javascript package and allows it to be installed on your computer. It consists of an online repository for hosting Javascript packages, and a client library that is bundled with NodeJS on your local computer.
+* [NodeJS](https://nodejs.org/en/) - an open source, cross-platform Javascript environment that allows Javascript code to be run on your computer.  The `geoprocessing` framework is written almost entirely in Typescript, which is converted to Javascript.  Every time you run a geoprocessing command, NodeJS is what is used behind the scenes to execute it.
+* [Docker hub](https://hub.docker.com/repository/docker/seasketch) - Docker Hub is a container image registry.  Container images are lightweight, standalone, executable packages of software that include everything needed to be self-sufficient: code, runtime, system tools, system libraries and settings.  Docker Hub publishes the `geoprocessing` docker container images including `geoprocessing-workspace` and `geoprocessing-db`, which together provide a full suite of geospatial software needed by the geoprocessing framework, and that you can use for working with and publishing your geospatial data.
+* [Docker Desktop](https://www.docker.com/products/docker-desktop/) - software used to create and run instances of the `geoprocessing` container images on the users computer.  For Windows users, it also provides a way to install and run the geoprocessing framework within the Windows Subsystem for Linux (WSL).
+* [VS Code](https://code.visualstudio.com/) - provides an integrated development environment (IDE) for managing a geoprocessing project including code editing, command-line terminal, Github integration, and more.
+* [Amazon Web Service (AWS)](https://aws.amazon.com/what-is-aws/) - AWS is the cloud service provider that ultimately hosts your geoprocessing project and integrates with a SeaSketch project to run reports on demand.  It provisions the necessary storage, compute and database infrastructure automatically using [CDK](https://aws.amazon.com/cdk/).
+
+#### MacOS
+
+* Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) for either Apple chip or Intel chip as appropriate to your system and make sure it's running.
+  * If you don't know which you have, click the apple icon in the top left and select `About This Mac` and look for `Processor`
 * Install [Node JS](https://nodejs.org/en/download/) >= v16.0.0
-  * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.  May require installing XCode developer tool
-  * Then open your Terminal app of choice and run `node -v` to check version
+  * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.  May ask you to first install XCode developer tools as well which is available through the App Store or follow the instructions provided when you try to install nvm.
+  * Then open your Terminal app of choice and run `node -v` to check your node version
+* Install [VS Code](https://code.visualstudio.com)
+* Setup Amazon Web Services
 
-### Windows
+#### Windows
 
-The geoprocessing library is not tested to run directly in a Windows environment so the best way to develop a geoprocessing project on Windows is to do almost all your work in a Ubuntu Docker container running on top of the Windows Subsystem for Linux (WSL2).  Docker Desktop and VSCode both know how to hook in and work seamlessly with WSL2.
+For Windows, almost everything runs in a Ubuntu Docker container running on top of the Windows Subsystem for Linux (WSL2).  Docker Desktop and VSCode both know how to hook in and work seamlessly with WSL2.  A second `geoprocessing-workspace` Docker container is used 
 
-Install the building blocks:
 * Install [WSL2 with Ubuntu distribution](https://learn.microsoft.com/en-us/windows/wsl/install)
 * Install [Docker Desktop with WSL2 support](https://docs.docker.com/desktop/windows/wsl/) and make sure it's running
 * Install [Java runtime](https://stackoverflow.com/questions/63866813/what-is-the-proper-way-of-using-jdk-on-wsl2-on-windows-10) in Ubuntu (required by AWS CDK library)
 * Install [Git in Ubuntu and Windows](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git)
-* Install [awscli for Windows](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) and [link into Ubuntu system](https://stackoverflow.com/questions/52238512/how-to-access-aws-config-file-from-wsl-windows-subsystem-for-linux/53083079#53083079)
-* Install [VSCode and setup with WSL2](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode).
+* Install [VS Code and setup with WSL2](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode).
 * Install [Node JS](https://nodejs.org/en/download/) >= v16.0.0
   * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.  May require installing XCode developer tool
   * Then open your Terminal app of choice and run `node -v` to check version
@@ -26,19 +39,18 @@ Install the building blocks:
   * `npm --version` to check
   * `npm install -g latest`
 
-Setup git repository and VSCode workspace setup:
-* Create a Github repository for your geoprocessing project (e.g. `my-site-reports`) or go to an existing Github repo and copy the url to clone it
+### Creating a New Geoprocessing Project
+
+As an example, assume you are developing reports for the country of `Bermuda`.  
+
+* Create a new Github repository called `bermuda-reports` (change to your own name as appropriate) 
 * Run `Ubuntu on Windows` to open a Ubuntu shell.
 * Decide where you want to put your source code and navigate there, e.g. `mkdir src && cd src`
 * Clone your new repository - `git clone [your repository url]`.
   * This is where your git credentials need to be already setup in windows and linked properly.
 * `cd [your git project folder]`
 * `code .` (start VSCode GUI with this folder as workspace)
-* Open a terminal in VSCode with `Ctrl-J`
-
-Now follow the instructions below to create a new project or simply `npm install` if it's an existing project
-
-## Creating a new project
+* Open a terminal in VSCode with `Ctrl-J`.  It should put you in the root directory of your github repository
 
 Use the init command to create a new project with the `latest` version published to npm
 ```sh
@@ -50,23 +62,17 @@ To install something other than the `latest` version published to NPM, provide t
 npx @seasketch/geoprocessing@0.15.1-beta.1 init 0.15.1-beta.1
 ```
 
-This will download the framework, prompt you for project metadata, and then prompt you for which templates you would like to install.  Templates are sets of ready-to-use functions and clients.  You can extend them, install them at a later time, or quickly remove them if unused.  Once initialized, your project is ready to build and deploy.  Even without templates installed you can deploy your project and it will publish a `datasets` bucket ready to start publishing data into.
+`init` will download the framework, prompt you for project metadata, and then prompt you for which templates you would like to install.
 
-Each geoprocessing project you create may contain multiple data preparation routines, functions, and  report clients. For the most part it makes sense to create one new geoprocessing project for each SeaSketch project.
+#### Project metadata
 
-## Deploying a project
+`bounding box`
 
-When you're ready to deploy your first project to the Amazon Cloud you will need to:
-* Create an Amazon [AWS account] such that you can login and access the main AWS Console page (https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/).  You will find there is a fairly generous [free tier](https://aws.amazon.com/free)
-* Create an AWS IAM [admin account](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html).  This is what you will use to manage projects.
-* Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html)) a new or default profile with your admin credentials in your shell environment
+#### Templates
 
+Templates are bite-sized bundles that can be installed into your project to get you going quickly.  Depending on their purpose they may include data prep scripts, geoprocessing functions, and report clients.
 
-## Templates
-
-Templates are bite-sized bundles that can be installed into your project to get you going quickly.  Dependening on their purpose they may include data prep scripts, geoprocessing functions, and report clients.
-
-After creating your project you can add templates at any time by running:
+Choose the templates you would like to install during `init` or you can add them later at any time by running:
 ```sh
 geoprocessing add:template
 ```
@@ -78,6 +84,18 @@ Available templates include:
 * [`gp-clip-bbox`](packages/gp-clip-bbox/README.md)
 * [`gp-clip-ocean`](packages/gp-clip-ocean/README.md)
 * [`gp-raster-stats`](packages/gp-raster-stats/README.md)
+
+#### Initial Deployment
+
+Right away you will want to deploy your project in order to establish a data bucket for publishing your data to.
+
+```
+npm run build
+npm run deploy
+```
+#### Importing a Datasource
+
+#### Publishing a Datasource
 
 ## Upgrading
 
@@ -143,10 +161,6 @@ The solution for large datasets is to subdivide them into reasonably sized chunk
 
 ![subdivision process](https://user-images.githubusercontent.com/511063/79161015-a0375e80-7d8f-11ea-87a9-0658777f2f90.jpg)
 
-#### Deploying raster data for use in reports
-
-Most raster datasets will require separate processing and uploading to s3 for use within geoprocessing functions. Rasters should be converted to cloud optimized geotiffs (COGs) that can be retrieved in an efficient manner from cloud storage. Converting a geotif to a COG can be done by using gdal libraries. An example of this process can be [found here](https://github.com/mcclintock-lab/bermuda-next-reports/blob/master/data/prep_bathymetry_raster_data.sh). (NOTE: the raster functionality uses the geoblaze.js library, which does not currently support COGs, so the full raster will be downloaded for processing. Running the COG conversion is still useful, though, for when COGs are fully supported in the code). 
-
 ### Running unit tests
 
 When generating geoprocessing function templates using npm scripts, two test files will also be created (e.g. `functions/myFunctionSmoke.test.ts` and `functions/myFunctionUnit.test.ts` ). The smoke tests have 2 objectives: make sure your function exists and write out the results of the runs with the example sketches. The unit tests execute the functions and can be used to test correct output values. All unit tests can be run using `npm test`. This template by default will run your function against all sketches in `examples/sketches` and save the output to `examples/output`, which will be used when debugging the geoprocessing clients. 
@@ -166,21 +180,30 @@ npm test -- -t=areaTest #run target test 'areaTest'
 
 Each project you create includes a debug launcher which is useful for debugging your function.  With the geoprocessing repo checked out and open in VSCode, just add a breakpoint or a `debugger` call in one of your tests or in one of your functions, click the `Debug` menu in the left toolbar (picture of a bug) and select the appropriate package.  The debugger should break at the appropriate place.
 
-#### More resources
-
-  * [Preprocessing functions (TODO:)]()
-
-## Creating a geoprocessing client
+### Creating a geoprocessing client
 
 Client report UI's are React components that run in iframes within SeaSketch. To generate a new report, run `npm run create:client`. This will create a template under `src/clients/` along with a simple unit test and entry in `geoprocessing.json`. 
 
 The framework uses [Storybook](https://storybook.js.org/) to provide a environment to test your client using the results of your geoprocessing functions run on `examples/sketches`. To start, run `npm run storybook`. Be sure to run `npm test` to generate or update test outputs before using the storybook.
 
-## Deployment
+### Deployment
+
+### Cloud Setup
+
+This isn't needed until you are ready to deploy your project on Amazon's servers and integrate it with a SeaSketch project.
+
+* Create an Amazon [AWS account] such that you can login and access the main AWS Console page (https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/).  You will find there is a fairly generous [free tier](https://aws.amazon.com/free)
+* Create an AWS IAM [admin account](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html).  This is what you will use to manage projects.
+
+#### MacOS
+* Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) it with your IAM account credentials.
+
+#### Windows
+* Install [awscli for Windows](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html). This should establish a new or default AWS profile with admin credentials and configure it for use with your Windows shell environment.  You will then link [into Ubuntu system](https://stackoverflow.com/questions/52238512/how-to-access-aws-config-file-from-wsl-windows-subsystem-for-linux/53083079#53083079)
 
 ```bash
-npm run build # first create lambda and client bundles
-AWS_PROFILE=my-profile npm run deploy # deploy using aws credentials
+npm run build
+npm run deploy
 ```
 
 After running deploy the service metadata endpoint will be shown. This can be referenced when linking to SeaSketch.

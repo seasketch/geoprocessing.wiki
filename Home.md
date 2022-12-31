@@ -1,5 +1,5 @@
 # Links
-* [Tutorials](GettingStarted)
+* [Tutorials](Tutorials)
 * [API Docs](https://seasketch.github.io/geoprocessing/api)
 * [UI Components](https://seasketch.github.io/geoprocessing/storybook)
 * [Architecture](Architecture)

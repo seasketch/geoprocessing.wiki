@@ -31,8 +31,8 @@ For Windows, almost everything runs in a Ubuntu Docker container running on top 
 * Install [Docker Desktop with WSL2 support](https://docs.docker.com/desktop/windows/wsl/) and make sure it's running
 * Install [Java runtime](https://stackoverflow.com/questions/63866813/what-is-the-proper-way-of-using-jdk-on-wsl2-on-windows-10) in Ubuntu (required by AWS CDK library)
 * Install [Git in Ubuntu and Windows](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git)
-* Install [VS Code and setup with WSL2](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode).
-* Install [Node JS](https://nodejs.org/en/download/) >= v16.0.0
+* Install [VS Code](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode) in Windows and setup with WSL2.
+* Install [Node JS](https://nodejs.org/en/download/) >= v16.0.0 in Ubuntu
   * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.  May require installing XCode developer tool
   * Then open your Terminal app of choice and run `node -v` to check version
 * Install [NPM](https://www.npmjs.com/) package manager >= v8.5.0 after installing node.  The version that comes with node may not be recent enough.
@@ -46,12 +46,13 @@ At this point your system is ready for you to `create a new project`, or `setup 
 As an example, assume you are developing reports for the country of `Bermuda`.  
 
 * Create a new Github repository called `bermuda-reports` (change to your own name as appropriate) 
-* Run `Ubuntu on Windows` to open a Ubuntu shell.
+* MacOS - open a `Terminal`.  It should open in your home directory.
+* Windows - Run `Ubuntu on Windows` to open a Ubuntu shell.  It should open in your Linux home directory
 * Decide where you want to put your source code and navigate there, e.g. `mkdir src && cd src`
 * Clone your new repository - `git clone [your repository url]`.
-  * This is where your git credentials need to be already setup in windows and linked properly.
+  * It may ask you for your Github username and password.
 * `cd [your git project folder]`
-* `code .` (start VSCode GUI with this folder as workspace)
+* Type `code .` (start VSCode GUI with this folder as workspace)
 * Open a terminal in VSCode with `Ctrl-J`.  It should put you in the root directory of your github repository
 
 Use the init command to create a new project with the `latest` version published to npm
@@ -86,6 +87,8 @@ Available templates include:
 * [`gp-clip-bbox`](packages/gp-clip-bbox/README.md)
 * [`gp-clip-ocean`](packages/gp-clip-ocean/README.md)
 * [`gp-raster-stats`](packages/gp-raster-stats/README.md)
+
+#### Commit Initial Code To Github
 
 #### Initial Deployment
 

@@ -39,6 +39,8 @@ For Windows, almost everything runs in a Ubuntu Docker container running on top 
   * `npm --version` to check
   * `npm install -g latest`
 
+At this point your system is ready for you to `create a new project`, or `setup an existing project`
+
 ### Creating a New Geoprocessing Project
 
 As an example, assume you are developing reports for the country of `Bermuda`.  

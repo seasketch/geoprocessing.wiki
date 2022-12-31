@@ -1,21 +1,42 @@
 ## Getting Started
 
-To create a geoprocessing project on your local system:
+The building blocks of using the geoprocessing library include Github, NodeJS, VSCode, Docker Desktop, and Amazon Web Service (AWS).
+
+### MacOS
+
 * Install [Node JS](https://nodejs.org/en/download/) >= v16.0.0
-  * nvm is great for this
+  * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.  May require installing XCode developer tool
   * Then open your Terminal app of choice and run `node -v` to check version
-* Install [NPM](https://www.npmjs.com/) package manager >- v8.5.0.  The version that comes with node may not be recent enough.
+
+### Windows
+
+The geoprocessing library is not tested to run directly in a Windows environment so the best way to develop a geoprocessing project on Windows is to do almost all your work in a Ubuntu Docker container running on top of the Windows Subsystem for Linux (WSL2).  Docker Desktop and VSCode both know how to hook in and work seamlessly with WSL2.
+
+Install the building blocks:
+* Install [WSL2 with Ubuntu distribution](https://learn.microsoft.com/en-us/windows/wsl/install)
+* Install [Docker Desktop with WSL2 support](https://docs.docker.com/desktop/windows/wsl/) and make sure it's running
+* Install [Java runtime](https://stackoverflow.com/questions/63866813/what-is-the-proper-way-of-using-jdk-on-wsl2-on-windows-10) in Ubuntu (required by AWS CDK library)
+* Install [Git in Ubuntu and Windows](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git)
+* Install [awscli for Windows](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) and [link into Ubuntu system](https://stackoverflow.com/questions/52238512/how-to-access-aws-config-file-from-wsl-windows-subsystem-for-linux/53083079#53083079)
+* Install [VSCode and setup with WSL2](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode).
+* Install [Node JS](https://nodejs.org/en/download/) >= v16.0.0
+  * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.  May require installing XCode developer tool
+  * Then open your Terminal app of choice and run `node -v` to check version
+* Install [NPM](https://www.npmjs.com/) package manager >= v8.5.0 after installing node.  The version that comes with node may not be recent enough.
   * `npm --version` to check
   * `npm install -g latest`
-* Install [Docker Desktop](https://www.docker.com/products/docker-desktop)
-* Install OGR/GDAL
-  * If on Mac, installing [Homebrew](https://docs.brew.sh/Installation) and then running `brew install gdal` Mac is probably the easiest
-  * Run `gdalinfo` in your Terminal to verify it works.
 
-When you're ready to deploy your first project to the Amazon Cloud you will need to:
-* Create an Amazon [AWS account] such that you can login and access the main AWS Console page (https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/).  You will find there is a fairly generous [free tier](https://aws.amazon.com/free)
-* Create an AWS IAM [admin account](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html).  This is what you will use to manage projects.
-* Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html)) a new or default profile with your admin credentials in your shell environment
+Setup git repository and VSCode workspace setup:
+* Create a Github repository for your geoprocessing project (e.g. `my-site-reports`) or go to an existing Github repo and copy the url to clone it
+* Run `Ubuntu on Windows` to open a Ubuntu shell.
+* Decide where you want to put your source code and navigate there, e.g. `mkdir src && cd src`
+* Clone your new repository - `git clone [your repository url]`.
+  * This is where your git credentials need to be already setup in windows and linked properly.
+* `cd [your git project folder]`
+* `code .` (start VSCode GUI with this folder as workspace)
+* Open a terminal in VSCode with `Ctrl-J`
+
+Now follow the instructions below to create a new project or simply `npm install` if it's an existing project
 
 ## Creating a new project
 
@@ -32,6 +53,14 @@ npx @seasketch/geoprocessing@0.15.1-beta.1 init 0.15.1-beta.1
 This will download the framework, prompt you for project metadata, and then prompt you for which templates you would like to install.  Templates are sets of ready-to-use functions and clients.  You can extend them, install them at a later time, or quickly remove them if unused.  Once initialized, your project is ready to build and deploy.  Even without templates installed you can deploy your project and it will publish a `datasets` bucket ready to start publishing data into.
 
 Each geoprocessing project you create may contain multiple data preparation routines, functions, and  report clients. For the most part it makes sense to create one new geoprocessing project for each SeaSketch project.
+
+## Deploying a project
+
+When you're ready to deploy your first project to the Amazon Cloud you will need to:
+* Create an Amazon [AWS account] such that you can login and access the main AWS Console page (https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/).  You will find there is a fairly generous [free tier](https://aws.amazon.com/free)
+* Create an AWS IAM [admin account](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html).  This is what you will use to manage projects.
+* Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html)) a new or default profile with your admin credentials in your shell environment
+
 
 ## Templates
 

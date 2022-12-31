@@ -42,32 +42,29 @@ For Windows, almost everything runs in a Ubuntu Docker container running on top 
 At this point your system is ready for you to `create a new project`, or `setup an existing project`
 
 ### Creating a New Geoprocessing Project
-
-As an example, assume you are developing reports for the country of `Bermuda`.  
-
-* Create a new Github repository called `bermuda-reports` (change to your own name as appropriate) 
-* MacOS - open a `Terminal`.  It should open in your home directory.
-* Windows - Run `Ubuntu on Windows` to open a Ubuntu shell.  It should open in your Linux home directory
-* Decide where you want to put your source code and navigate there, e.g. `mkdir src && cd src`
-* Clone your new repository - `git clone [your repository url]`.
-  * It may ask you for your Github username and password.
-* `cd [your git project folder]`
+  
 * Type `code .` (start VSCode GUI with this folder as workspace)
-* Open a terminal in VSCode with `Ctrl-J`.  It should put you in the root directory of your github repository
+* Open a terminal in VSCode with `Command-J` in MacOS or `Ctrl-J` in Windows.  The current directory of the terminal should now be your home directory.
+* Decide where you want to put your source code and change to that directory
+  * For example create a src folder in your home directory and change to it - `mkdir src && cd src`
 
-Use the init command to create a new project with the `latest` version published to npm
+Now use the init command to create a new project.
 ```sh
 npx @seasketch/geoprocessing init
 ```
 
-To install something other than the `latest` version published to NPM, provide the explicit version.  For example:
+`init` will download the framework, prompt you for project metadata, and then prompt you for which templates you would like to install.
+
+You should not normally need this, but to install something other than the `latest` version published to NPM, provide the explicit version.  For example:
 ```sh
 npx @seasketch/geoprocessing@0.15.1-beta.1 init 0.15.1-beta.1
 ```
 
-`init` will download the framework, prompt you for project metadata, and then prompt you for which templates you would like to install.
-
 #### Project metadata
+
+As an example, assume you are developing reports for the country of `Samoa`.
+
+Project name: `samoa-reports`
 
 `bounding box`
 
@@ -88,16 +85,43 @@ Available templates include:
 * [`gp-clip-ocean`](packages/gp-clip-ocean/README.md)
 * [`gp-raster-stats`](packages/gp-raster-stats/README.md)
 
+#### Reopen VSCode in your new workspace
+
+VSCode will have much more features if you establish your new project directory as its workspace.
+
+`Command-O` on MacOS or `Ctrl-O` on Windows or just click `File`->`Open` and select your new project under `[your_username]/src/samoa-reports`
+
+VSCode will re-open and you should see all your project files in the left hand file navigator.
+* `Command-J` (MacOS) or `Ctrl-J` (Windows) to reopen your terminal.  Make this a habit to have open at the bottom.
+
+ToDo:
+* Explore project config (default datasources, metrics, objective)
+
 #### Commit Initial Code To Github
 
-#### Initial Deployment
+Before we go any further, let's establish a safe place to keep your code.
 
-Right away you will want to deploy your project in order to establish a data bucket for publishing your data to.
+[Create a new Github repository](https://github.com/new) called `samoa-reports` (change to your own name as appropriate)
+  * Do not initialize this repository with any files like a README
 
+In your VSCode terminal, make sure you are in your projects top-level directory.  A shorthand way to do this is `cd ~/src/samoa-reports`.  Now enter the following commands to establish your project as a git repository, connect it to your Github repository you created as a remote called "origin", and finally push your code up to origin.
 ```
-npm run build
-npm run deploy
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/PUT_YOUR_GITHUB_ORG_OR_USERNAME_HERE/samoa-reports.git
+git push -u origin main
 ```
+
+It may ask you if it can use the Github extension to sign you in using Github.  It will open a browser tab and communicate with the Github website.  If you are already logged in there, then it should be done quickly, otherwise it may have you log-in to Github.
+
+You should eventually see your code commit proceed in the VSCode terminal.  You can then browse to your Github repository and see that your first commit is present at https://github.com/[YOUR_GITHUB_ORG_OR_USERNAME]/foo-reports
+
+After this point, you can continue using git commands right in the terminal to stage code changes and commit them, or you can use VSCode's [built-in git support](https://code.visualstudio.com/docs/sourcecontrol/overview).
+
+#### Bringing in your data
+
 #### Importing a Datasource
 
 #### Publishing a Datasource
@@ -191,8 +215,6 @@ Client report UI's are React components that run in iframes within SeaSketch. To
 
 The framework uses [Storybook](https://storybook.js.org/) to provide a environment to test your client using the results of your geoprocessing functions run on `examples/sketches`. To start, run `npm run storybook`. Be sure to run `npm test` to generate or update test outputs before using the storybook.
 
-### Deployment
-
 ### Cloud Setup
 
 This isn't needed until you are ready to deploy your project on Amazon's servers and integrate it with a SeaSketch project.
@@ -205,6 +227,8 @@ This isn't needed until you are ready to deploy your project on Amazon's servers
 
 #### Windows
 * Install [awscli for Windows](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html). This should establish a new or default AWS profile with admin credentials and configure it for use with your Windows shell environment.  You will then link [into Ubuntu system](https://stackoverflow.com/questions/52238512/how-to-access-aws-config-file-from-wsl-windows-subsystem-for-linux/53083079#53083079)
+
+### Deployment
 
 ```bash
 npm run build

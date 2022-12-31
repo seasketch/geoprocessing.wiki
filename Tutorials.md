@@ -1,8 +1,6 @@
-## Tutorials
-
 These tutorials walk through creating and managing a `geoprocessing` project from start to finish.  The [fsm-reports](https://github.com/seasketch/fsm-reports) code repository is an example of a fully established project.
 
-### System Setup
+# System Setup
 
 Your system will interact with a number of building blocks when creating a geoprocessing project. The main building blocks include:
 * [Github](https://github.com/seasketch/geoprocessing) - hosts the `geoprocessing` code repository.  It's also the recommended place to host your geoprocessing project.
@@ -13,7 +11,7 @@ Your system will interact with a number of building blocks when creating a geopr
 * [VS Code](https://code.visualstudio.com/) - provides an integrated development environment (IDE) for managing a geoprocessing project including code editing, command-line terminal, Github integration, and more.
 * [Amazon Web Service (AWS)](https://aws.amazon.com/what-is-aws/) - AWS is the cloud service provider that ultimately hosts your geoprocessing project and integrates with a SeaSketch project to run reports on demand.  It provisions the necessary storage, compute and database infrastructure automatically using [CDK](https://aws.amazon.com/cdk/).
 
-#### MacOS
+## MacOS
 
 * Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) for either Apple chip or Intel chip as appropriate to your system and make sure it's running.
   * If you don't know which you have, click the apple icon in the top left and select `About This Mac` and look for `Processor`
@@ -24,7 +22,7 @@ Your system will interact with a number of building blocks when creating a geopr
   * ToDo - Install recommended extensions
 * Setup Amazon Web Services
 
-#### Windows
+## Windows
 
 For Windows, almost everything runs in a Ubuntu Docker container running on top of the Windows Subsystem for Linux (WSL2).  Docker Desktop and VSCode both know how to hook in and work seamlessly with WSL2.  A second `geoprocessing-workspace` Docker container is used 
 
@@ -43,7 +41,7 @@ For Windows, almost everything runs in a Ubuntu Docker container running on top 
 
 At this point your system is ready for you to `create a new project`, or `setup an existing project`
 
-### Creating a New Geoprocessing Project
+# Creating a New Geoprocessing Project
   
 * Type `code .` (start VSCode GUI with this folder as workspace)
 * Open a terminal in VSCode with `Command-J` in MacOS or `Ctrl-J` in Windows.  The current directory of the terminal should now be your home directory.
@@ -62,7 +60,7 @@ You should not normally need this, but to install something other than the `late
 npx @seasketch/geoprocessing@0.15.1-beta.1 init 0.15.1-beta.1
 ```
 
-#### Project metadata
+## Project metadata
 
 As an example, assume you are developing reports for the country of `Samoa`.
 
@@ -70,7 +68,7 @@ Project name: `samoa-reports`
 
 `bounding box`
 
-#### Templates
+## Templates
 
 Templates are bite-sized bundles that can be installed into your project to get you going quickly.  Depending on their purpose they may include data prep scripts, geoprocessing functions, and report clients.
 
@@ -87,7 +85,7 @@ Available templates include:
 * [`gp-clip-ocean`](packages/gp-clip-ocean/README.md)
 * [`gp-raster-stats`](packages/gp-raster-stats/README.md)
 
-#### Reopen VSCode in your new workspace
+## Reopen VSCode in your new workspace
 
 VSCode will have much more features if you establish your new project directory as its workspace.
 
@@ -99,7 +97,7 @@ VSCode will re-open and you should see all your project files in the left hand f
 ToDo:
 * Explore project config (default datasources, metrics, objective)
 
-#### Commit Initial Code To Github
+## Commit Initial Code To Github
 
 Before we go any further, let's establish a safe place to keep your code.
 
@@ -122,37 +120,15 @@ You should eventually see your code commit proceed in the VSCode terminal.  You 
 
 After this point, you can continue using git commands right in the terminal to stage code changes and commit them, or you can use VSCode's [built-in git support](https://code.visualstudio.com/docs/sourcecontrol/overview).
 
-#### Bringing in your data
+## Bringing in your data
 
-#### Importing a Datasource
+## Importing a Datasource
 
-#### Publishing a Datasource
+## Publishing a Datasource
 
-## Upgrading
+## Creating a preprocessing function
 
-When you create a geoprocessing project, it will be pinned to a specific version of the geoprocessing library in package.json.  You can update to the latest by running:
-
-```sh
-npm update @seasketch/geoprocessing@latest
-```
-
-You should then run `npm test` and `npm build` to see if anything is broken.  As long as this project is below version 1.0 then there could be breaking changes at any time but it should be limited to minor release increments (0.x) and not point releases (0.x.y).  Consults the [CHANGELOG](CHANGELOG.md) for tips on where to look, and what new features you can now take advantage of.
-
-## Configuring your editor
-
-The first version of @seasketch/geoprocessing support *only* Typescript and having an appropriately setup editor is crucial to taking advantage of this system. It is highly recommended you use [VSCode](https://code.visualstudio.com/). Projects are automatically initialized with settings in `.vscode`, and when prompted you should choose to *Install All* extensions for the best development experience.
-
-## Populating the project with example inputs
-
-Before working on any code your first step should be populating the project with example sketches. When added, your unit tests will automatically be run against these shapes and the client authoring environment will show them while working on ui outputs. These examples should be encoded as GeoJSON and can be downloaded from SeaSketch by using the *Export GeoJSON* context menu action.
-
-```
-  /examples/
-    sketches/ # <-- examples used by geoprocessing functions
-    features/ # <-- examples used by preprocessing functions
-```
-
-It's easy to generate these examples using SeaSketch, so be sure to make lots of examples that cover all edge cases. Will your function work with both Sketches and Sketch Collections? Then include both types. Maybe even include Sketches outside the project bounds to make sure error conditions are handled appropriately.
+ToDo: using global eez and land datasources
 
 ## Creating a geoprocessing function
 
@@ -244,3 +220,25 @@ After running deploy the service metadata endpoint will be shown. This can be re
 You will need the url shown after deploying the project, or need to retrieve it using `AWS_PROFILE=my-profile npm run url`. This url, along with the name of the report client, can be entered into the Sketch Class admin interface.
 
 ![sketch class admin screenshot](https://user-images.githubusercontent.com/511063/79162748-a7ac3700-7d92-11ea-9f30-2272fea15299.png)
+
+## Populating the project with SeaSketch example inputs
+
+Before working on any code your first step should be populating the project with example sketches. When added, your unit tests will automatically be run against these shapes and the client authoring environment will show them while working on ui outputs. These examples should be encoded as GeoJSON and can be downloaded from SeaSketch by using the *Export GeoJSON* context menu action.
+
+```
+  /examples/
+    sketches/ # <-- examples used by geoprocessing functions
+    features/ # <-- examples used by preprocessing functions
+```
+
+It's easy to generate these examples using SeaSketch, so be sure to make lots of examples that cover all edge cases. Will your function work with both Sketches and Sketch Collections? Then include both types. Maybe even include Sketches outside the project bounds to make sure error conditions are handled appropriately.
+
+# Upgrading
+
+When you create a geoprocessing project, it will be pinned to a specific version of the geoprocessing library in package.json.  You can update to the latest by running:
+
+```sh
+npm update @seasketch/geoprocessing@latest
+```
+
+You should then run `npm test` and `npm build` to see if anything is broken.  As long as this project is below version 1.0 then there could be breaking changes at any time but it should be limited to minor release increments (0.x) and not point releases (0.x.y).  Consults the [CHANGELOG](CHANGELOG.md) for tips on where to look, and what new features you can now take advantage of.

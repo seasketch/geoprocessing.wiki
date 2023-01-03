@@ -10,7 +10,7 @@ It should be possible to run on a recent version of Linux such as Ubuntu, Debian
 
 ## Skills Required
 
-The tutorials will walk you through the setup of the software. Specific commands will often be provided for you to enter.  And in many cases code and libraries will already be in place for you to get started.  That said, you will need to know what is happening, so that when you reach the point that you want to customize things further to meet your needs, or things don't work as intended because your computer is setup a little differently.  Here are some specific skills that you need to have or will need to develop:
+The tutorials will only walk you through the initial setup of the software. Specific commands will often be provided for you to enter.  And in many cases code and libraries will already be in place for you to get started.  That said, a point will be reached where you want to customize things further to meet your needs, or a step will be done incorrectly or not work as intended and you will need to fix it.  Here are some specific skills that you need to have or will need to develop in order to do this:
 * [VSCode](https://www.youtube.com/watch?v=WPqXP_kLzpo) integrated development environment (IDE)
 * [code debugging](https://www.freecodecamp.org/news/what-is-debugging-how-to-debug-code/)
 * [bash](https://www.freecodecamp.org/news/linux-command-line-bash-tutorial/) command line
@@ -19,7 +19,7 @@ The tutorials will walk you through the setup of the software. Specific commands
 
 ## Architecture
 
-Your computer will use and interact with a number of building blocks when creating a `geoprocessing` project, many of which are 3rd party software and services. The main building blocks include:
+Your computer will interact with a number of building blocks when creating a `geoprocessing` project, many of which are 3rd party software and services. The main building blocks include:
 * [Github](https://github.com/seasketch/geoprocessing) - hosts the `geoprocessing` code repository.  It's also the recommended place to host your geoprocessing project.
 * [NPM](https://www.npmjs.com/package/@seasketch/geoprocessing) - the Node Package Manager or NPM, hosts the `geoprocessing` Javascript package and allows it to be installed on your computer. It consists of an online repository for hosting Javascript packages, and a client library that is bundled with NodeJS on your local computer.
 * [NodeJS](https://nodejs.org/en/) - an open source, cross-platform Javascript environment that allows Javascript code to be run on your computer.  The `geoprocessing` framework is written almost entirely in Typescript, which is converted to Javascript.  Every time you run a geoprocessing command, NodeJS is what is used behind the scenes to execute it.

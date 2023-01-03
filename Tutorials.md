@@ -2,15 +2,18 @@ The following tutorials walk through creating and managing a `geoprocessing` pro
 
 # Before We Begin
 
-You will need a computer running at least:
+You will need a computer running at least the following operating system:
 * Windows 11
 * MacOS 11.6.8 Big Sur
+* Linux: it should be possible to run on a recent version of Linux such as Ubuntu, Debian, or Fedora that are capable of running VSCode and Docker Desktop.  However this is untested and undocumented at this time.
 
-It should be possible to run on a recent version of Linux such as Ubuntu, Debian, or Fedora that are capable of running VSCode and Docker Desktop.  However this is untested and undocumented at this time.
+Web browser
+* Chrome is the most common but Firefox, Safari, Edge can also work.  Their developer tools will all be a little different.
 
 ## Skills Required
 
 The tutorials will only walk you through the initial setup of the software. Specific commands will often be provided for you to enter.  And in many cases code and libraries will already be in place for you to get started.  That said, a point will be reached where you want to customize things further to meet your needs, or a step will be done incorrectly or not work as intended and you will need to fix it.  Here are some specific skills that you need to have or will need to develop in order to do this:
+* Installing and running software in your operating system of choice
 * [VSCode](https://www.youtube.com/watch?v=WPqXP_kLzpo) integrated development environment (IDE)
 * [code debugging](https://www.freecodecamp.org/news/what-is-debugging-how-to-debug-code/)
 * [bash](https://www.freecodecamp.org/news/linux-command-line-bash-tutorial/) command line
@@ -30,6 +33,8 @@ Your computer will interact with a number of building blocks when creating a `ge
 
 # Initial System Setup
 
+This tutorial sets up your system and gets it ready to create a new `geoprocessing` project or run an existing project..
+
 ## MacOS
 
 * Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) for either Apple chip or Intel chip as appropriate to your system and make sure it's running.
@@ -39,7 +44,6 @@ Your computer will interact with a number of building blocks when creating a `ge
   * Then open your Terminal app of choice and run `node -v` to check your node version
 * Install [VS Code](https://code.visualstudio.com)
   * ToDo - Install recommended extensions
-* Setup Amazon Web Services
 
 ## Windows
 
@@ -61,23 +65,32 @@ For Windows, almost everything runs in a Ubuntu Docker container running on top 
 At this point your system is ready for you to `create a new project`, or `setup an existing project`
 
 # Creating a New Geoprocessing Project
-  
-* Type `code .` (start VSCode GUI with this folder as workspace)
-* Open a terminal in VSCode with `Command-J` in MacOS or `Ctrl-J` in Windows.  The current directory of the terminal should now be your home directory.
-* Decide where you want to put your source code and change to that directory
-  * For example create a src folder in your home directory and change to it - `mkdir src && cd src`
 
-Now use the init command to create a new project.
+Windows:
+* Open start menu -> `Ubuntu on Windows`
+  * This will start a bash shell in your Ubuntu Linux home directory
+* Create a directory to put your source code
+  * `mkdir -d src`
+* Start VSCode in the Ubuntu terminal
+  * `code .`
+  * This will install a vscode-server package that bridges your Windows and Ubuntu Linux environments so that VSCode will run in Windows and connect with your source code living in your Ubuntu Linux project directory.
+* Open a terminal in VSCode with `Ctrl-J` in Windows or by clicking Terminal -> New Terminal.
+  * The current directory of the terminal should be your project folder.
+
+MacOS:
+* Open Finder -> Applications -> VSCode
+* Open a terminal in VSCode with `Command-J` or by clicking Terminal -> New Terminal
+* Create a directory to put your source code and change to that directory
+  * `mkdir -d src && cd src`
+
+Now we'll create a new project using `geoprocessing init`.
 ```sh
 npx @seasketch/geoprocessing init
 ```
 
-`init` will download the framework, prompt you for project metadata, and then prompt you for which templates you would like to install.
+This command uses `npx`, which comes with `npm` and allows you to execute commands in a package.  In this case it will fetch the `geoprocessing` library from the `npm` repository and run the `geoprocessing init` command to create a new project.
 
-You should not normally need this, but to install something other than the `latest` version published to NPM, provide the explicit version.  For example:
-```sh
-npx @seasketch/geoprocessing@0.15.1-beta.1 init 0.15.1-beta.1
-```
+`init` will download the framework, prompt you for project metadata, and then prompt you for which templates you would like to install.
 
 ## Project metadata
 
@@ -116,7 +129,7 @@ VSCode will re-open and you should see all your project files in the left hand f
 ToDo:
 * Explore project config (default datasources, metrics, objective)
 
-# Commit Initial Code To Github
+## Commit Initial Code To Github
 
 Before we go any further, let's establish a safe place to keep your code.
 

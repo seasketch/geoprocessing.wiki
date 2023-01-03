@@ -1,8 +1,25 @@
-These tutorials walk through creating and managing a `geoprocessing` project from start to finish.  The [fsm-reports](https://github.com/seasketch/fsm-reports) code repository is an example of a fully established project.
+The following tutorials walk through creating and managing a `geoprocessing` project from start to finish.  The [fsm-reports](https://github.com/seasketch/fsm-reports) code repository is an example of a fully established project.
 
-# System Setup
+# Before We Begin
 
-Your system will interact with a number of building blocks when creating a geoprocessing project. The main building blocks include:
+You will need a computer running at least:
+* Windows 11
+* MacOS 11.6.8 Big Sur
+
+It should be possible to run on a recent version of Linux such as Ubuntu, Debian, or Fedora that are capable of running VSCode and Docker Desktop.  However this is untested and undocumented at this time.
+
+## Skills Required
+
+The tutorials will walk you through the setup of the software. Specific commands will often be provided for you to enter.  And in many cases code and libraries will already be in place for you to get started.  That said, you will need to know what is happening, so that when you reach the point that you want to customize things further to meet your needs, or things don't work as intended because your computer is setup a little differently.  Here are some specific skills that you need to have or will need to develop:
+* [VSCode](https://www.youtube.com/watch?v=WPqXP_kLzpo) integrated development environment (IDE)
+* [code debugging](https://www.freecodecamp.org/news/what-is-debugging-how-to-debug-code/)
+* [bash](https://www.freecodecamp.org/news/linux-command-line-bash-tutorial/) command line
+* [react](https://www.freecodecamp.org/learn/front-end-development-libraries/#react) user interface development
+* [typescript](https://www.freecodecamp.org/news/programming-in-typescript/) code development
+
+## Architecture
+
+Your computer will use and interact with a number of building blocks when creating a `geoprocessing` project, many of which are 3rd party software and services. The main building blocks include:
 * [Github](https://github.com/seasketch/geoprocessing) - hosts the `geoprocessing` code repository.  It's also the recommended place to host your geoprocessing project.
 * [NPM](https://www.npmjs.com/package/@seasketch/geoprocessing) - the Node Package Manager or NPM, hosts the `geoprocessing` Javascript package and allows it to be installed on your computer. It consists of an online repository for hosting Javascript packages, and a client library that is bundled with NodeJS on your local computer.
 * [NodeJS](https://nodejs.org/en/) - an open source, cross-platform Javascript environment that allows Javascript code to be run on your computer.  The `geoprocessing` framework is written almost entirely in Typescript, which is converted to Javascript.  Every time you run a geoprocessing command, NodeJS is what is used behind the scenes to execute it.
@@ -10,6 +27,8 @@ Your system will interact with a number of building blocks when creating a geopr
 * [Docker Desktop](https://www.docker.com/products/docker-desktop/) - software used to create and run instances of the `geoprocessing` container images on the users computer.  For Windows users, it also provides a way to install and run the geoprocessing framework within the Windows Subsystem for Linux (WSL).
 * [VS Code](https://code.visualstudio.com/) - provides an integrated development environment (IDE) for managing a geoprocessing project including code editing, command-line terminal, Github integration, and more.
 * [Amazon Web Service (AWS)](https://aws.amazon.com/what-is-aws/) - AWS is the cloud service provider that ultimately hosts your geoprocessing project and integrates with a SeaSketch project to run reports on demand.  It provisions the necessary storage, compute and database infrastructure automatically using [CDK](https://aws.amazon.com/cdk/).
+
+# Initial System Setup
 
 ## MacOS
 

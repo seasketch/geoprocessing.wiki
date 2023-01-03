@@ -34,6 +34,13 @@ You should now be able to run tests for all packages
 npm run test
 ```
 
+### Project init with non-latest version
+
+To install something other than the `latest` version published to NPM, provide the explicit version.  For example:
+```sh
+npx @seasketch/geoprocessing@0.15.1-beta.1 init 0.15.1-beta.1
+```
+
 ## Editor setup and style guidelines
 
 You can use whatever code editor you want, however [VS Code](https://code.visualstudio.com/) provides some nice nice features for Typescript development and this project is configured to take advantage of them.  To start using them, simply open the root folder of this repo in VS Code.

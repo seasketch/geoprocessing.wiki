@@ -1,6 +1,6 @@
 The following tutorials walk through creating and managing a `geoprocessing` project from start to finish.  The [fsm-reports](https://github.com/seasketch/fsm-reports) code repository is an example of a fully established project.
 
-# Before We Begin
+# Before You Begin
 
 You will need a computer running at least the following operating system:
 * Windows 11
@@ -99,6 +99,7 @@ As an example, assume you are developing reports for the country of `Samoa`.
 Project name: `samoa-reports`
 
 `bounding box`
+Use the [coordinate display](https://tools.geofabrik.de/calc/#type=geofabrik_standard&bbox=5.538062,47.236312,15.371071,54.954937&tab=1&proj=EPSG:4326&places=2) tool from GeoFabrik to identify the bounding box of your planning area.  Use the values from the `Osmosis Copy` section for the top, bottom, left, and right values.  You can change these values later after they are written to `src/project/basic.json` in your project directory.
 
 ## Templates
 

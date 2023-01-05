@@ -12,8 +12,9 @@ Web browser
 
 ## Skills Required
 
-The tutorials will only walk you through the initial setup of the software. Specific commands will often be provided for you to enter.  And in many cases code and libraries will already be in place for you to get started.  That said, a point will be reached where you want to customize things further to meet your needs, or a step will be done incorrectly or not work as intended and you will need to fix it.  Here are some specific skills that you need to have or will need to develop in order to do this:
-* Installing and running software in your operating system of choice
+The tutorials will only walk you through the initial setup of the software. You may want to further customize the reports or run into an issue on your system that you need to work around or fix.  Here are some specific skills that you may need to develop to be successful:
+* Installing and running software in your operating system
+* [Node JS](https://www.freecodecamp.org/news/what-is-node-js/) development
 * [VSCode](https://www.youtube.com/watch?v=WPqXP_kLzpo) integrated development environment (IDE)
 * [code debugging](https://www.freecodecamp.org/news/what-is-debugging-how-to-debug-code/)
 * [bash](https://www.freecodecamp.org/news/linux-command-line-bash-tutorial/) command line

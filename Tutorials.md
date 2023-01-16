@@ -14,6 +14,7 @@ Web browser
 
 The tutorials will only walk you through the initial setup of the software. You may want to further customize the reports or run into an issue on your system that you need to work around or fix.  Here are some specific skills that you may need to develop to be successful:
 * Installing and running software in your operating system
+* [Git and Github](https://www.youtube.com/watch?v=RGOj5yH7evk)
 * [Node JS](https://www.freecodecamp.org/news/what-is-node-js/) development
 * [VSCode](https://www.youtube.com/watch?v=WPqXP_kLzpo) integrated development environment (IDE)
 * [code debugging](https://www.freecodecamp.org/news/what-is-debugging-how-to-debug-code/)

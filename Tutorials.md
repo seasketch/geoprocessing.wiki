@@ -46,19 +46,27 @@ This tutorial sets up your system and gets it ready to create a new `geoprocessi
   * Then open your Terminal app of choice and run `node -v` to check your node version
 * Install [VS Code](https://code.visualstudio.com)
   * ToDo - Install recommended extensions
+* Install [NPM](https://www.npmjs.com/) package manager >= v8.5.0 after installing node.  The version that comes with node may not be recent enough.
+  * `npm --version` to check
+  * `npm install -g latest`
 
 ## Windows
 
-For Windows, almost everything runs in a Ubuntu Docker container running on top of the Windows Subsystem for Linux (WSL2).  Docker Desktop and VSCode both know how to hook in and work seamlessly with WSL2.  A second `geoprocessing-workspace` Docker container is used 
+For Windows, your `geoprocessing` project and the underlying code run in a Ubuntu Docker container running on top of the Windows Subsystem for Linux (WSL2).  Docker Desktop and VSCode both know how to work seamlessly with WSL2.
 
+In Windows:
 * Install [WSL2 with Ubuntu distribution](https://learn.microsoft.com/en-us/windows/wsl/install)
-* Install [Docker Desktop with WSL2 support](https://docs.docker.com/desktop/windows/wsl/) and make sure it's running
+* Install [Docker Desktop with WSL2 support](https://docs.docker.com/desktop/windows/wsl/) and make sure Docker is running
+* Open start menu -> `Ubuntu on Windows`
+  * This will start a bash shell in your Ubuntu Linux home directory
+
+In Ubuntu:
 * Install [Java runtime](https://stackoverflow.com/questions/63866813/what-is-the-proper-way-of-using-jdk-on-wsl2-on-windows-10) in Ubuntu (required by AWS CDK library)
 * Install [Git in Ubuntu and Windows](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git)
 * Install [VS Code](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode) in Windows and setup with WSL2.
   * ToDo - Install recommended extensions
 * Install [Node JS](https://nodejs.org/en/download/) >= v16.0.0 in Ubuntu
-  * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.  May require installing XCode developer tool
+  * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.
   * Then open your Terminal app of choice and run `node -v` to check version
 * Install [NPM](https://www.npmjs.com/) package manager >= v8.5.0 after installing node.  The version that comes with node may not be recent enough.
   * `npm --version` to check

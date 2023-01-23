@@ -101,7 +101,18 @@ As an example, assume you are developing reports for the country of `Samoa`.
 Project name: `samoa-reports`
 
 `bounding box`
-Use the [coordinate display](https://tools.geofabrik.de/calc/#type=geofabrik_standard&bbox=5.538062,47.236312,15.371071,54.954937&tab=1&proj=EPSG:4326&places=2) tool from GeoFabrik to identify the bounding box of your planning area.  Use the values from the `Osmosis Copy` section for the top, bottom, left, and right values.  You can change these values later after they are written to `src/project/basic.json` in your project directory.
+This should be set to the bounding box of the EEZ for the country.  To come up with some rough numbers, use the [coordinate display](https://tools.geofabrik.de/calc/#type=geofabrik_standard&bbox=5.538062,47.236312,15.371071,54.954937&tab=1&proj=EPSG:4326&places=2) tool from GeoFabrik to identify the bounding box of your planning area.  Use the values from the `Osmosis Copy` section for the top, bottom, left, and right values.  You can change these values later after they are written to `src/project/basic.json` in your project directory.
+
+bounding box values for Samoa:
+```
+bottom: -15.88
+top: -10.96
+left: -174.52
+right: -170.54
+```
+Name of the country/site/planning area - `Samoa`
+Possessive form of this name - `Samoan`
+Templates to install - `None`
 
 ## Templates
 

@@ -1,11 +1,16 @@
-The following tutorials walk through creating and managing a `geoprocessing` project from start to finish.  The [fsm-reports](https://github.com/seasketch/fsm-reports) code repository is an example of a fully established project.
+The following tutorials walk through creating and managing a `geoprocessing` project from start to finish.  [fsm-reports](https://github.com/seasketch/fsm-reports) is an example of a fully established project.
 
-# Before You Begin
+* [Initial System Setup](#initial-system-setup)
+* [Getting Started](#getting-started)
+* [Creating a New Geoprocessing Project](#creating-a-new-geoprocessing-project)
+* []()
 
-You will need a computer running at least the following operating system:
+# Getting Started
+
+You will need a computer running at least:
 * Windows 11
 * MacOS 11.6.8 Big Sur
-* Linux: it should be possible to run on a recent version of Linux such as Ubuntu, Debian, or Fedora that are capable of running VSCode and Docker Desktop.  However this is untested and undocumented at this time.
+* Linux: untested but recent versions of Linux such as Ubuntu, Debian, or Fedora should be possible that are capable of running VSCode and Docker Desktop.
 
 Web browser
 * Chrome is the most common but Firefox, Safari, Edge can also work.  Their developer tools will all be a little different.
@@ -22,7 +27,7 @@ The tutorials will only walk you through the initial setup of the software. You 
 * [react](https://www.freecodecamp.org/learn/front-end-development-libraries/#react) user interface development
 * [typescript](https://www.freecodecamp.org/news/programming-in-typescript/) code development
 
-## Architecture
+## Building Blocks
 
 Your computer will interact with a number of building blocks when creating a `geoprocessing` project, many of which are 3rd party software and services. The main building blocks include:
 * [Github](https://github.com/seasketch/geoprocessing) - hosts the `geoprocessing` code repository.  It's also the recommended place to host your geoprocessing project.
@@ -45,14 +50,15 @@ This tutorial sets up your system and gets it ready to create a new `geoprocessi
   * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.  May ask you to first install XCode developer tools as well which is available through the App Store or follow the instructions provided when you try to install nvm.
   * Then open your Terminal app of choice and run `node -v` to check your node version
 * Install [VS Code](https://code.visualstudio.com)
-  * ToDo - Install recommended extensions
+  * ToDo - Install recommended extensions when prompted.  If not prompted, go to the `Extensions` panel on the left side and install the extensions named in [this file](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/templates/project/.vscode/extensions.json)
+    
 * Install [NPM](https://www.npmjs.com/) package manager >= v8.5.0 after installing node.  The version that comes with node may not be recent enough.
   * `npm --version` to check
   * `npm install -g latest`
 
 ## Windows
 
-For Windows, your `geoprocessing` project and the underlying code run in a Ubuntu Docker container running on top of the Windows Subsystem for Linux (WSL2).  Docker Desktop and VSCode both know how to work seamlessly with WSL2.
+For Windows, your `geoprocessing` project and the underlying code run in a Docker container running Ubuntu Linux.  This is done using the Windows Subsystem for Linux (WSL2).  Docker Desktop and VSCode both know how to work seamlessly with WSL2.  Some of the building blocks you will install in Windows (Git, AWSCLI) and link them into the Ubuntu Docker container.  The rest will be installed directly in the Ubuntu Docker container.
 
 In Windows:
 * Install [WSL2 with Ubuntu distribution](https://learn.microsoft.com/en-us/windows/wsl/install)
@@ -74,7 +80,7 @@ In Ubuntu:
 
 At this point your system is ready for you to `create a new project`, or `setup an existing project`
 
-# Creating a New Geoprocessing Project
+# Create a New Geoprocessing Project
 
 Windows:
 * Open start menu -> `Ubuntu on Windows`
@@ -146,7 +152,7 @@ VSCode will have much more features if you establish your new project directory 
 `Command-O` on MacOS or `Ctrl-O` on Windows or just click `File`->`Open` and select your new project under `[your_username]/src/samoa-reports`
 
 VSCode will re-open and you should see all your project files in the left hand file navigator.
-* `Command-J` (MacOS) or `Ctrl-J` (Windows) to reopen your terminal.  Make this a habit to have open at the bottom.
+* `Command-J` (MacOS) or `Ctrl-J` (Windows) to reopen your terminal.  Make this a habit to have open.
 
 ToDo:
 * Explore project config (default datasources, metrics, objective)
@@ -174,14 +180,148 @@ You should eventually see your code commit proceed in the VSCode terminal.  You 
 
 After this point, you can continue using git commands right in the terminal to stage code changes and commit them, or you can use VSCode's [built-in git support](https://code.visualstudio.com/docs/sourcecontrol/overview).
 
-# Preparing Data For Geoprocessing
+# Link Project Data
 
-Data is typically maintained on your local system, outside of the project repository, and then linked in as the `project/data/src` folder.
+In order to `import` and `publish` local project data to the cloud, it will need to be accessible on your local computer. There are multiple ways to do this, choose the appropriate one for you.
 
-Assuming you are in a terminal in your project folder:
+## Option 1. Keep your data where it is
+
+Nothing to do, you will provide a direct path to your data when you import each one.
+
+Pros:
+* Simple
+* Keeps your data separate from your code
+* Can import data from different parts of your filesystem
+
+Cons:
+* Can make it hard to collaborate with others because file paths are often unique to you.  Different operating systems all use different path structures.
+
+## Option 2. Keep your data in your project repository
+
+Copy your datasources directly into the `samoa-reports/data/src` directory.
+
+Pros:
+* Data and relative import paths are consistent between collaborators
+* Data can be kept under version control along with your code.  Just check out and it's ready to go.
+
+Cons:
+* You have an additional copy of your data to maintain.  You may not have a way to tell if your data is out of data or not from the source of truth.
+* The github repository can get big fast if you have or produce large datasets.
+* If your data should not be shared publicly, then the code repo will need to be kept private, which works against the idea of transparent and open science.
+* If any file is larger than 100MB it will require use of [Git LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+  * Maximum of 5gb file size
+
+MacOS this could be as easy as:
 ```
-ln -s /path/to/my/data data/src
+cp -r /my/project/data data/src
 ```
+
+Windows, you can copy files from your Windows C drive into Ubuntu Linux using the following:
+```
+cp -r /mnt/c/my_project_data data/src
+```
+
+Change the `.gitignore` file to allow you to commit your data/src and data/dist directory to Git.  Remove the following lines:
+```
+data/src/**
+data/dist/**
+```
+
+It's up to you to not make sensitive data public.  By choosing this option, you are possibly committing to it always being private and under managed access control.
+
+## Option 3. Link Data
+
+A symbolic link, is a file that points to another directory on your system.  What you can do is create a symbolic link at `data/src` that points to the top-level directory where you data is maintained elsewhere on your system.
+
+Pros:
+* Keeps your data separate from your code but accessed in a consistent way through the `data/src` path.
+* Works with cloud-based drive share products like Box and Google Drive which can be your centralized source of truth.
+
+Cons:
+* Symbolic links can be a little harder to understand and manage, but are well documented.
+* People managing the source of truth that is linked to may update or remove the data, or change the file structure and not tell you.  Running `reimport` scripts will fail and `datasources.json` paths will need to be updated to the correct place.
+
+Steps:
+* First, if you use a Cloud Drive product to share and sync data files, make sure your data is synced and you know the path to access it.  See [access Cloud Drive folder](Tipsandtricks#access-cloud-drive-folder)
+* Assuming you are using MacOS and your username is `alex`, your path would be `/Users/alex/Library/CloudStorage/Box-Box`
+
+To create the symbolic link, open a terminal and make sure you are in the top-level directory of your geoprocessing project:
+```
+ln -s /Users/alex/Library/CloudStorage/Box-Box data/src
+```
+
+Confirm that the symbolic link is in place, points back to your data, and you can see your data files
+```
+ls -al data
+ls -al data/src
+```
+
+If you put your link in the wrong folder or pointed it to the wrong place, you can always just `rm data/src` to remove it, then start over.  It will only remove the symbolic link and not the data it points to.
+
+## In Summary
+
+None of these options solve the need for collaborators to manage data carefully, to communicate changes, and to ensure that updates are carried all the way through the data pipeline in a coordinated fashion.  The data won't keep itself in sync.
+
+For all of these options, you can tell if your data is out of sync:
+* `data/src` is out of date if the `Date modified` timestamp for a file is older than the timestamp for the same file wherever you source and copy your data from.
+* `data/dist` is out of date with `data/src` if the `Date modified` timestampe for a file is older than the timestamp for the same file in `data/src`.
+
+# Setup an exising project on your local system
+
+This use case is where a geoprocessing project already exists, but it was developed on a different computer.
+
+## Link your source data
+
+1. figure out [which option](#link-project-data) was used to bring data into your geoprocessing project, and follow the steps to set it up.
+  * Option 1, you're good to go, the data should already be in `data/src` and src paths in `project/datasources.json` should have relative paths pointing into it.
+  * Option 2, Look at `project/datasources.json` for the existing datasource paths and if your data file paths and operating system match you may be good to go.  Try re-importing your data as below, and if it fails consider migrating to Option 1 or 3.
+  * Option 3, you'll just need to symlink the `data/src` project directory to your data.  Make sure you point it to the right level of your data folder.  Check the src paths in `project/datasources.json`.  If for example the source paths start with `data/src/Data_Received/...` and your data directory is at `/Users/alex/Library/CloudStorage/Box-Box/ProjectX/Data_Received`, you want to create your symlink as such
+
+```
+ln -s /Users/alex/Library/CloudStorage/Box-Box/ProjectX data/src
+```
+
+Assuming `data/src` is now populated, you need to ensure everything is in order
+
+2. Reimport your data
+
+This will re-import, transform, and export your data to `data/dist`, which is probably currently empty.
+
+```
+npm run reimport:data
+```
+Say yes to reimporting all datasources, and no to publishing them (we'll get to that).
+
+If you see error, look at what they say.  If they say datasources are not being found at their path, then something is wrong with your drive sync (files might be missing), or with your symlink if you used option 3.
+
+If all is well, you should see no error, and `data/dist` should be populated with files. In the Version Control panel your datasources.json file will have changes, including some updated timestamps.
+
+But what if git changes show a lot of red and green?
+  * You should look closer at what's happening.  If parts of the file are being re-ordered, that may just be because Javascript is being a little bit different in how it generates JSON files from the other computer.
+  * If you are seeing changes to your keyStats values however (area, sum, count), then your datasources may be different from the last person that ran it.  You will want to make sure you aren't using an outdated older version.  If you are using an updated more recent version, then convince yourself the changes are what you expect, for example total area increases or decreases.
+
+What if you just can't your data synced properly, and you just need to move forward?
+* If the project was deployed to AWS, then there will be a copy of the published data in the `datasets` bucket in AWS S3.
+* To copy this data from AWS back to your `data/dist` directory use the following, assuming your git repo is named `samoa-reports`
+  * `aws s3 sync s3://gp-samoa-reports-datasets data/dist`
+
+# Importing a Datasource
+
+The `import:data` command will import used to:
+* Read a dataset from `data/src`
+* Transform it into one or more formats
+* Calculate overall statistics used by geoprocessing functions (area, sum, count)
+
+## Prepare Data For Geoprocessing
+
+First, convert to a format that GDAL can read by default:
+* GeoJSON
+* Shapefile
+* File Geodatabase (Vector only)
+* GeoTIFF
+* and more [raster](https://gdal.org/drivers/raster/index.html) and [vector](https://gdal.org/drivers/vector/index.html) formats
+
+You're data may already be in these formats
 
 Implementing geoprocessing for vector data typically will involve data encoded as GeoJSON for use with libraries such as [turf](https://turfjs.org/) and [martinez-polygon-clipping](https://github.com/w8r/martinez). The efficiency of functions is largely determined by how these data are represented. Here are a few important points to keep in mind when preparing data:
 
@@ -205,8 +345,6 @@ When building lambda functions, the system will warn when the bundle size exceed
 The solution for large datasets is to subdivide them into reasonably sized chunks stored in network storage (s3), create an spatial index of bundle locations, and then have Lambda functions load just the subset of the data they need for analysis in a particular region. Geoprocessing function handlers can then use these data services by creating a new `VectorDataSource`.  Instances of `VectorDataSource` can efficienctly fetch files for a bounding box and even cache them for use in requests for nearby regions.
 
 ![subdivision process](https://user-images.githubusercontent.com/511063/79161015-a0375e80-7d8f-11ea-87a9-0658777f2f90.jpg)
-
-# Importing a Datasource
 
 # Publishing a Datasource
 
@@ -245,9 +383,9 @@ Client report UI's are React components that run in iframes within SeaSketch. To
 
 The framework uses [Storybook](https://storybook.js.org/) to provide a environment to test your client using the results of your geoprocessing functions run on `examples/sketches`. To start, run `npm run storybook`. Be sure to run `npm test` to generate or update test outputs before using the storybook.
 
-# Cloud Setup
+# Cloud Formation Setup
 
-This isn't needed until you are ready to deploy your project on Amazon's servers and integrate it with a SeaSketch project.
+This isn't needed until you are ready to deploy your project on Amazon's servers.
 
 * Create an Amazon [AWS account] such that you can login and access the main AWS Console page (https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/).  You will find there is a fairly generous [free tier](https://aws.amazon.com/free)
 * Create an AWS IAM [admin account](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html).  This is what you will use to manage projects.
@@ -256,7 +394,33 @@ This isn't needed until you are ready to deploy your project on Amazon's servers
 * Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) it with your IAM account credentials.
 
 ## Windows
-* Install [awscli for Windows](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html). This should establish a new or default AWS profile with admin credentials and configure it for use with your Windows shell environment.  You will then link [into Ubuntu system](https://stackoverflow.com/questions/52238512/how-to-access-aws-config-file-from-wsl-windows-subsystem-for-linux/53083079#53083079)
+Install [awscli for Windows](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html). This should establish a new or default AWS profile with admin credentials and configure it for use with your Windows shell environment.
+
+Assuming your username is `alex`, confirm you now have the following files under Windows.
+```
+C:\Users\alex\.aws\credentials
+C:\Users\alex\.aws\config
+```
+
+Now, open a Ubuntu shell and edit your bash environment variables to [point to these files](https://stackoverflow.com/questions/52238512/how-to-access-aws-config-file-from-wsl-windows-subsystem-for-linux/53083079#53083079).
+
+
+```
+vi ~/.bashrc
+
+# Paste the following
+export AWS_SHARED_CREDENTIALS_FILE=/mnt/c/Users/alex/.aws/credentials
+export AWS_CONFIG_FILE=/mnt/c/Users/alex/.aws/config
+```
+
+Save and exit the file.  Then source it, or close and restart your Ubuntu shell
+```
+source ~/.bashrc
+
+# Verify
+echo $AWS_SHARED_CREDENTIALS_FILE
+/mnt/c/Users/alex/.aws/credentials
+```
 
 # Deployment
 

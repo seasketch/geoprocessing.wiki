@@ -1,4 +1,6 @@
-- [Contributing](#contributing)
+
+
+* [Contributing](#contributing)
   - [Quickstart](#quickstart)
   - [Installation](#installation)
   - [Editor setup and style guidelines](#editor-setup-and-style-guidelines)
@@ -9,17 +11,15 @@
   - [Storybook components](#storybook-components)
   - [Testing integration with project implementations](#testing-integration-with-project-implementations)
 
-# Contributing
-
 To contribute to @seasketch/geoprocessing please create a new branch for feature work and a pull request when ready to merge into master. Setting up your development environment as detailed below will make for a smoother process.
 
-## Quickstart
+# Common Commands
 
 * `npm install` - installs dependencies and runs postinstall scripts for all packages using `lerna bootstrap`
 * `npm test` - runs test suite for all packages
 * `npm run clean` - clean up build artifacts by recursively removing files and directories not under version control including git ignored files.
 
-## Installation
+# Installation
 
 This repository is setup as a "monorepo" managed by [Lerna](https://github.com/lerna/lerna), with two packages under `packages/`. These include the geoprocessing library itself and an example project that can be used to test functionality. To work on the library, checkout the repo and run the install script.  This will install lerna, bootstrap each package, and prepare an initial build of the geoprocessing library.
 
@@ -34,14 +34,14 @@ You should now be able to run tests for all packages
 npm run test
 ```
 
-### Project init with non-latest version
+# Project init with non-latest version
 
 To install something other than the `latest` version published to NPM, provide the explicit version.  For example:
 ```sh
 npx @seasketch/geoprocessing@0.15.1-beta.1 init 0.15.1-beta.1
 ```
 
-## Editor setup and style guidelines
+# Editor setup and style guidelines
 
 You can use whatever code editor you want, however [VS Code](https://code.visualstudio.com/) provides some nice nice features for Typescript development and this project is configured to take advantage of them.  To start using them, simply open the root folder of this repo in VS Code.
 * autocompletion
@@ -50,7 +50,7 @@ You can use whatever code editor you want, however [VS Code](https://code.visual
 * run build steps, etc
 * geojson file Intellisense and error detection - open a file and hover over features and red error squiggles to get information
 
-### Extensions
+## Extensions
 
 A number of VSCode extensions are also recommended by the workspace for installation.  If you are not prompted to install, you will need to go to the Extensions screen and look for the `Workspace recommended`.  You can filter for this.
 
@@ -60,7 +60,7 @@ A number of VSCode extensions are also recommended by the workspace for installa
 * Prettier - automatic code formatting on save
 * Map preview - open a geojson file and click the globe icon to view the features on a map in another vscode tab
 
-## Make code changes
+# Make code changes
 
 Any changes you make to the Typescript code in `src` won't be reflected in the Javascript code in `dist` until you compile it.  You can do this a few different ways.  Watch modes are useful for active development, new changes will be compiled automatically as you go.
 
@@ -75,7 +75,7 @@ CLI - from packages/geoprocessing folder
 * `npm run watch` - build core library and watch for changes
 * `npm run watch:scripts` - build scripts only and watch for changes
 
-## Testing
+# Testing
 
 Within the geoprocessing package, there are numerous test commands that run different groups of tests.  Some of these test commands start an accompanying web server on port 8080 automatically, and some require that you do that on your own before running the test command.
 
@@ -115,7 +115,7 @@ Rundown of the various test commands.  These are really just shortcuts to runnin
 | test:scripts:local | run all tests in scripts folder | unit, e2e | yes | no |
 | test:scripts:local:matching | run all tests in scripts folder | unit, e2e | no | yes |
 
-### Matching test
+## Matching test
 
 For example a matching test command to run a specific test or set of tests could be as follows:
 ```
@@ -128,7 +128,7 @@ npm run test:scripts:local:matching "/import*Datasource/"
 
 See Jest docs for more info.  The command will match on the name you give within a test() call so choose your name to be unique enough to select the tests you want.  Note that matching tests are run one at a time in order (aka `runInBand` for Jest) so that you get consistent output that you can debug
 
-## Local web server
+# Local web server
 
 A local web server is used to serve test data on port 8080 within many e2e tests.  Test commands will only auto-start a web server if it includes the e2e group and isn't a matcher command.  If you want to run a matcher command that runs e2e tests, then you'll need to start your own web server using the following command:
 ```
@@ -141,11 +141,11 @@ If you use the VSCode launcher to debug tests you will also need to manually sta
 
 You can alway open a browser and navigate to `http://127.0.0.1:8080` and see if you get back a file directory with the files you expect!
 
-## Debugging
+# Debugging
 
 The geoprocessing library and example-project both provide debug launchers for their test suite, just as the project template does.  With the geoprocessing repo checked out and open in VSCode, just add a breakpoint or a `debugger` call in one of the core tests, click the `Debug` menu in the left toolbar (picture of a bug) and select the appropriate package.  The debugger should break at the appropriate place.
 
-### Debugging Functions
+## Debugging Functions
 
 As you build report functions, using console logging or inspecting with a VSCode debugger may not be enough.  You may want to make sure the output is properly formatted JSON/GeoJSON, or looks appropriate on a map, or try using the file in another software library. Here's a simple workflow that can make this easier:
 * Write a unit test that calls your function
@@ -154,11 +154,11 @@ As you build report functions, using console logging or inspecting with a VSCode
 * Make any necessary changes to your code and run the test again to regenerate the files.
 * Clean up your temporary files when done
 
-## Storybook components
+# Storybook components
 
 The framework has it's own storybook project that can be launched using `npm run start-storybook`. These components and their stories can be found under `packages/geoprocessing/src/components/`. As common ui patterns are developed the intention is to create a library of useful components with good documentation that report authors can use.
 
-## Testing integration with project implementations
+# Testing integration with project implementations
 
 Testing modifications to the framework, particularly build steps, can be tricky because of the varying environments under which the code may run. A good methodology is to first create unit tests and verify that they run, then modify `packages/example-project` and its unit tests and verify the tests run and `npm run build` steps work. It is not uncommon for these steps to pass and for bugs to still appear after publishing of the framework, so manual testing after publishing should be done as well.
 
@@ -170,3 +170,35 @@ To test with projects other than `example-project` on your local machine, npm li
   Further link troubleshooting steps:
   * If still issue you can fully unlink and relink the geoprocessing project as a global npm package. `npm unlink @seasketch/geoprocessing` in the geoprocessing package.  If you run `npm list -g --depth 0` and still see the geoprocessing package globally then also run `npm unlink -g @seasketch/geoprocessing`.  Now follow the complete steps again to relink.
   * If still issue, then consider also deleting your `node_modules` directory and `package-lock.json` file in your project directory to start fresh as they may have been put into an incosistent state by the linking.
+
+  # Publishing
+
+To publish a new release of the framework, make sure you are in the `master` branch with no outstanding code changes. Then run the following:
+```sh
+npm run publish:stable
+```
+
+By default, a stable release will be tagged as `latest` so that users installing from npm will get it by default.
+
+Please follow [semantic versioning conventions](https://semver.org/).  This will generate new build artifacts in the `dist` folder first using the `prepare` script.
+
+# Alpha and Beta Canary Releases
+
+You can also publish `alpha` or `beta` canary releases out-of-band to quickly test new features and publish them, without bumping the version number. These releases are not tagged as `latest`, so they aren't installed unless a user targets them specifically.  Make sure that you create them from the dev branch.
+
+```sh
+npm run publish:alpha:canary
+npm run publish:beta:canary
+```
+
+Assuming the current GP version is say 0.15.0, and you've made 5 commits to the dev branch since the last release, this should publish a minor canary release called `0.15.1-alpha.5` or `0.15.1-beta.5`.  As you push more commits to the dev branch, you can publish again at any time and the commit number will increment so that there isn't a name collision.
+
+# Experimental Releases
+
+If you want to work on a feature outside of dev in a feature branch, and publish it and test it, you can publish it as an `experiment`.  Make sure that you publish it from a feature branch, typically with the same name you will give your experiment.
+
+```sh
+EXPERIMENT_ID=my_branch_name npm run publish:experimental:canary
+```
+
+Assuming your branch name is `node16-webpack5`, the current GP version is 0.15.0, and your feature branch is 28 commits ahead of the last release tag, this should publish a minor release called `0.15.1-experimental-node16-webpack5.28`. As you push more commits to your experimental branch, you can publish again at any time and the commit number will increment so that there isn't a name collision.

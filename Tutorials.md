@@ -1,11 +1,40 @@
-The following tutorials walk through creating and managing a `geoprocessing` project from start to finish.  [fsm-reports](https://github.com/seasketch/fsm-reports) is an example of a fully established project.
+The tutorials will teach you how to create, deploy and manage a cloud-native `geoprocessing` project.  But there is a limit to what they teach and there is a limit to what this framework does out of the box.
 
-* [Initial System Setup](#initial-system-setup)
-* [Getting Started](#getting-started)
-* [Creating a New Geoprocessing Project](#creating-a-new-geoprocessing-project)
-* []()
+At the point you need to extend the framework, build new functions and UI components, or you run into issues specific to your system, you will need have additional skills.
 
-# Getting Started
+Here is a short list of resources to help you:
+* [Git and Github](https://www.youtube.com/watch?v=RGOj5yH7evk)
+* [Node JS](https://www.freecodecamp.org/news/what-is-node-js/) development
+* [VSCode](https://www.youtube.com/watch?v=WPqXP_kLzpo) integrated development environment (IDE)
+* [Code debugging](https://www.freecodecamp.org/news/what-is-debugging-how-to-debug-code/)
+* [Bash](https://www.freecodecamp.org/news/linux-command-line-bash-tutorial/) command line
+* [React](https://www.freecodecamp.org/learn/front-end-development-libraries/#react) user interface development
+* [Typescript](https://www.freecodecamp.org/news/programming-in-typescript/) code development
+* [QGIS](https://www.qgis.org/en/site/) and [tutorials](https://www.qgistutorials.com/en/)
+* [GDAL](https://gdal.org/index.html) and [tutorials](https://gdal.org/tutorials/index.html)
+
+# Tutorial List
+* [Initial system setup](#initial-system-setup)
+* [Getting started](#getting-started)
+* [Create a new geoprocessing project](#create-a-new-geoprocessing-project)
+* [Link project data](#link-project-data)
+* [Import a datasource](#import-a-datasource)
+* [First build and deploy](#first-build-and-deploy)
+* [Publish a datasource](#publish-a-datasource)
+* [Generate test sketches](#generate-test-sketches)
+* [Create a preprocessing function](#create-a-preprocessing-function)
+* [Create a geoprocessing function](#create-a-geoprocessing-function)
+* [Create a report UI client](#create-a-report-ui-client)
+* [Integration with SeaSketch](#integration-with-seasketch)
+* [Setup an existing geoprocessing project](#setup-an-exising-geoprocessing-project)
+
+# Initial System Setup
+
+This tutorial gets your system ready to [create a new geoprocessing project](#create-a-new-geoprocessing-project) or [setup an existing project](#setup-an-exising-geoprocessing-project).
+
+Examples of existing projects for reference and inspiration:
+* [FSM Reports](https://github.com/seasketch/fsm-reports)
+* [Samoa Reports](https://github.com/seasketch/samoa-reports)
 
 You will need a computer running at least:
 * Windows 11
@@ -14,34 +43,6 @@ You will need a computer running at least:
 
 Web browser
 * Chrome is the most common but Firefox, Safari, Edge can also work.  Their developer tools will all be a little different.
-
-## Skills Required
-
-The tutorials will only walk you through the initial setup of the software. You may want to further customize the reports or run into an issue on your system that you need to work around or fix.  Here are some specific skills that you may need to develop to be successful:
-* Installing and running software in your operating system
-* [Git and Github](https://www.youtube.com/watch?v=RGOj5yH7evk)
-* [Node JS](https://www.freecodecamp.org/news/what-is-node-js/) development
-* [VSCode](https://www.youtube.com/watch?v=WPqXP_kLzpo) integrated development environment (IDE)
-* [code debugging](https://www.freecodecamp.org/news/what-is-debugging-how-to-debug-code/)
-* [bash](https://www.freecodecamp.org/news/linux-command-line-bash-tutorial/) command line
-* [react](https://www.freecodecamp.org/learn/front-end-development-libraries/#react) user interface development
-* [typescript](https://www.freecodecamp.org/news/programming-in-typescript/) code development
-
-## Building Blocks
-
-Your computer will interact with a number of building blocks when creating a `geoprocessing` project, many of which are 3rd party software and services. The main building blocks include:
-* [Github](https://github.com/seasketch/geoprocessing) - hosts the `geoprocessing` code repository.  It's also the recommended place to host your geoprocessing project.
-* [NPM](https://www.npmjs.com/package/@seasketch/geoprocessing) - the Node Package Manager or NPM, hosts the `geoprocessing` Javascript package and allows it to be installed on your computer. It consists of an online repository for hosting Javascript packages, and a client library that is bundled with NodeJS on your local computer.
-* [NodeJS](https://nodejs.org/en/) - an open source, cross-platform Javascript environment that allows Javascript code to be run on your computer.  The `geoprocessing` framework is written almost entirely in Typescript, which is converted to Javascript.  Every time you run a geoprocessing command, NodeJS is what is used behind the scenes to execute it.
-* [Docker hub](https://hub.docker.com/repository/docker/seasketch) - Docker Hub is a container image registry.  Container images are lightweight, standalone, executable packages of software that include everything needed to be self-sufficient: code, runtime, system tools, system libraries and settings.  Docker Hub publishes the `geoprocessing` docker container images including `geoprocessing-workspace` and `geoprocessing-db`, which together provide a full suite of geospatial software needed by the geoprocessing framework, and that you can use for working with and publishing your geospatial data.
-* [Docker Desktop](https://www.docker.com/products/docker-desktop/) - software used to create and run instances of the `geoprocessing` container images on the users computer.  For Windows users, it also provides a way to install and run the geoprocessing framework within the Windows Subsystem for Linux (WSL).
-* [VS Code](https://code.visualstudio.com/) - provides an integrated development environment (IDE) for managing a geoprocessing project including code editing, command-line terminal, Github integration, and more.
-* [Amazon Web Service (AWS)](https://aws.amazon.com/what-is-aws/) - AWS is the cloud service provider that ultimately hosts your geoprocessing project and integrates with a SeaSketch project to run reports on demand.  It provisions the necessary storage, compute and database infrastructure automatically using [CDK](https://aws.amazon.com/cdk/).
-
-# Initial System Setup
-
-This tutorial sets up your system and gets it ready to create a new `geoprocessing` project or run an existing project..
-
 ## MacOS
 
 * Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) for either Apple chip or Intel chip as appropriate to your system and make sure it's running.
@@ -81,6 +82,8 @@ In Ubuntu:
 At this point your system is ready for you to `create a new project`, or `setup an existing project`
 
 # Create a New Geoprocessing Project
+
+Assuming [initial system setup](#initial-system-setup) is complete, this tutorial walks through generating a new geoprocessing project codebase and committing it to Github.
 
 Windows:
 * Open start menu -> `Ubuntu on Windows`
@@ -266,46 +269,7 @@ For all of these options, you can tell if your data is out of sync:
 * `data/src` is out of date if the `Date modified` timestamp for a file is older than the timestamp for the same file wherever you source and copy your data from.
 * `data/dist` is out of date with `data/src` if the `Date modified` timestampe for a file is older than the timestamp for the same file in `data/src`.
 
-# Setup an exising project on your local system
-
-This use case is where a geoprocessing project already exists, but it was developed on a different computer.
-
-## Link your source data
-
-1. figure out [which option](#link-project-data) was used to bring data into your geoprocessing project, and follow the steps to set it up.
-  * Option 1, you're good to go, the data should already be in `data/src` and src paths in `project/datasources.json` should have relative paths pointing into it.
-  * Option 2, Look at `project/datasources.json` for the existing datasource paths and if your data file paths and operating system match you may be good to go.  Try re-importing your data as below, and if it fails consider migrating to Option 1 or 3.
-  * Option 3, you'll just need to symlink the `data/src` project directory to your data.  Make sure you point it to the right level of your data folder.  Check the src paths in `project/datasources.json`.  If for example the source paths start with `data/src/Data_Received/...` and your data directory is at `/Users/alex/Library/CloudStorage/Box-Box/ProjectX/Data_Received`, you want to create your symlink as such
-
-```
-ln -s /Users/alex/Library/CloudStorage/Box-Box/ProjectX data/src
-```
-
-Assuming `data/src` is now populated, you need to ensure everything is in order
-
-2. Reimport your data
-
-This will re-import, transform, and export your data to `data/dist`, which is probably currently empty.
-
-```
-npm run reimport:data
-```
-Say yes to reimporting all datasources, and no to publishing them (we'll get to that).
-
-If you see error, look at what they say.  If they say datasources are not being found at their path, then something is wrong with your drive sync (files might be missing), or with your symlink if you used option 3.
-
-If all is well, you should see no error, and `data/dist` should be populated with files. In the Version Control panel your datasources.json file will have changes, including some updated timestamps.
-
-But what if git changes show a lot of red and green?
-  * You should look closer at what's happening.  If parts of the file are being re-ordered, that may just be because Javascript is being a little bit different in how it generates JSON files from the other computer.
-  * If you are seeing changes to your keyStats values however (area, sum, count), then your datasources may be different from the last person that ran it.  You will want to make sure you aren't using an outdated older version.  If you are using an updated more recent version, then convince yourself the changes are what you expect, for example total area increases or decreases.
-
-What if you just can't your data synced properly, and you just need to move forward?
-* If the project was deployed to AWS, then there will be a copy of the published data in the `datasets` bucket in AWS S3.
-* To copy this data from AWS back to your `data/dist` directory use the following, assuming your git repo is named `samoa-reports`
-  * `aws s3 sync s3://gp-samoa-reports-datasets data/dist`
-
-# Importing a Datasource
+# Import a datasource
 
 The `import:data` command will import used to:
 * Read a dataset from `data/src`
@@ -346,19 +310,138 @@ The solution for large datasets is to subdivide them into reasonably sized chunk
 
 ![subdivision process](https://user-images.githubusercontent.com/511063/79161015-a0375e80-7d8f-11ea-87a9-0658777f2f90.jpg)
 
-# Publishing a Datasource
+# First build and deploy
 
-# Creating A Preprocessing Function
+## Setup AWS
 
-ToDo: using global eez and land datasources
+You will need to create an AWS account with an admin user, allowing the framework to deploy your project using CloudFormation. A payment method such as a credit card will be required.
 
-# Creating A Geoprocessing Function
+Expected cost: [free](https://aws.amazon.com/free) to a few dollars per month.  You will be able to track this.
 
-Geoprocessing projects have a number of npm scripts available. Run `npm run create:function`, and choose "Geoprocessing" for the function type. After following the prompts a template function implementation and unit test file will appear under `src/functions`, as well as a new entry in `geoprocessing.json`. Run `npm test` to run these new unit tests against your examples and verify the initialization of the project if you'd like.
+Note, you are not required to complete this step until you want to deploy your project and integrate it with SeaSketch.  Until then, you can do everything except `publish` data or `deploy` your project.
 
-To implement the geoprocessing function, modify the template to incoporate new spatial operations or data. The framework expects your function to accept a Sketch or Sketch Collection (GeoJSON will certain required properties), and it can return any json-serializable object. It can be very helpful to implement a Typescript interface definition to help debug your function and aid the development of the report client ui, and the template includes such a definition to start with.
+* Create an Amazon [AWS account] such that you can login and access the main AWS Console page (https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/).
+* Create an AWS IAM [admin account](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html).  This is what you will use to manage projects.
 
-# Running unit tests
+Then install `awscli`, which will allow you to deploy your project.
+
+## MacOS
+* Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) it with your IAM account credentials.
+
+## Windows
+Install [awscli for Windows](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html). This should establish a new or default AWS profile with admin credentials and configure it for use with your Windows shell environment.
+
+Assuming your username is `alex`, confirm you now have the following files under Windows.
+```
+C:\Users\alex\.aws\credentials
+C:\Users\alex\.aws\config
+```
+
+Now, open a Ubuntu shell and edit your bash environment variables to [point to those files](https://stackoverflow.com/questions/52238512/how-to-access-aws-config-file-from-wsl-windows-subsystem-for-linux/53083079#53083079).
+
+Add the following to your startup `.bashrc` file.
+```
+export AWS_SHARED_CREDENTIALS_FILE=/mnt/c/Users/alex/.aws/credentials
+export AWS_CONFIG_FILE=/mnt/c/Users/alex/.aws/config
+```
+[How do I do that?](Tipsandtricks#editing-your-startup-bash-script-in-ubuntu)
+```
+
+Now, verify the environment variables are set
+```
+echo $AWS_SHARED_CREDENTIALS_FILE
+echo $AWS_CONFIG_FILE
+```
+
+## Confirm awscli is working
+
+To check if awscli is configured run the following:
+```
+aws configure list
+```
+
+If no values are listed, then the AWS CLI is not configured properly.  Go back and check everything over for this step.
+
+## Build your project
+
+A `build` of your application packages it for deployment.  Specifically it:
+* Checks all the Typescript code to make sure it's valid and types are used properly.
+* Transpiles all Typescript to Javascript
+* Bundles UI report clients into the `.build-web` directory
+* Bundles geoprocessing and preprocessing functions into the `.build` directory.
+
+Before you build, you should `npm run test` and make sure all tests are passing and the output of smoke tests hasn't changed unexpectedly.
+
+To build your application run the following:
+```bash
+npm run build
+```
+
+### Debugging build failure
+
+If the build step fails, you will need to look at the error message and figure out what you need to do.  Did it fail in building the functions or the clients?  99% of the time you should be able to catch these errors sooner.  If VSCode finds invalid Typescript code, it will warn you with files marked in `red` in the Explorer panel or with red markes and squiggle text in any of the files.
+
+If you're still not sure try some of the following:
+* Run your smoke tests, see if they pass
+* When was the last time your build did succeed?  You can be sure the error is caused by a change you made since then either in your project code, by upgrading your geoprocessing library version and not migratin fully, or by changing something on your system.
+* You can stash your current changes or commit them to a branch so they are not lost.  Then sequentially check out previous commits of the code until you find one that builds properly.  Now you know that the next commit cause the build error.
+
+## Deploy your project
+
+A `deploy` of your application uses [`aws-cdk`](https://aws.amazon.com/cdk/) to inspect your local build and automatically provision all of the necessary AWS resources as a single [CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) stack.
+
+This includes:
+* S3 storage buckets for publishing datasources and containing bundled Report UI components
+* Lambda functions that run preprocessing and geoprocessing functions on-demand
+* A Gateway with REST API and Web Socket API for clients like SeaSketch to discover, access, and run all project resources over the Internet.
+* A DynamoDB database for caching function results
+
+For every deploy after the first, it is smart enough to compute the changeset between your local build and the published stack and modify the stack automatically.
+
+To deploy your project run the following:
+```bash
+npm run deploy
+```
+
+When the command completes, the stack should now be deployed.  It should print out a list of URL's for accessing stack resources.  You do not need to write these down.  You can run the `npm run url` command at any time and it will output the RestApiUrl, which is the main URL you care about for integration with SeaSketch. After deploy a `cdk-outputs.json` file will also have been generated in the top-level directory of your project with the full list of URL's. This file is not checked into the code repository.
+
+Example:
+```
+{
+  "gp-samoa-reports": {
+    "clientDistributionUrl": "abcdefg.cloudfront.net",
+    "clientBucketUrl": "https://s3.us-west-2.amazonaws.com/gp-samoa-reports-client",
+    "datasetBucketUrl": "https://s3.us-west-2.amazonaws.com/gp-samoa-reports-datasets",
+    "GpRestApiEndpointBF901973": "https://tuvwxyz.execute-api.us-west-2.amazonaws.com/prod/",
+    "restApiUrl": "https://tuvwxyz.execute-api.us-west-2.amazonaws.com/prod/",
+    "socketApiUrl": "wss://lmnop.execute-api.us-west-2.amazonaws.com"
+  }
+}
+```
+### Debugging deploy
+
+* If your AWS credentials are not setup and linked properly, you will get an error here.  Go back and [fix it](#setup-aws).
+
+* The very first time you deploy any project to a given AWS data center (e.g. us-west-1), it may ask you to bootstrap cdk first.  Simply run the following:
+```
+npm run bootstrap
+```
+Then `deploy` again.
+
+* If your deploy fails and it's not the first time you deployed, it may tell you it has performed a `Rollback` on the deployed stack to its previous state.  This may or may not be successful. You'll want to verify that your project is still working properly within SeaSketch.  If it's not you can always destroy your stack by running:
+```
+npm run destroy
+```
+
+Once complete, you will need to `build` and `deploy` again.
+
+# Publish a datasource
+
+# Create SeaSketch project and generate test sketches
+
+...
+
+# Running smoke tests
 
 When generating geoprocessing function templates using npm scripts, two test files will also be created (e.g. `functions/myFunctionSmoke.test.ts` and `functions/myFunctionUnit.test.ts` ). The smoke tests have 2 objectives: make sure your function exists and write out the results of the runs with the example sketches. The unit tests execute the functions and can be used to test correct output values. All unit tests can be run using `npm test`. This template by default will run your function against all sketches in `examples/sketches` and save the output to `examples/output`, which will be used when debugging the geoprocessing clients. 
 
@@ -373,69 +456,40 @@ You can also run a target test by using the -t option, for example, running just
 npm test -- -t=areaTest #run target test 'areaTest'
 ```
 
-# Debugging unit tests
+## Using SeaSketch
 
-Each project you create includes a debug launcher which is useful for debugging your function.  With the geoprocessing repo checked out and open in VSCode, just add a breakpoint or a `debugger` call in one of your tests or in one of your functions, click the `Debug` menu in the left toolbar (picture of a bug) and select the appropriate package.  The debugger should break at the appropriate place.
+## From GeoJSON
+# Create a Preprocessing function
 
-# Creating a geoprocessing client
+ToDo: using global eez and land datasources
+
+# Create a geoprocessing function
+
+Geoprocessing projects have a number of npm scripts available. Run `npm run create:function`, and choose "Geoprocessing" for the function type. After following the prompts a template function implementation and unit test file will appear under `src/functions`, as well as a new entry in `geoprocessing.json`. Run `npm test` to run these new unit tests against your examples and verify the initialization of the project if you'd like.
+
+To implement the geoprocessing function, modify the template to incoporate new spatial operations or data. The framework expects your function to accept a Sketch or Sketch Collection (GeoJSON will certain required properties), and it can return any json-serializable object. It can be very helpful to implement a Typescript interface definition to help debug your function and aid the development of the report client ui, and the template includes such a definition to start with.
+
+# Create a report UI client
 
 Client report UI's are React components that run in iframes within SeaSketch. To generate a new report, run `npm run create:client`. This will create a template under `src/clients/` along with a simple unit test and entry in `geoprocessing.json`. 
 
 The framework uses [Storybook](https://storybook.js.org/) to provide a environment to test your client using the results of your geoprocessing functions run on `examples/sketches`. To start, run `npm run storybook`. Be sure to run `npm test` to generate or update test outputs before using the storybook.
 
-# Cloud Formation Setup
-
-This isn't needed until you are ready to deploy your project on Amazon's servers.
-
-* Create an Amazon [AWS account] such that you can login and access the main AWS Console page (https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/).  You will find there is a fairly generous [free tier](https://aws.amazon.com/free)
-* Create an AWS IAM [admin account](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html).  This is what you will use to manage projects.
-
-## MacOS
-* Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) it with your IAM account credentials.
-
-## Windows
-Install [awscli for Windows](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html). This should establish a new or default AWS profile with admin credentials and configure it for use with your Windows shell environment.
-
-Assuming your username is `alex`, confirm you now have the following files under Windows.
-```
-C:\Users\alex\.aws\credentials
-C:\Users\alex\.aws\config
-```
-
-Now, open a Ubuntu shell and edit your bash environment variables to [point to these files](https://stackoverflow.com/questions/52238512/how-to-access-aws-config-file-from-wsl-windows-subsystem-for-linux/53083079#53083079).
-
-
-```
-vi ~/.bashrc
-
-# Paste the following
-export AWS_SHARED_CREDENTIALS_FILE=/mnt/c/Users/alex/.aws/credentials
-export AWS_CONFIG_FILE=/mnt/c/Users/alex/.aws/config
-```
-
-Save and exit the file.  Then source it, or close and restart your Ubuntu shell
-```
-source ~/.bashrc
-
-# Verify
-echo $AWS_SHARED_CREDENTIALS_FILE
-/mnt/c/Users/alex/.aws/credentials
-```
-
-# Deployment
-
-```bash
-npm run build
-npm run deploy
-```
-
-After running deploy the service metadata endpoint will be shown. This can be referenced when linking to SeaSketch.
-
 # Integration with SeaSketch
 
-You will need the url shown after deploying the project, or need to retrieve it using `AWS_PROFILE=my-profile npm run url`. This url, along with the name of the report client, can be entered into the Sketch Class admin interface.
+To integrate with SeaSketch, you should really have at least one `preprocessing` function, one `geoprocessing` function, and one report client.
+
+all you need is your Rest API URL from your [deploy step](#deploy-your-project).
+
+Now go to this URL in your browser.  You should see JSON output listing out all of your published assets.
+
+[ToDo, SeaSketch steps]
 
 ![sketch class admin screenshot](https://user-images.githubusercontent.com/511063/79162748-a7ac3700-7d92-11ea-9f30-2272fea15299.png)
+
+# Debugging unit tests
+
+Each project you create includes a debug launcher which is useful for debugging your function.  With the geoprocessing repo checked out and open in VSCode, just add a breakpoint or a `debugger` call in one of your tests or in one of your functions, click the `Debug` menu in the left toolbar (picture of a bug) and select the appropriate package.  The debugger should break at the appropriate place.
 
 # Populating the project with SeaSketch example inputs
 
@@ -458,3 +512,44 @@ npm update @seasketch/geoprocessing@latest
 ```
 
 You should then run `npm test` and `npm build` to see if anything is broken.  As long as this project is below version 1.0 then there could be breaking changes at any time but it should be limited to minor release increments (0.x) and not point releases (0.x.y).  Consults the [CHANGELOG](CHANGELOG.md) for tips on where to look, and what new features you can now take advantage of.
+
+# Extending your project
+
+# Setup an exising geoprocessing project
+
+This use case is where a geoprocessing project already exists, but it was developed on a different computer.
+
+## Link your source data
+
+1. figure out [which option](#link-project-data) was used to bring data into your geoprocessing project, and follow the steps to set it up.
+  * Option 1, you're good to go, the data should already be in `data/src` and src paths in `project/datasources.json` should have relative paths pointing into it.
+  * Option 2, Look at `project/datasources.json` for the existing datasource paths and if your data file paths and operating system match you may be good to go.  Try re-importing your data as below, and if it fails consider migrating to Option 1 or 3.
+  * Option 3, you'll just need to symlink the `data/src` project directory to your data.  Make sure you point it to the right level of your data folder.  Check the src paths in `project/datasources.json`.  If for example the source paths start with `data/src/Data_Received/...` and your data directory is at `/Users/alex/Library/CloudStorage/Box-Box/ProjectX/Data_Received`, you want to create your symlink as such
+
+```
+ln -s /Users/alex/Library/CloudStorage/Box-Box/ProjectX data/src
+```
+
+Assuming `data/src` is now populated, you need to ensure everything is in order
+
+2. Reimport your data
+
+This will re-import, transform, and export your data to `data/dist`, which is probably currently empty.
+
+```
+npm run reimport:data
+```
+Say yes to reimporting all datasources, and no to publishing them (we'll get to that).
+
+If you see error, look at what they say.  If they say datasources are not being found at their path, then something is wrong with your drive sync (files might be missing), or with your symlink if you used option 3.
+
+If all is well, you should see no error, and `data/dist` should be populated with files. In the Version Control panel your datasources.json file will have changes, including some updated timestamps.
+
+But what if git changes show a lot of red and green?
+  * You should look closer at what's happening.  If parts of the file are being re-ordered, that may just be because Javascript is being a little bit different in how it generates JSON files from the other computer.
+  * If you are seeing changes to your keyStats values however (area, sum, count), then your datasources may be different from the last person that ran it.  You will want to make sure you aren't using an outdated older version.  If you are using an updated more recent version, then convince yourself the changes are what you expect, for example total area increases or decreases.
+
+What if you just can't your data synced properly, and you just need to move forward?
+* If the project was deployed to AWS, then there will be a copy of the published data in the `datasets` bucket in AWS S3.
+* To copy this data from AWS back to your `data/dist` directory use the following, assuming your git repo is named `samoa-reports`
+  * `aws s3 sync s3://gp-samoa-reports-datasets data/dist`

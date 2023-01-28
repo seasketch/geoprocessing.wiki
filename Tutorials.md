@@ -285,31 +285,6 @@ First, convert to a format that GDAL can read by default:
 * GeoTIFF
 * and more [raster](https://gdal.org/drivers/raster/index.html) and [vector](https://gdal.org/drivers/vector/index.html) formats
 
-You're data may already be in these formats
-
-Implementing geoprocessing for vector data typically will involve data encoded as GeoJSON for use with libraries such as [turf](https://turfjs.org/) and [martinez-polygon-clipping](https://github.com/w8r/martinez). The efficiency of functions is largely determined by how these data are represented. Here are a few important points to keep in mind when preparing data:
-
-  * Lambda functions are limited to 3gb of memory, max
-  * Lambda "cold-starts" will start to slow with bundle sizes > 1-2 MB
-  * A decimal precision of 6 digits in GeoJSON represents 10 cm of resolution (Anything higher is a waste, but by default most datasets are wasteful)
-  * A large driver of size in many datasets is often the complex shoreline, which may be simplified without harm in some cases.
-
-Projects start with a location under `data/` designed to facilitate workflows to turn raw data into efficient encodings for use with lambda functions. It includes a Dockerfile and docker-compose setup with a PostGIS database and OGR/GDAL tools that can run data prep tasks without dependence on the configuration of the author's desktop machine. More details on this setup can be found in the [data/README.md](https://github.com/seasketch/geoprocessing/blob/master/packages/geoprocessing/templates/project/data/README.md) file.
-
-## Packaging data with lambda vs serving over the network
-
-For small datasets there's no need to complicate deployment. GeoJSON encodings of these data can be directly imported as a module and the framework will bundle these data into the lambda javascript code using webpack.
-
-```ts
-import ports from "../../data/dist/ports.json"; // 12kB
-```
-
-When building lambda functions, the system will warn when the bundle size exceeds 500kB and that threshold can be reached very quickly. Exceeding these guidelines may mean increasingly slower cold-starts.  The limit may be closer to multiple megabytes now. Cold starts occur when the AWS Lambda system starts a new Lambda instance rather than reusing one already in memory and ready to go. With even a 30mb file this can take longer than 10 seconds.
-
-The solution for large datasets is to subdivide them into reasonably sized chunks stored in network storage (s3), create an spatial index of bundle locations, and then have Lambda functions load just the subset of the data they need for analysis in a particular region. Geoprocessing function handlers can then use these data services by creating a new `VectorDataSource`.  Instances of `VectorDataSource` can efficienctly fetch files for a bounding box and even cache them for use in requests for nearby regions.
-
-![subdivision process](https://user-images.githubusercontent.com/511063/79161015-a0375e80-7d8f-11ea-87a9-0658777f2f90.jpg)
-
 # First build and deploy
 
 ## Setup AWS
@@ -553,3 +528,11 @@ What if you just can't your data synced properly, and you just need to move forw
 * If the project was deployed to AWS, then there will be a copy of the published data in the `datasets` bucket in AWS S3.
 * To copy this data from AWS back to your `data/dist` directory use the following, assuming your git repo is named `samoa-reports`
   * `aws s3 sync s3://gp-samoa-reports-datasets data/dist`
+
+# Subdivided datasources
+
+If you have very large polygon datasets with very large complex polygons, the standard data import process, may not be sufficient.  An alternative is to use subdivision.  One day this should be integrated into `data:import` but for now it is completely separate.  This is the method that is used for the global `land` and `eez` datasources.
+
+The purpose is to subdivide polygons into reasonably sized chunks stored in network storage (s3), create an spatial index of bundle locations, and then have Lambda functions load just the subset of the data they need for analysis in a particular region. Geoprocessing function handlers can then use these data services by creating a new `VectorDataSource`.  Instances of `VectorDataSource` can efficienctly fetch files for a bounding box and even cache them for use in requests for nearby regions.
+
+![subdivision process](https://user-images.githubusercontent.com/511063/79161015-a0375e80-7d8f-11ea-87a9-0658777f2f90.jpg)

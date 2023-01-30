@@ -1,27 +1,31 @@
+- [Common commands](#common-commands)
+- [Documentation](#documentation)
+- [Core library setup](#core-library-setup)
+- [Make code changes](#make-code-changes)
+- [Debugging](#debugging)
+- [Storybook components](#storybook-components)
+- [Testing integration with project implementations](#testing-integration-with-project-implementations)
 
+# Common commands
 
-* [Contributing](#contributing)
-  - [Quickstart](#quickstart)
-  - [Installation](#installation)
-  - [Editor setup and style guidelines](#editor-setup-and-style-guidelines)
-    - [Extensions](#extensions)
-  - [Make code changes](#make-code-changes)
-  - [Debugging](#debugging)
-    - [Debugging Functions](#debugging-functions)
-  - [Storybook components](#storybook-components)
-  - [Testing integration with project implementations](#testing-integration-with-project-implementations)
+- `npm install` - installs dependencies and runs postinstall scripts for all packages using `lerna bootstrap`
+- `npm test` - runs test suite for all packages
+- `npm run clean` - clean up build artifacts by recursively removing files and directories not under version control including git ignored files.
+- `npm run start-storybook` - start the storybook server and opn UI component library in your browser.  Auto-refreshes on update.
 
-To contribute to @seasketch/geoprocessing please create a new branch for feature work and a pull request when ready to merge into master. Setting up your development environment as detailed below will make for a smoother process.
+Th geoprocessing code repository is setup as a "monorepo" managed by [Lerna](https://github.com/lerna/lerna).  It contains multiple `packages` including the core `geoprocessing` library, and then multiple user-installable `templates`.  These templates are bundled into the core library at build time.
 
-# Common Commands
+# Documentation
 
-* `npm install` - installs dependencies and runs postinstall scripts for all packages using `lerna bootstrap`
-* `npm test` - runs test suite for all packages
-* `npm run clean` - clean up build artifacts by recursively removing files and directories not under version control including git ignored files.
+documentation is maintained in the [wiki](https://github.com/seasketch/geoprocessing/wiki).  You can edit the wiki using the Github web editor, or edit it locally and commit changes.
 
-# Installation
+VSCode provides excellent features for [editing markdown](https://code.visualstudio.com/docs/languages/markdown#_editing-markdown) as well as [previewing](https://code.visualstudio.com/docs/languages/markdown#_markdown-preview) and is highly recommended for all but small changes.
 
-This repository is setup as a "monorepo" managed by [Lerna](https://github.com/lerna/lerna), with two packages under `packages/`. These include the geoprocessing library itself and an example project that can be used to test functionality. To work on the library, checkout the repo and run the install script.  This will install lerna, bootstrap each package, and prepare an initial build of the geoprocessing library.
+# Core library setup
+
+To contribute to the library, you'll need to set it up on your local system.  First, follow the base [setup tutorial](Tutorials#initial-system-setup).
+
+Then checkout the repo and run the install script.  This will install lerna, bootstrap each package, and prepare an initial build of the geoprocessing library.
 
 ```sh
 git clone https://github.com/seasketch/geoprocessing.git
@@ -30,63 +34,41 @@ npm install
 ```
 
 You should now be able to run tests for all packages
+
 ```sh
 npm run test
 ```
-
-# Project init with non-latest version
-
-To install something other than the `latest` version published to NPM, provide the explicit version.  For example:
-```sh
-npx @seasketch/geoprocessing@0.15.1-beta.1 init 0.15.1-beta.1
-```
-
-# Editor setup and style guidelines
-
-You can use whatever code editor you want, however [VS Code](https://code.visualstudio.com/) provides some nice nice features for Typescript development and this project is configured to take advantage of them.  To start using them, simply open the root folder of this repo in VS Code.
-* autocompletion
-* built-in type docs
-* hide generated files
-* run build steps, etc
-* geojson file Intellisense and error detection - open a file and hover over features and red error squiggles to get information
-
-## Extensions
-
-A number of VSCode extensions are also recommended by the workspace for installation.  If you are not prompted to install, you will need to go to the Extensions screen and look for the `Workspace recommended`.  You can filter for this.
-
-![Install All extensions screenshot](https://user-images.githubusercontent.com/511063/79138662-be8a6380-7d69-11ea-96f4-20a759192434.png)
-
-* TSLint - provides 
-* Prettier - automatic code formatting on save
-* Map preview - open a geojson file and click the globe icon to view the features on a map in another vscode tab
 
 # Make code changes
 
 Any changes you make to the Typescript code in `src` won't be reflected in the Javascript code in `dist` until you compile it.  You can do this a few different ways.  Watch modes are useful for active development, new changes will be compiled automatically as you go.
 
 VS Code - Press Command+Shift+B to open the build menu
-* `geoprocessing build` - build core library
-* `geoprocessing build scripts` - build scripts only
-* `geoprocessing watch` - build core library and watch for changes
-* `geoprocessing watch scripts` - build scripts only and watch for changes
+
+- `geoprocessing build` - build core library
+- `geoprocessing build scripts` - build scripts only
+- `geoprocessing watch` - build core library and watch for changes
+- `geoprocessing watch scripts` - build scripts only and watch for changes
 
 CLI - from packages/geoprocessing folder
-* `npm run prepare` - compile core Typescript library and scripts using `tsc`.  Also runs automatically on initial install and publish
-* `npm run watch` - build core library and watch for changes
-* `npm run watch:scripts` - build scripts only and watch for changes
+
+- `npm run prepare` - compile core Typescript library and scripts using `tsc`.  Also runs automatically on initial install and publish
+- `npm run watch` - build core library and watch for changes
+- `npm run watch:scripts` - build scripts only and watch for changes
 
 # Testing
 
 Within the geoprocessing package, there are numerous test commands that run different groups of tests.  Some of these test commands start an accompanying web server on port 8080 automatically, and some require that you do that on your own before running the test command.
 
 Test groups:
-* `unit`: bite size tests for a specific function or small component of the system.
-* `e2e`: end-to-end tests that test larger parts of the system. May make network calls, make system calls, or expect a web server on a specific port.  These tests may take longer, or only run locally, and therefore are often excluded by a test command, or not run in CI.  Be aware of this and have a regiment of running e2e tests.
-* `smoke`: tests that make sure a functions/components main functionality is working (e.g. reference to hardware that doesn't smoke when you turn it on).  The core geoprocessing library doesn't really have tests with this group name but it could, opting to just call them unit tests, but in project-space, every geoprocessing function has an accompanying smoke test, and suite of sketches for running against to verify successful output.
+
+- `unit`: bite size tests for a specific function or small component of the system.
+- `e2e`: end-to-end tests that test larger parts of the system. May make network calls, make system calls, or expect a web server on a specific port.  These tests may take longer, or only run locally, and therefore are often excluded by a test command, or not run in CI.  Be aware of this and have a regiment of running e2e tests.
+- `smoke`: tests that make sure a functions/components main functionality is working (e.g. reference to hardware that doesn't smoke when you turn it on).  The core geoprocessing library doesn't really have tests with this group name but it could, opting to just call them unit tests, but in project-space, every geoprocessing function has an accompanying smoke test, and suite of sketches for running against to verify successful output.
 
 To assign a test file to a specific group, add the following comment to the header of your test file.  Jest will only run the test if the `unit` group is included in the test run (by default all groups will be included unless you specifically whitelist or blacklist
 
-```
+```javascript
 /**
  * @group unit
  */
@@ -94,7 +76,7 @@ To assign a test file to a specific group, add the following comment to the head
 
 If your test file has dependencies (like Geoblaze for example) that requires a full node environment and all of its base modules to operate (Jest by default I think uses a lighter weight environment that runs faster?), then you need at add a directive for that in your test file.  For example:
 
-```
+```javascript
 /**
  * @jest-environment node
  * @group e2e
@@ -118,7 +100,8 @@ Rundown of the various test commands.  These are really just shortcuts to runnin
 ## Matching test
 
 For example a matching test command to run a specific test or set of tests could be as follows:
-```
+
+```bash
 npm run test:matching keyBy
 or
 npm run test:scripts:local:matching importVectorDatasource
@@ -131,7 +114,8 @@ See Jest docs for more info.  The command will match on the name you give within
 # Local web server
 
 A local web server is used to serve test data on port 8080 within many e2e tests.  Test commands will only auto-start a web server if it includes the e2e group and isn't a matcher command.  If you want to run a matcher command that runs e2e tests, then you'll need to start your own web server using the following command:
-```
+
+```bash
 npm run start-data
 ```
 
@@ -148,11 +132,12 @@ The geoprocessing library and example-project both provide debug launchers for t
 ## Debugging Functions
 
 As you build report functions, using console logging or inspecting with a VSCode debugger may not be enough.  You may want to make sure the output is properly formatted JSON/GeoJSON, or looks appropriate on a map, or try using the file in another software library. Here's a simple workflow that can make this easier:
-* Write a unit test that calls your function
-* In your function, use the `toJsonFile` helper to write out any Javascript object to a nicely formatted file.
-* If you output a `.geojson` file you can open it in vscode, check for errors, and view it using the Map Preview extension.
-* Make any necessary changes to your code and run the test again to regenerate the files.
-* Clean up your temporary files when done
+
+- Write a unit test that calls your function
+- In your function, use the `toJsonFile` helper to write out any Javascript object to a nicely formatted file.
+- If you output a `.geojson` file you can open it in vscode, check for errors, and view it using the Map Preview extension.
+- Make any necessary changes to your code and run the test again to regenerate the files.
+- Clean up your temporary files when done
 
 # Storybook components
 
@@ -168,12 +153,14 @@ To test with projects other than `example-project` on your local machine, npm li
   2. Running npm install within your geoprocessing project can interact oddly with npm link and produce errors. If you suspect problems redo the linking process again after all your installs. You will need to run `npm unlink @seasketch/geoprocessing --no-save` in your project directory.  You can then try and relink.
   
   Further link troubleshooting steps:
-  * If still issue you can fully unlink and relink the geoprocessing project as a global npm package. `npm unlink @seasketch/geoprocessing` in the geoprocessing package.  If you run `npm list -g --depth 0` and still see the geoprocessing package globally then also run `npm unlink -g @seasketch/geoprocessing`.  Now follow the complete steps again to relink.
-  * If still issue, then consider also deleting your `node_modules` directory and `package-lock.json` file in your project directory to start fresh as they may have been put into an incosistent state by the linking.
 
-  # Publishing
+- If still issue you can fully unlink and relink the geoprocessing project as a global npm package. `npm unlink @seasketch/geoprocessing` in the geoprocessing package.  If you run `npm list -g --depth 0` and still see the geoprocessing package globally then also run `npm unlink -g @seasketch/geoprocessing`.  Now follow the complete steps again to relink.
+- If still issue, then consider also deleting your `node_modules` directory and `package-lock.json` file in your project directory to start fresh as they may have been put into an incosistent state by the linking.
+
+# Publishing
 
 To publish a new release of the framework, make sure you are in the `master` branch with no outstanding code changes. Then run the following:
+
 ```sh
 npm run publish:stable
 ```
@@ -202,3 +189,11 @@ EXPERIMENT_ID=my_branch_name npm run publish:experimental:canary
 ```
 
 Assuming your branch name is `node16-webpack5`, the current GP version is 0.15.0, and your feature branch is 28 commits ahead of the last release tag, this should publish a minor release called `0.15.1-experimental-node16-webpack5.28`. As you push more commits to your experimental branch, you can publish again at any time and the commit number will increment so that there isn't a name collision.
+
+# Project init with non-latest version
+
+If you want to test running a project `init`, using something other than the `latest` version published to NPM, you just need to provide the explicit version.  For example:
+
+```sh
+npx @seasketch/geoprocessing@0.15.1-beta.1 init 0.15.1-beta.1
+```

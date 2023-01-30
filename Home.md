@@ -1,4 +1,5 @@
-# Getting Started
+Getting Started:
+
 * [Tutorials](Tutorials)
 * [Tips and Tricks](Tipsandtricks)
 * [Extending](Extending)
@@ -9,6 +10,7 @@
 * [UI Component Library](https://seasketch.github.io/geoprocessing/storybook)
 
 # Features
+
 * Cloud-native serverless architecture
 * Plug-and-play with SeaSketch platform
 * End-to-end support and use of [Typescript](https://www.typescriptlang.org/)
@@ -23,7 +25,9 @@
 * APIs for accessing project resources and integration including REST, Web Socket, and IFrame postMessage.
 
 # Building Blocks
+
 Your computer will interact with a number of building blocks when creating a `geoprocessing` project, many of which are 3rd party software and services. The main building blocks include:
+
 * [Github](https://github.com/seasketch/geoprocessing) - hosts the `geoprocessing` code repository.  It's also the recommended place to host your geoprocessing project.
 * [NPM](https://www.npmjs.com/package/@seasketch/geoprocessing) - the Node Package Manager or NPM, hosts the `geoprocessing` Javascript package and allows it to be installed on your computer. It consists of an online repository for hosting Javascript packages, and a client library that is bundled with NodeJS on your local computer.
 * [NodeJS](https://nodejs.org/en/) - an open source, cross-platform Javascript environment that allows Javascript code to be run on your computer.  The `geoprocessing` framework is written almost entirely in Typescript, which is converted to Javascript.  Every time you run a geoprocessing command, NodeJS is what is used behind the scenes to execute it.

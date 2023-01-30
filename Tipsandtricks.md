@@ -12,7 +12,7 @@ Assume you want to add some lines of text to a file called `foo.txt` in your hom
 2. `nano ~/foo.txt`
 3. Copy and paste the following lines into the file
 
-```
+```text
 This is file foo
 It doesn't do much
 ```
@@ -20,7 +20,7 @@ It doesn't do much
 4. Save and exit with `Ctrl-O` and `Enter`
 5. Look at your results
 
-```
+```bash
 echo ~/foo.txt
 ```
 
@@ -50,7 +50,7 @@ First, ensure you have Box Drive installed, and you have enabled sync of your da
 
 Open a terminal and assuming your username is `alex` check that the following path exists
 
-```
+```bash
 ls /Users/alex/Library/CloudStorage/Box-Box
 ```
 
@@ -60,13 +60,13 @@ If you see the top-level of your synced files, then you are good to go.
 
 Source - https://github.com/microsoft/WSL/issues/4310
 
-
-```
+```bash
 C:\Users\alex\box
 ```
 
 Now add the following [to your bashrc](#editing-a-file-in-ubuntu-using-nano-text-editor):
-```
+
+```bash
 if ! findmnt -M /mnt/box &>/dev/null; then
     sudo mount -t drvfs 'C:\Users\alex\box' /mnt/box
 fi
@@ -75,6 +75,7 @@ fi
 On every Ubuntu shell startup you will nowbe prompted for your root password. Once entered the drive mount will be performed.
 
 Now verify your box files are accessible from Linux
-```
+
+```bash
 ls /mnt/box
 ```

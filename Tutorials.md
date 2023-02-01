@@ -17,7 +17,7 @@ At some point you may need to extend the framework to meet your needs, build new
 * [Initial system setup](#initial-system-setup)
 * [Create a new geoprocessing project](#create-a-new-geoprocessing-project)
 * [Link project data](#link-project-data)
-* [Import a datasource](#import-a-datasource)
+* [Import datasource](#import-datasource)
 * [First build and deploy](#first-build-and-deploy)
 * [Publish a datasource](#publish-a-datasource)
 * [Create SeaSketch project and generate test sketches](#create-seasketch-project-and-generate-test-sketches)
@@ -26,6 +26,13 @@ At some point you may need to extend the framework to meet your needs, build new
 * [Create a report UI client](#create-a-report-ui-client)
 * [Integration with SeaSketch](#integration-with-seasketch)
 * [Setup an existing geoprocessing project](#setup-an-exising-geoprocessing-project)
+
+# Assumptions
+
+Unless otherwise instructed:
+
+* You are working within VSCode, with your top-level directory open as the project workspace
+* All commands are entered within a VSCode terminal, usually with the top-level project directory as the current working directory
 
 # Initial System Setup
 
@@ -54,7 +61,7 @@ Web browser
   * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.  May ask you to first install XCode developer tools as well which is available through the App Store or follow the instructions provided when you try to install nvm.
   * Then open your Terminal app of choice and run `node -v` to check your node version
 * Install [VS Code](https://code.visualstudio.com)
-  * ToDo - Install recommended extensions when prompted.  If not prompted, go to the `Extensions` panel on the left side and install the extensions named in [this file](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/templates/project/.vscode/extensions.json)
+  * Install recommended [extensions](https://code.visualstudio.com/docs/editor/extension-marketplace) when prompted.  If not prompted, go to the `Extensions` panel on the left side and install the extensions named in [this file](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/templates/project/.vscode/extensions.json)
 
 * Install [NPM](https://www.npmjs.com/) package manager >= v8.5.0 after installing node.  The version that comes with node may not be recent enough.
   * `npm --version` to check
@@ -76,7 +83,7 @@ In Ubuntu:
 * Install [Java runtime](https://stackoverflow.com/questions/63866813/what-is-the-proper-way-of-using-jdk-on-wsl2-on-windows-10) in Ubuntu (required by AWS CDK library)
 * Install [Git in Ubuntu and Windows](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git)
 * Install [VS Code](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode) in Windows and setup with WSL2.
-  * ToDo - Install recommended extensions
+  * Install recommended [extensions](https://code.visualstudio.com/docs/editor/extension-marketplace) when prompted.  If not prompted, go to the `Extensions` panel on the left side and install the extensions named in [this file](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/templates/project/.vscode/extensions.json)
 * Install [Node JS](https://nodejs.org/en/download/) >= v16.0.0 in Ubuntu
   * [nvm](https://github.com/nvm-sh/nvm) is great for this, then `nvm install v16`.
   * Then open your Terminal app of choice and run `node -v` to check version
@@ -121,22 +128,22 @@ This command uses `npx`, which comes with `npm` and allows you to execute comman
 
 ## Project metadata
 
-As an example, assume you are developing reports for the country of `Samoa`.
+As an example, assume you are developing reports for the country of `The Federated States of Micronesia`.
 
-Project name: `samoa-reports`
+Project name: `fsm-reports-test`
 
 `bounding box`
 This should be set to the bounding box of the EEZ for the country.  To come up with some rough numbers, use the [coordinate display](https://tools.geofabrik.de/calc/#type=geofabrik_standard&bbox=5.538062,47.236312,15.371071,54.954937&tab=1&proj=EPSG:4326&places=2) tool from GeoFabrik to identify the bounding box of your planning area.  Use the values from the `Osmosis Copy` section for the top, bottom, left, and right values.  You can change these values later after they are written to `src/project/basic.json` in your project directory.
 
-bounding box values for Samoa:
+bounding box values for FSM:
 
 * bottom: -15.88
 * top: -10.96
 * left: -174.52
 * right: -170.54
 
-Name of the country/site/planning area - `Samoa`
-Possessive form of this name - `Samoan`
+Name of the country/site/planning area - `Micronesia`
+Possessive form of this name - `Micronesian`
 Templates to install - `None`
 
 ## Templates
@@ -162,32 +169,30 @@ Available templates include:
 
 VSCode will have much more features if you establish your new project directory as its workspace.
 
-`Command-O` on MacOS or `Ctrl-O` on Windows or just click `File`->`Open` and select your new project under `[your_username]/src/samoa-reports`
+Type `Command-O` on MacOS or `Ctrl-O` on Windows or just click `File`->`Open` and select your new project under `[your_username]/src/fsm-reports-test`
 
 VSCode will re-open and you should see all your project files in the left hand file navigator.
 
 * `Command-J` (MacOS) or `Ctrl-J` (Windows) to reopen your terminal.  Make this a habit to have open.
 
-ToDo:
-
-* Explore project config (default datasources, metrics, objective)
+ToDo: add exploration of project directory config files - default datasources, metrics, objectives
 
 ## Commit Initial Code To Github
 
 Before we go any further, let's establish a safe place to keep your code.
 
-[Create a new Github repository](https://github.com/new) called `samoa-reports` (change to your own name as appropriate)
+[Create a new Github repository](https://github.com/new) called `fsm-reports-test` (change to your own name as appropriate)
 
-* Do not initialize this repository with any files like a README
+* When creating, do not initialize this repository with any files like a README
 
-In your VSCode terminal, make sure you are in your projects top-level directory.  A shorthand way to do this is `cd ~/src/samoa-reports`.  Now enter the following commands to establish your project as a git repository, connect it to your Github repository you created as a remote called "origin", and finally push your code up to origin.
+In your VSCode terminal, make sure you are in your projects top-level directory.  A shorthand way to do this is `cd ~/src/fsm-reports-test`.  Now enter the following commands to establish your project as a git repository, connect it to your Github repository you created as a remote called "origin", and finally push your code up to origin.
 
 ```bash
 git init
 git add .
 git commit -m "first commit"
 git branch -M main
-git remote add origin https://github.com/PUT_YOUR_GITHUB_ORG_OR_USERNAME_HERE/samoa-reports.git
+git remote add origin https://github.com/PUT_YOUR_GITHUB_ORG_OR_USERNAME_HERE/fsm-reports-test.git
 git push -u origin main
 ```
 
@@ -199,25 +204,27 @@ After this point, you can continue using git commands right in the terminal to s
 
 # Link Project Data
 
+Sample project data is available for [download](https://github.com/seasketch/geoprocessing/files/10560856/FSM_MSP_Data_Example_v1.zip) along with a QGIS project file for data viewing in desktop GIS.
+
 In order to `import` and `publish` local project data to the cloud, it will need to be accessible on your local computer. There are multiple ways to do this, choose the appropriate one for you.
 
 ## Option 1. Keep your data where it is
 
-Nothing to do, you will provide a direct path to your data when you import each one.
+Nothing to do, you will keep your data where it is on your local computer, and provide a direct path to this location on import.
 
 Pros:
 
-* Simple
+* Simple.  Can start with this and progress to more elaborate strategies
 * Keeps your data separate from your code
 * Can import data from different parts of your filesystem
 
 Cons:
 
-* Can make it hard to collaborate with others because file paths are often unique to you.  Different operating systems all use different path structures.
+* Can make it hard to collaborate with others because they'll have to match your file structure, which may not be possible for some reason.
 
 ## Option 2. Keep your data in your project repository
 
-Copy your datasources directly into the `samoa-reports/data/src` directory.
+Copy your datasources directly into the `fsm-reports-test/data/src` directory.
 
 Pros:
 
@@ -296,13 +303,57 @@ For all of these options, you can tell if your data is out of sync:
 * `data/src` is out of date if the `Date modified` timestamp for a file is older than the timestamp for the same file wherever you source and copy your data from.
 * `data/dist` is out of date with `data/src` if the `Date modified` timestampe for a file is older than the timestamp for the same file in `data/src`.
 
-# Import a datasource
+# Import datasource
 
-The `import:data` command will import used to:
+The framework supports import of both vector and raster datasources and this tutorial assumes you have datasets that you want to import, accessible in the `data/src` directory, because you have [linked your project data](#link-project-data).
 
-* Read a dataset from `data/src`
-* Transform it into one or more formats
-* Calculate overall statistics used by geoprocessing functions (area, sum, count)
+## Import vector datasource
+
+  A vector dataset can be any format supported by [GDAL](https://gdal.org/drivers/vector/index.html) "out of the box".  Common formats include:
+
+* GeoJSON
+* GeoPackage
+* Shapefile
+* File Geodatabase
+
+Importing a vector dataset into your project will:
+
+* Transform the dataset into one or more formats including the [flatgeobuf](https://flatgeobuf.org/) cloud-optimized format and GeoJSON
+* Strip out any unnecessary attributes (to reduce file size)
+* Optionally, expand multi-part geometries into single part
+* Calculates overall statistics including total area, and area by group property
+* Output the result to the `data/dist` directory, ready for testing
+* Add datasource to `project/datasource.json`
+* Optionally, publish the datasource.
+
+Start the import process and it will ask you a series of questions.  Assuming your data is all accessible via `data/src` (data link option 2 or 3):
+
+```bash
+npm run import:data
+? Type of data? Vector
+? Enter path to src file (with filename) data/src/eez.geojson
+```
+
+The datasource name must be different than any other datasourceId in `projects/datasources.json`.  The command won't let you press enter if it's a duplicate.
+
+```text
+? Choose unique datasource name (use letters,numbers, -, _ to ensure will work) eez
+? Enter layer name, defaults to filename (eez)
+? Enter feature property names that you want to group metrics by (
+separated by a comma e.g. prop1,prop2,prop3)
+? Enter additional feature property names to keep in final datasource (separated by a comma e.g. prop1,prop2,prop3). All others will be filtered out
+? What formats would you like published to S3?  Suggested formats 
+already selected (Press <space> to select, <a> to toggle all, <i> 
+to invert selection)
+❯◉ fgb - FlatGeobuf
+ ◯ json - GeoJSON
+? Do you want to publish the datasource to S3 cloud storage? (Use 
+arrow keys)
+  Yes 
+❯ No
+```
+
+## Import raster datasource
 
 ## Prepare Data For Geoprocessing
 
@@ -424,10 +475,10 @@ Example:
 
 ```json
 {
-  "gp-samoa-reports": {
+  "gp-fsm-reports-test": {
     "clientDistributionUrl": "abcdefg.cloudfront.net",
-    "clientBucketUrl": "https://s3.us-west-2.amazonaws.com/gp-samoa-reports-client",
-    "datasetBucketUrl": "https://s3.us-west-2.amazonaws.com/gp-samoa-reports-datasets",
+    "clientBucketUrl": "https://s3.us-west-2.amazonaws.com/gp-fsm-reports-test-client",
+    "datasetBucketUrl": "https://s3.us-west-2.amazonaws.com/gp-fsm-reports-test-datasets",
     "GpRestApiEndpointBF901973": "https://tuvwxyz.execute-api.us-west-2.amazonaws.com/prod/",
     "restApiUrl": "https://tuvwxyz.execute-api.us-west-2.amazonaws.com/prod/",
     "socketApiUrl": "wss://lmnop.execute-api.us-west-2.amazonaws.com"
@@ -576,8 +627,8 @@ But what if git changes show a lot of red and green?
 What if you just can't your data synced properly, and you just need to move forward?
 
 * If the project was deployed to AWS, then there will be a copy of the published data in the `datasets` bucket in AWS S3.
-* To copy this data from AWS back to your `data/dist` directory use the following, assuming your git repo is named `samoa-reports`
-  * `aws s3 sync s3://gp-samoa-reports-datasets data/dist`
+* To copy this data from AWS back to your `data/dist` directory use the following, assuming your git repo is named `fsm-reports-test`
+  * `aws s3 sync s3://gp-fsm-reports-test-datasets data/dist`
 
 # Subdivided datasources
 
@@ -586,3 +637,14 @@ If you have very large polygon datasets with very large complex polygons, the st
 The purpose is to subdivide polygons into reasonably sized chunks stored in network storage (s3), create an spatial index of bundle locations, and then have Lambda functions load just the subset of the data they need for analysis in a particular region. Geoprocessing function handlers can then use these data services by creating a new `VectorDataSource`.  Instances of `VectorDataSource` can efficienctly fetch files for a bounding box and even cache them for use in requests for nearby regions.
 
 ![subdivision process](https://user-images.githubusercontent.com/511063/79161015-a0375e80-7d8f-11ea-87a9-0658777f2f90.jpg)
+
+# Use docker geoprocessing workspace
+
+To open a command in the geoprocessing workspace:
+
+```bash
+npm run workspace:shell
+```
+
+This will start the `gp-workspace` Docker container and open a terminal window that you can interact with.
+It will also start a PostgreSQL database container. You can access this database using the `psql` command (no args) within the workspace, or from the host computer (such as using QGIS) on port 54320 using the credentials found in `data/docker-compose.yml`.

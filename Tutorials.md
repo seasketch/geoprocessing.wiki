@@ -241,7 +241,7 @@ After this point, you can continue using git commands right in the terminal to s
 
 # Link Project Data
 
-Sample project data is available for [download](https://github.com/seasketch/geoprocessing/files/10560856/FSM_MSP_Data_Example_v1.zip) along with a QGIS project file for data viewing in desktop GIS.
+Sample project data for Micronesia is available for [download](https://github.com/seasketch/geoprocessing/files/10560856/FSM_MSP_Data_Example_v1.zip) along with a QGIS project file for data viewing in desktop GIS.
 
 In order to `import` and `publish` local project data to the cloud, it will need to be accessible on your local computer. There are multiple ways to do this, choose the appropriate one for you.
 
@@ -346,7 +346,7 @@ The framework supports import of both vector and raster datasources and this tut
 
 ## Import vector datasource
 
-  A vector dataset can be any format supported by [GDAL](https://gdal.org/drivers/vector/index.html) "out of the box".  Common formats include:
+Vector datasets can be any format supported by [GDAL](https://gdal.org/drivers/vector/index.html) "out of the box".  Common formats include:
 
 * GeoJSON
 * GeoPackage
@@ -355,8 +355,9 @@ The framework supports import of both vector and raster datasources and this tut
 
 Importing a vector dataset into your project will:
 
+* Reproject the dataset to the WGS84 spherical coordinate system, aka EPSG:4326.
 * Transform the dataset into one or more formats including the [flatgeobuf](https://flatgeobuf.org/) cloud-optimized format and GeoJSON
-* Strip out any unnecessary attributes (to reduce file size)
+* Strip out any unnecessary feature properties (to reduce file size)
 * Optionally, expand multi-part geometries into single part
 * Calculates overall statistics including total area, and area by group property
 * Output the result to the `data/dist` directory, ready for testing
@@ -370,7 +371,7 @@ npm run import:data
 ? Type of data? Vector
 ```
 
-Assuming you are using the [FSM example data](#link-project-data) package and it is accessible via the `data/src` directory (using [data link option 2 or 3](#link-project-data)).  Let's import the eez boundary from the vector geopackage.
+Assuming you are using the [FSM example data](#link-project-data) package and it is accessible via the `data/src` directory (using [data link option 2 or 3](#link-project-data)).  Let's import the `eez` boundary from the vector geopackage.
 
 ```bash
 ? Enter path to src file (with filename) data/src/current-vector.gpkg
@@ -404,7 +405,7 @@ By default, all extraneous properties will be removed from your vector dataset o
 Typically you only need to published Flatgeobuf data, which is cloud-optimized so that geoprocessing functions can fetch features for just the window of data they need (such as the bounding box of a sketch).  But GeoJSON is also available if you want to be able to import data directly in your geoprocessing function typescript files, or inspect the data using a human readable format.  Just scroll with the arrow keys and press the spacebar for each format you want to publish. Flatgeobuf is selected by default and geojson is not so just press enter if you are happy with the default.
 
 ```bash
-? What formats would you like published to S3?  Suggested formats 
+? What formats would you like to publish?  Suggested formats 
 already selected (Press <space> to select, <a> to toggle all, <i> 
 to invert selection)
 ❯◉ fgb - FlatGeobuf
@@ -420,7 +421,13 @@ arrow keys)
 ❯ No
 ```
 
-At this point the import will proceed and various log output will be generated.  You should be seeing at least one keyStat that is greater than zero.  If the import fails, try again double checking everything.  It is most likely one of the following:
+At this point the import will proceed and various log output will be generated.  Once complete you will find:
+
+* The output file `data/dist/eez.fgb` and possibly `eez.json` if you chose to generate it.
+* An updated `project/datasources.json` file with a new entry at the bottom with a datasourceId of `eez`
+* Also in this datasource object will be `keyStats` with a total feature `count` of 1 and a total `area` of ~3 trillion square meters.
+
+If the import fails, try again double checking everything.  It is most likely one of the following:
 
 * You aren't running Docker Desktop (required for running GDAL commands)
 * You provided a source file path that doesn't point to a valid dataset
@@ -429,25 +436,97 @@ At this point the import will proceed and various log output will be generated. 
 
 ## Import raster datasource
 
-## Prepare Data For Geoprocessing
+Raster datasets can be any format supported by [GDAL](https://gdal.org/drivers/raster/index.html) "out of the box".  Common formats include:
 
-First, convert to a format that GDAL can read by default:
-
-* GeoJSON
-* Shapefile
-* File Geodatabase (Vector only)
 * GeoTIFF
-* and more [raster](https://gdal.org/drivers/raster/index.html) and [vector](https://gdal.org/drivers/vector/index.html) formats
+
+Importing a raster dataset into your project will:
+
+* Reproject the data to the WGS84 spherical coordinate system, aka EPSG:4326.
+* Extract a single band of data
+* Transform the raster into a [cloud-optimized GeoTIFF](https://www.cogeo.org/)
+* Calculates overall statistics including total count and if categorical raster, a count per category
+* Output the result to the `data/dist` directory, ready for testing
+* Add datasource to `project/datasource.json`
+* Optionally, publish the datasource.
+
+Start the import process and it will ask you a series of questions, press Enter after each one, and look to see if a default answer is provided that is sufficient:
+
+```bash
+npm run import:data
+? Type of data? Raster
+```
+
+Assuming you are using the [FSM example data](#link-project-data) package and it is accessible via the `data/src` directory (using [data link option 2 or 3](#link-project-data)).  Let's import the `yesson_octocorals` raster which is a `binary` raster containing cells with value 1 where octocorals are predicted to be present, and value 0 otherwise.
+
+```bash
+? Enter path to src file (with filename) data/src/current-raster/offshore/inputs/features/yesson_octocorals.tif
+```
+
+Choose a datasource name that is different than any other datasourceId in `projects/datasources.json`.  The command won't let you press enter if it's a duplicate.
+
+```bash
+? Choose unique datasource name (use letters, numbers, -, _ to ensure will work) octocorals
+```
+
+If the raster has more than one band of data, choose the band you want to extract.  Defaults to band 1, which is what you want if there is only one band anyway.
+
+```bash
+? Enter band number to import, defaults to 1
+```
+
+Choose what the raster data represents
+`Quantitative` - measures one thing.  This could be a binary 0 or 1 value thatidentifies the presence or absence of something, or a value that varies over the geographic surface such as temperature.
+`Categorical` - measures presence/absence of multiple groups.  The value of each cell in the band is a numeric group identifier, and thus each cell can represent one and only one group at a time.
+
+```bash
+❯ Quantitative - values represent amounts, measurement of single thing
+  Categorical - values represent groups
+```
+
+Choose a data format to publish.  The one and only raster data format supported is a cloud-optimized GeoTIFF so press Enter and accept the default value here.
+
+```bash
+? What formats would you like publish?  Suggested formats already selected
+❯◉ tif - Cloud Optimized GeoTiff
+```
+
+Raster formats often support a `nodata` value, which is a value that if assigned to a cell, should not be counted as data.  In the case of the octocorals raster, the nodata value is a very very small negative number.  The `+38' portion of this number is a shorthand way of saying add 38 zeros to the end.  In the future this value can be automatically read and used, but for now You can find this value by checking the layer properties in QGIS and copying it over verbatim.
+
+```bash
+? Enter nodata value for raster or leave blank -3.3999999521443642e+38
+```
+
+You can import and then publish your data to AWS all in one step, but typically I default to `No` here so that I can ensure it's imported properly and the `keyStats` are properly calculated.  If you answer yes, you must have already done your first deploy of the project, or else the `datasets` bucket won't exist.  You will also need to have your `awscli` setup properly IAM user account credentials.
+
+```bash
+? Do you want to publish the datasource to S3 cloud storage? (Use 
+arrow keys)
+  Yes 
+❯ No
+```
+
+At this point the import will proceed and various log output will be generated.  Once complete you will find:
+
+* The output file `data/dist/octocorals.tif`
+* An updated `project/datasources.json` file with a new entry at the bottom with a datasourceId of `octocorals`
+* Also in this datasource object will be `keyStats` with a total `sum` of `432`.  You can run a `Raster layer statistics` report in the QGIS Processing Toolbox and compare the values as a final check.  If they don't match, verify you entered the correct `nodata` value.
+
+If the import fails, try again double checking everything.  It is most likely one of the following:
+
+* You aren't running Docker Desktop (required for running GDAL commands)
+* You provided a source file path that doesn't point to a valid dataset
+* You aren't using a file format supported by GDAL
 
 # First build and deploy
 
 ## Setup AWS
 
+You are not required to complete this step until you want to deploy your project and integrate it with SeaSketch.  Until then, you can do everything except `publish` data or `deploy` your project.
+
 You will need to create an AWS account with an admin user, allowing the framework to deploy your project using CloudFormation. A payment method such as a credit card will be required.
 
 Expected cost: [free](https://aws.amazon.com/free) to a few dollars per month.  You will be able to track this.
-
-Note, you are not required to complete this step until you want to deploy your project and integrate it with SeaSketch.  Until then, you can do everything except `publish` data or `deploy` your project.
 
 * Create an Amazon [AWS account] such that you can login and access the main AWS Console page (https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/).
 * Create an AWS IAM [admin account](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html).  This is what you will use to manage projects.

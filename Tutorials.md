@@ -326,32 +326,69 @@ Importing a vector dataset into your project will:
 * Add datasource to `project/datasource.json`
 * Optionally, publish the datasource.
 
-Start the import process and it will ask you a series of questions.  Assuming your data is all accessible via `data/src` (data link option 2 or 3):
+Start the import process and it will ask you a series of questions, press Enter after each one, and look to see if a default answer is provided that is sufficient:
 
 ```bash
 npm run import:data
 ? Type of data? Vector
-? Enter path to src file (with filename) data/src/eez.geojson
 ```
 
-The datasource name must be different than any other datasourceId in `projects/datasources.json`.  The command won't let you press enter if it's a duplicate.
+Assuming you are using the [FSM example data](#link-project-data) package and it is accessible via the `data/src` directory (using [data link option 2 or 3](#link-project-data)).  Let's import the eez boundary from the vector geopackage.
 
-```text
+```bash
+? Enter path to src file (with filename) data/src/current-vector.gpkg
+```
+
+Choose a datasource name that is different than any other datasourceId in `projects/datasources.json`.  The command won't let you press enter if it's a duplicate.
+
+```bash
 ? Choose unique datasource name (use letters,numbers, -, _ to ensure will work) eez
-? Enter layer name, defaults to filename (eez)
+```
+
+A layer name must be specified if the datasource can store multiple layers.  If your dataset can only store one datasource such as a shapefile or a GeoJSON file, then the layer name should just be the name of the file (minus the extension).  You can use the QGIS project file in the example data to view the available layers in the geopackage.
+
+```bash
+? Enter layer name, defaults to filename (eez_mr_osm)
+```
+
+If your dataset contains one or more properties that classify the vector features into one or more categories, and you want to report on those categories in your reports, then you can enter those properties now as a comma-separated list.  For example a coral reef dataset containing a `type` propertie that identifies the type of coral present in each polygon. In the case of our EEZ dataset, there are no properties like this so this question is left blank.
+
+```bash
 ? Enter feature property names that you want to group metrics by (
 separated by a comma e.g. prop1,prop2,prop3)
+```
+
+By default, all extraneous properties will be removed from your vector dataset on import in order to make it as small as possible.  Any additional properties that you want to keep in should be specified in this next question.  If there are none, just leave it blank.
+
+```bash
 ? Enter additional feature property names to keep in final datasource (separated by a comma e.g. prop1,prop2,prop3). All others will be filtered out
+```
+
+Typically you only need to published Flatgeobuf data, which is cloud-optimized so that geoprocessing functions can fetch features for just the window of data they need (such as the bounding box of a sketch).  But GeoJSON is also available if you want to be able to import data directly in your geoprocessing function typescript files, or inspect the data using a human readable format.  Just scroll with the arrow keys and press the spacebar for each format you want to publish. Flatgeobuf is selected by default and geojson is not so just press enter if you are happy with the default.
+
+```bash
 ? What formats would you like published to S3?  Suggested formats 
 already selected (Press <space> to select, <a> to toggle all, <i> 
 to invert selection)
 ❯◉ fgb - FlatGeobuf
  ◯ json - GeoJSON
+```
+
+You can import and then publish your data to AWS all in one step, but typically I default to `No` here so that I can ensure it's imported properly and the `keyStats` are properly calculated.  If you answer yes, you must have already done your first deploy of the project, or else the `datasets` bucket won't exist.  You will also need to have your `awscli` setup properly IAM user account credentials.
+
+```bash
 ? Do you want to publish the datasource to S3 cloud storage? (Use 
 arrow keys)
   Yes 
 ❯ No
 ```
+
+At this point the import will proceed and various log output will be generated.  You should be seeing at least one keyStat that is greater than zero.  If the import fails, try again double checking everything.  It is most likely one of the following:
+
+* You aren't running Docker Desktop (required for running GDAL commands)
+* You provided a source file path that doesn't point to a valid dataset
+* You aren't using a file format supported by GDAL
+* The layer name or property names you entered are invalid
 
 ## Import raster datasource
 

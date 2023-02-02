@@ -95,7 +95,11 @@ At this point your system is ready for you to `create a new project`, or `setup 
 
 # Create a New Geoprocessing Project
 
-Assuming [initial system setup](#initial-system-setup) is complete, this tutorial walks through generating a new geoprocessing project codebase and committing it to Github.
+Assuming [initial system setup](#initial-system-setup) is complete.
+
+First, establish a safe place to keep your code.  [Create a new Github repository](https://github.com/new) called `fsm-reports-test` (change to your own name as appropriate). When creating, do not initialize this repository with any files like a README.
+
+This tutorial now walks through generating a new geoprocessing project codebase and committing it to Github.
 
 Windows:
 
@@ -124,27 +128,66 @@ npx @seasketch/geoprocessing init
 
 This command uses `npx`, which comes with `npm` and allows you to execute commands in a package.  In this case it will fetch the `geoprocessing` library from the `npm` repository and run the `geoprocessing init` command to create a new project.
 
-`init` will download the framework, prompt you for project metadata, and then prompt you for which templates you would like to install.
+`init` will download the framework, and then collect project metadata from you by asking questions.
 
 ## Project metadata
 
 As an example, assume you are developing reports for the country of `The Federated States of Micronesia`.
 
-Project name: `fsm-reports-test`
+```bash
+? Choose a name for your project fsm-report-test
+? Please provide a short description of this project Test drive
+```
 
-`bounding box`
-This should be set to the bounding box of the EEZ for the country.  To come up with some rough numbers, use the [coordinate display](https://tools.geofabrik.de/calc/#type=geofabrik_standard&bbox=5.538062,47.236312,15.371071,54.954937&tab=1&proj=EPSG:4326&places=2) tool from GeoFabrik to identify the bounding box of your planning area.  Use the values from the `Osmosis Copy` section for the top, bottom, left, and right values.  You can change these values later after they are written to `src/project/basic.json` in your project directory.
+Now paste the URL of the github repository you created in the first step
 
-bounding box values for FSM:
+```bash
+? Source code repository location https://github.com/[YOUR_USERNAME_OR_ORG]/fsm-reports-test
+```
 
-* bottom: -15.88
-* top: -10.96
-* left: -174.52
-* right: -170.54
+Now provide your user information that establishes you as the author
 
-Name of the country/site/planning area - `Micronesia`
-Possessive form of this name - `Micronesian`
-Templates to install - `None`
+```bash
+? Your name Alex
+? Your email alex@gmail.com
+? Organization name (optional) 
+```
+
+Choose an open source license.  A license is not required.  Skipping will default it to being closed source "All rights reserved"
+
+```bash
+? Choose a license. MIT
+```
+
+Choose an AWS region you would like to deploy the project. The most common is to choose `us-west-1` or `us-east-1`, the US coast closes to the project location.  In some circumstances it can make sense to choose locations in Europe, Asia, Australia, etc. but in practice it's usually not necessary.
+
+```bash
+? What AWS region would you like to deploy functions in? us-west-1
+```
+
+Now enter the bounding box extent of your projects planning area.  For marine planning projects this is typically the extent of the EEZ.
+
+If you have an EEZ polygon boundary dataset, you can lookup the extent in QGIS. Or, to come up with some rough numbers, use the [coordinate display](https://tools.geofabrik.de/calc/#type=geofabrik_standard&bbox=5.538062,47.236312,15.371071,54.954937&tab=1&proj=EPSG:4326&places=2) tool from GeoFabrik to identify the bounding box of your planning area.  Use the values from the `Osmosis Copy` section for the top, bottom, left, and right values.  You can change these values later after they are written to `src/project/basic.json` in your project directory.
+
+```bash
+? What is the projects minimum latitude in degrees (bottom)? (-180.0 to 180.0) -1.174
+? What is the projects maximum latitude in degrees (top)? (-180.0 to 180.0) 13.45
+? What is the projects minimum longitude in degrees (left)? (-180.0 to 180.0) 135.31
+? What is the projects minimum longitude in degrees (right)? (-180.0 to 180.0) 165.68
+```
+
+The answers to the next questions provide useful nouns for use in report display
+
+```bash
+? What is the name of the country/site/planning area? (e.g. Samoa) Micronesia
+? Is there a possessive form of this name? (e.g. Samoan) Leave blank if not Micronesian
+```
+
+Finally, there are templates available that provide functions and reports for specific use cases.  Currently, these templates are out of date and need an update.  You can skip them.  Stay tuned for more there.
+
+```bash
+? What templates would you like to install? (you can always add them later) 
+```
 
 ## Templates
 
@@ -178,12 +221,6 @@ VSCode will re-open and you should see all your project files in the left hand f
 ToDo: add exploration of project directory config files - default datasources, metrics, objectives
 
 ## Commit Initial Code To Github
-
-Before we go any further, let's establish a safe place to keep your code.
-
-[Create a new Github repository](https://github.com/new) called `fsm-reports-test` (change to your own name as appropriate)
-
-* When creating, do not initialize this repository with any files like a README
 
 In your VSCode terminal, make sure you are in your projects top-level directory.  A shorthand way to do this is `cd ~/src/fsm-reports-test`.  Now enter the following commands to establish your project as a git repository, connect it to your Github repository you created as a remote called "origin", and finally push your code up to origin.
 

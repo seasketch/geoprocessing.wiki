@@ -134,20 +134,20 @@ This command uses `npx`, which comes with `npm` and allows you to execute comman
 
 As an example, assume you are developing reports for the country of `The Federated States of Micronesia`.
 
-```bash
+```text
 ? Choose a name for your project fsm-report-test
 ? Please provide a short description of this project Test drive
 ```
 
 Now paste the URL of the github repository you created in the first step
 
-```bash
+```text
 ? Source code repository location https://github.com/[YOUR_USERNAME_OR_ORG]/fsm-reports-test
 ```
 
 Now provide your user information that establishes you as the author
 
-```bash
+```text
 ? Your name Alex
 ? Your email alex@gmail.com
 ? Organization name (optional) 
@@ -155,13 +155,13 @@ Now provide your user information that establishes you as the author
 
 Choose an open source license.  A license is not required.  Skipping will default it to being closed source "All rights reserved"
 
-```bash
+```text
 ? Choose a license. MIT
 ```
 
 Choose an AWS region you would like to deploy the project. The most common is to choose `us-west-1` or `us-east-1`, the US coast closes to the project location.  In some circumstances it can make sense to choose locations in Europe, Asia, Australia, etc. but in practice it's usually not necessary.
 
-```bash
+```text
 ? What AWS region would you like to deploy functions in? us-west-1
 ```
 
@@ -169,7 +169,7 @@ Now enter the bounding box extent of your projects planning area.  For marine pl
 
 If you have an EEZ polygon boundary dataset, you can lookup the extent in QGIS. Or, to come up with some rough numbers, use the [coordinate display](https://tools.geofabrik.de/calc/#type=geofabrik_standard&bbox=5.538062,47.236312,15.371071,54.954937&tab=1&proj=EPSG:4326&places=2) tool from GeoFabrik to identify the bounding box of your planning area.  Use the values from the `Osmosis Copy` section for the top, bottom, left, and right values.  You can change these values later after they are written to `src/project/basic.json` in your project directory.
 
-```bash
+```text
 ? What is the projects minimum latitude in degrees (bottom)? (-180.0 to 180.0) -1.174
 ? What is the projects maximum latitude in degrees (top)? (-180.0 to 180.0) 13.45
 ? What is the projects minimum longitude in degrees (left)? (-180.0 to 180.0) 135.31
@@ -178,16 +178,59 @@ If you have an EEZ polygon boundary dataset, you can lookup the extent in QGIS. 
 
 The answers to the next questions provide useful nouns for use in report display
 
-```bash
+```text
 ? What is the name of the country/site/planning area? (e.g. Samoa) Micronesia
 ? Is there a possessive form of this name? (e.g. Samoan) Leave blank if not Micronesian
 ```
 
 Finally, there are templates available that provide functions and reports for specific use cases.  Currently, these templates are out of date and need an update.  You can skip them.  Stay tuned for more there.
 
-```bash
+```text
 ? What templates would you like to install? (you can always add them later) 
 ```
+
+Once complete your project will have been created in your home directory, `~/src/fsm-reports`.
+
+# Project Structure
+
+## Configuration Files
+
+Most of these files you can hand edit, with some noted exceptions.
+
+* `package.json` - Javascript [package](https://docs.npmjs.com/cli/v9/configuring-npm/package-json) configuration that defines things like the project name, author, and third-party dependencies.  The [npm](https://docs.npmjs.com/cli/v6/commands) command is typically used to add, upgrade, or remove dependencies using `npm install`, otherwise it can be hand-edited.
+* `geoprocessing.json` - file used to register assets to be bundled for deployment.  If they aren't registered here, then they won't be included in the bundle.
+* `tsconfig.json` - contains configuration for the [Typescript](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) compiler
+* `project/` - contains project configuration files.  
+  * `basic.json` - contains basic project configuration.
+    * bbox - the bounding box of the project as [bottom, top, left, right]
+    * noun - the name of the planning region (e.g. Micronesia)
+    * nounPossessive - the name of the planning region as a form of membership (e.g. Micronesian)
+  * `datasources.json` - contains an array of one or more registered datasources, which can be global (url) or local (file path), with a format of vector or raster or subdivided.  Global datasources can be manually added/edited in this file, but local datasources should use the [import](#import-datasource) process.
+  * `metrics.json` - contains an array of one or more metric groups.  Each group defines a metric to calculate, with one or more data classes, derived from one or more datasources, measuring progress towards a planning objective.  An initial boundaryAreaOverlap metric group is included in the file by default that uses the global eez datasource.
+
+The JSON objects in these files all follow a strict structure (schema) that must be maintained or you will get validation errors when running commands.
+
+* [Basic](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/types/projectBasic.ts)
+* [Datasources](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/types/datasource.ts)
+* [MetricGroup](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/types/metricGroup.ts)
+  * [DataClass](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/types/dataclass.ts)
+* [Objective](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/types/objective.ts)
+
+## Project Assets
+
+* `src/` - contains all source code
+  * `clients/` - UI clients defining report pages
+  * `components/` - UI building blocks of a report page
+  * `functions/` - contains preprocessor and geoprocessor functions that take input and return output.  Get bundled into AWS Lambda functions and run on-demand.
+
+A [ProjectClient](https://seasketch.github.io/geoprocessing/api/classes/geoprocessing.ProjectClientBase.html) class is available in `project/projectClients.ts` that, on import by your code, validates and provides quick access to all project configuration including methods that ease working with them.  It is often the first thing you'll see in functions and UI clients and is the bridge that connects your configuration with your code.
+
+### Other
+
+* `node_modules` - contains all of the third-party dependencies added with `npm install`
+* `README.md` - default readme file that becomes the published front page of your repo on github.com.  Edit this with information to help your users understand your project.  It could include information or sources on metric calculations and more.
+* `package-lock.json` - contains [cached metadata](https://docs.npmjs.com/cli/v9/configuring-npm/package-lock-json) on the 3rd party modules you have installed.  Updates to this file are made automatically and you should commit the changes to your repository at the same time as changes to your package.json.
+* `.nvmrc` - a lesser used config file that works with nvm to define the node version to use for this project.  If you use nvm to manage your node version as suggested then you can run `nvm use` in your project and it will install and switch to this version of node.
 
 ## Templates
 
@@ -195,7 +238,7 @@ Templates are bite-sized bundles that can be installed into your project to get 
 
 Choose the templates you would like to install during `init` or you can add them later at any time by running:
 
-```sh
+```bash
 geoprocessing add:template
 ```
 
@@ -506,7 +549,9 @@ arrow keys)
 ❯ No
 ```
 
-At this point the import will proceed and various log output will be generated.  Once complete you will find:
+At this point the import will proceed and various log output will be generated.
+
+Do not be concerned about an error that an ".ovr" file could not be found. This is expected.  Once complete you will find:
 
 * The output file `data/dist/octocorals.tif`
 * An updated `project/datasources.json` file with a new entry at the bottom with a datasourceId of `octocorals`
@@ -518,7 +563,61 @@ If the import fails, try again double checking everything.  It is most likely on
 * You provided a source file path that doesn't point to a valid dataset
 * You aren't using a file format supported by GDAL
 
-# First build and deploy
+# Create a Preprocessing function
+
+ToDo: using global eez and land datasources
+
+# Create a geoprocessing function
+
+Geoprocessing projects have a number of npm scripts available. Run `npm run create:function`, and choose "Geoprocessing" for the function type. After following the prompts a template function implementation and unit test file will appear under `src/functions`, as well as a new entry in `geoprocessing.json`. Run `npm test` to run these new unit tests against your examples and verify the initialization of the project if you'd like.
+
+To implement the geoprocessing function, modify the template to incoporate new spatial operations or data. The framework expects your function to accept a Sketch or Sketch Collection (GeoJSON will certain required properties), and it can return any json-serializable object. It can be very helpful to implement a Typescript interface definition to help debug your function and aid the development of the report client ui, and the template includes such a definition to start with.
+
+# Create a report UI client
+
+Client report UI's are React components that run in iframes within SeaSketch. To generate a new report, run `npm run create:client`. This will create a template under `src/clients/` along with a simple unit test and entry in `geoprocessing.json`. 
+
+The framework uses [Storybook](https://storybook.js.org/) to provide a environment to test your client using the results of your geoprocessing functions run on `examples/sketches`. To start, run `npm run storybook`. Be sure to run `npm test` to generate or update test outputs before using the storybook.
+
+# Build your project
+
+A `build` of your application packages it for deployment so you don't have to build it until you are ready.  Specifically it:
+
+* Checks all the Typescript code to make sure it's valid and types are used properly.
+* Transpiles all Typescript to Javascript
+* Bundles UI report clients into the `.build-web` directory
+* Bundles geoprocessing and preprocessing functions into the `.build` directory.
+
+Before you build, you should `npm run test` and make sure all tests are passing and the output of smoke tests hasn't changed unexpectedly.
+
+To build your application run the following:
+
+```bash
+npm run build
+```
+
+## Debugging build failure
+
+If the build step fails, you will need to look at the error message and figure out what you need to do.  Did it fail in building the functions or the clients?  99% of the time you should be able to catch these errors sooner.  If VSCode finds invalid Typescript code, it will warn you with files marked in `red` in the Explorer panel or with red markes and squiggle text in any of the files.
+
+If you're still not sure try some of the following:
+
+* Run your smoke tests, see if they pass
+* When was the last time your build did succeed?  You can be sure the error is caused by a change you made since then either in your project code, by upgrading your geoprocessing library version and not migratin fully, or by changing something on your system.
+* You can stash your current changes or commit them to a branch so they are not lost.  Then sequentially check out previous commits of the code until you find one that builds properly.  Now you know that the next commit cause the build error.
+
+# Deploy your project
+
+A `deploy` of your application uses [`aws-cdk`](https://aws.amazon.com/cdk/) to inspect your local build and automatically provision all of the necessary AWS resources as a single [CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) stack.
+
+This includes:
+
+* S3 storage buckets for publishing datasources and containing bundled Report UI components
+* Lambda functions that run preprocessing and geoprocessing functions on-demand
+* A Gateway with REST API and Web Socket API for clients like SeaSketch to discover, access, and run all project resources over the Internet.
+* A DynamoDB database for caching function results
+
+For every deploy after the first, it is smart enough to compute the changeset between your local build and the published stack and modify the stack automatically.
 
 ## Setup AWS
 
@@ -576,45 +675,7 @@ aws configure list
 
 If no values are listed, then the AWS CLI is not configured properly.  Go back and check everything over for this step.
 
-## Build your project
-
-A `build` of your application packages it for deployment.  Specifically it:
-
-* Checks all the Typescript code to make sure it's valid and types are used properly.
-* Transpiles all Typescript to Javascript
-* Bundles UI report clients into the `.build-web` directory
-* Bundles geoprocessing and preprocessing functions into the `.build` directory.
-
-Before you build, you should `npm run test` and make sure all tests are passing and the output of smoke tests hasn't changed unexpectedly.
-
-To build your application run the following:
-
-```bash
-npm run build
-```
-
-### Debugging build failure
-
-If the build step fails, you will need to look at the error message and figure out what you need to do.  Did it fail in building the functions or the clients?  99% of the time you should be able to catch these errors sooner.  If VSCode finds invalid Typescript code, it will warn you with files marked in `red` in the Explorer panel or with red markes and squiggle text in any of the files.
-
-If you're still not sure try some of the following:
-
-* Run your smoke tests, see if they pass
-* When was the last time your build did succeed?  You can be sure the error is caused by a change you made since then either in your project code, by upgrading your geoprocessing library version and not migratin fully, or by changing something on your system.
-* You can stash your current changes or commit them to a branch so they are not lost.  Then sequentially check out previous commits of the code until you find one that builds properly.  Now you know that the next commit cause the build error.
-
-## Deploy your project
-
-A `deploy` of your application uses [`aws-cdk`](https://aws.amazon.com/cdk/) to inspect your local build and automatically provision all of the necessary AWS resources as a single [CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) stack.
-
-This includes:
-
-* S3 storage buckets for publishing datasources and containing bundled Report UI components
-* Lambda functions that run preprocessing and geoprocessing functions on-demand
-* A Gateway with REST API and Web Socket API for clients like SeaSketch to discover, access, and run all project resources over the Internet.
-* A DynamoDB database for caching function results
-
-For every deploy after the first, it is smart enough to compute the changeset between your local build and the published stack and modify the stack automatically.
+## Do the deploy
 
 To deploy your project run the following:
 
@@ -683,22 +744,6 @@ npm test -- -t=areaTest #run target test 'areaTest'
 ## Using SeaSketch
 
 ## From GeoJSON
-
-# Create a Preprocessing function
-
-ToDo: using global eez and land datasources
-
-# Create a geoprocessing function
-
-Geoprocessing projects have a number of npm scripts available. Run `npm run create:function`, and choose "Geoprocessing" for the function type. After following the prompts a template function implementation and unit test file will appear under `src/functions`, as well as a new entry in `geoprocessing.json`. Run `npm test` to run these new unit tests against your examples and verify the initialization of the project if you'd like.
-
-To implement the geoprocessing function, modify the template to incoporate new spatial operations or data. The framework expects your function to accept a Sketch or Sketch Collection (GeoJSON will certain required properties), and it can return any json-serializable object. It can be very helpful to implement a Typescript interface definition to help debug your function and aid the development of the report client ui, and the template includes such a definition to start with.
-
-# Create a report UI client
-
-Client report UI's are React components that run in iframes within SeaSketch. To generate a new report, run `npm run create:client`. This will create a template under `src/clients/` along with a simple unit test and entry in `geoprocessing.json`. 
-
-The framework uses [Storybook](https://storybook.js.org/) to provide a environment to test your client using the results of your geoprocessing functions run on `examples/sketches`. To start, run `npm run storybook`. Be sure to run `npm test` to generate or update test outputs before using the storybook.
 
 # Integration with SeaSketch
 

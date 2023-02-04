@@ -1,8 +1,7 @@
 
-The geoprocessing framework is designed around a number of key concepts.  They provide the building blocks for a user to create a spatial design and get measurable feedback on how well it meets planning targets.
+The geoprocessing framework is designed around a number of building blocks that when integrate with a platform like SeaSketch allow a user to create a spatial design and get measurable feedback on how well it meets planning targets.
 
-[Insert diagram of end-to-end]
-
+![System Model](img/SystemModel.jpg "System Model")
 # Planning Process
 
 `Goal` - aka vision, aim, or long-term objectives. These are general summaries of the desired future state of an area.

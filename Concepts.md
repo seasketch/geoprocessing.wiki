@@ -7,7 +7,7 @@ The geoprocessing framework is designed around a number of key concepts.  They p
 
 `Goal` - aka vision, aim, or long-term objectives. These are general summaries of the desired future state of an area.
 
-[Objective](https://seasketch.github.io/geoprocessing/api/modules/geoprocessing.html#Objective) - aka purpose.  These are specific statements that describe how the goal will be reached.  What will be measured to assess that the objective has been met.
+[`Objective`](https://seasketch.github.io/geoprocessing/api/modules/geoprocessing.html#Objective) - aka purpose.  These are specific statements that describe how the goal will be reached.  What will be measured to assess that the objective has been met.
 
   * `Target` - The measurement to reach to say that an objective has been met.
 

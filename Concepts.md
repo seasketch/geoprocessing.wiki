@@ -90,6 +90,105 @@ This is a sketch with unique ID `abc123` called `fsm-east-west` because it is a 
 
 A [Sketch Collection](https://seasketch.github.io/geoprocessing/api/interfaces/geoprocessing.SketchCollection.html) is a collection of user-drawn Sketches.  It can be used to represent a proposed group of areas.  It is an extension of a GeoJSON [FeatureCollection](https://www.rfc-editor.org/rfc/rfc7946#section-3.3).
 
+```json
+{
+    "id": 10924,
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "id": 10923,
+            "bbox": [
+                137.42888,
+                8.6295395,
+                138.27959,
+                9.424693
+            ],
+            "type": "Feature",
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            137.428882987,
+                            8.929802778
+                        ],
+                        [
+                            137.778280122,
+                            8.959815644
+                        ],
+                        [
+                            138.127677257,
+                            8.629539565
+                        ],
+                        [
+                            138.279589055,
+                            8.77970155
+                        ],
+                        [
+                            137.89980956,
+                            9.229818944
+                        ],
+                        [
+                            137.550412426,
+                            9.424693174
+                        ],
+                        [
+                            137.428882987,
+                            8.929802778
+                        ]
+                    ]
+                ]
+            },
+            "properties": {
+                "id": "10923",
+                "name": "small-west",
+                "createdAt": "2023-01-10T17:20:17.178528+00:00",
+                "updatedAt": "2023-01-10T17:20:36.678816+00:00",
+                "isCollection": false,
+                "sketchClassId": "104",
+                "userAttributes": [
+                    {
+                        "label": "Author(s)",
+                        "value": "Tim Welch",
+                        "exportId": "authors",
+                        "fieldType": "TextArea"
+                    },
+                    {
+                        "label": "Description",
+                        "value": "Test sketch",
+                        "exportId": "descriptionconsider_adding_a_ra",
+                        "fieldType": "TextArea"
+                    }
+                ]
+            }
+        }
+    ],
+    "properties": {
+        "id": "10924",
+        "name": "yes-contig-ssn",
+        "createdAt": "2023-01-10T17:20:33.668529+00:00",
+        "updatedAt": "2023-01-10T17:21:07.432889+00:00",
+        "description": null,
+        "isCollection": true,
+        "sketchClassId": "119",
+        "userAttributes": [
+            {
+                "label": "Description",
+                "value": "Test collection",
+                "exportId": "description",
+                "fieldType": "TextArea"
+            },
+            {
+                "label": "Author(s)",
+                "value": "Tim Welch",
+                "exportId": "authors",
+                "fieldType": "TextArea"
+            }
+        ]
+    }
+}
+```
+
 # Metrics
 
 ## Metric Types

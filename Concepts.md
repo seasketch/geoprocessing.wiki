@@ -1,5 +1,5 @@
 
-The geoprocessing framework is designed to be integrated with a platform like SeaSketch, allowing user to create a spatial design and get measurable feedback on how well it meets planning objectives.
+The geoprocessing framework is designed to be integrated with a platform like SeaSketch, allowing a user to quickly create and iterate on a spatial design, receiving feedback on how well it meets planning objectives.
 
 ![System Model](img/SystemModel.jpg "System Model")
 # Planning Process

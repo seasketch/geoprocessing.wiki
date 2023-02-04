@@ -8,7 +8,7 @@ The geoprocessing framework is designed around a number of building blocks that 
 
 [`Objective`](https://seasketch.github.io/geoprocessing/api/modules/geoprocessing.html#Objective) - aka purpose.  These are specific statements that describe how the goal will be reached.  What will be measured to assess that the objective has been met.
 
-  * `Target` - The measurement to reach to say that an objective has been met.
+* `Target` - The measurement to reach to say that an objective has been met.
 
 An example of an objective with target is:
 
@@ -415,8 +415,11 @@ A geoprocessing project at its heart is made up of geospatial functions and UI b
 
 The SeaSketch platform executes a preprocessing function every time a user finishes drawing their sketch.
 
-[Insert screenshot of clipped result]
-[Insert screenshote of invalid polygon]
+![Shape Draw](img/ShapeDraw.png "Shape Draw")
+Drawing new sketch
+
+![Preprocessor Success](img/PreprocessorSuccess.png "Preprocessor Success")
+Preprocessor successfully removed inner portion of sketch
 
 [Preprocessing](https://seasketch.github.io/geoprocessing/api/classes/geoprocessing.PreprocessingHandler.html#func) functions are published by a geoprocessing project, and take a GeoJSON Feature or Sketch, validates it, potentially transforms it to make it usable in a planning process, and then returns the result.  Common transformations include clipping a sketch to planning boundaries (e.g. EEZ, land, territorial sea).
 
@@ -427,6 +430,9 @@ Preprocessing funtions are wrapped into a [PreprocessingHandler](https://seasket
 ## Geoprocessing Clients
 
 When a SeaSketch user clicks to "View Reports" in the core platform for their Sketch or SketchCollection, it opens an iFrame in the users sidebar and loads the appropriate report client published by the geoprocessing project.
+
+![View Report](img/ViewReport.png "View Report")
+Viewing sketch report
 
 A report client is a React component, and it is usually made up of one or more report pages, each with one or more report sections.  Typically, each of those report sections has a geoprocessing written for it.  The report client is respsonsible for running all of the functions and displaying the results as they come back.
 

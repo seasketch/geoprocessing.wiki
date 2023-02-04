@@ -1,5 +1,6 @@
 Getting Started:
 
+* [Concepts](Concepts)
 * [Tutorials](Tutorials)
 * [Tips and Tricks](Tipsandtricks)
 * [Extending](Extending)
@@ -24,7 +25,7 @@ Getting Started:
 * Cloud-native serverless architecture using [AWS Cloud Formation](https://aws.amazon.com/cloudformation/), with automated provisioning and migration as a project evolves.
 * APIs for accessing project resources and integration including REST, Web Socket, and IFrame postMessage.
 
-# Building Blocks
+# 3rd Party Building Blocks
 
 Your computer will interact with a number of building blocks when creating a `geoprocessing` project, many of which are 3rd party software and services. The main building blocks include:
 

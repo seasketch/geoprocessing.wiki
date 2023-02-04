@@ -207,6 +207,7 @@ Most of these files you can hand edit, with some noted exceptions.
     * nounPossessive - the name of the planning region as a form of membership (e.g. Micronesian)
   * `datasources.json` - contains an array of one or more registered datasources, which can be global (url) or local (file path), with a format of vector or raster or subdivided.  Global datasources can be manually added/edited in this file, but local datasources should use the [import](#import-datasource) process.
   * `metrics.json` - contains an array of one or more metric groups.  Each group defines a metric to calculate, with one or more data classes, derived from one or more datasources, measuring progress towards a planning objective.  An initial boundaryAreaOverlap metric group is included in the file by default that uses the global eez datasource.
+  * `objectives.json` - contains an array of one or more objectives for your planning process.  A default objective is included for protection of `20%` of the EEZ.
 
 The JSON objects in these files all follow a strict structure (schema) that must be maintained or you will get validation errors when running commands.
 

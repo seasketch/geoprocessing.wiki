@@ -198,3 +198,7 @@ If you want to test running a project `init`, using something other than the `la
 ```sh
 npx @seasketch/geoprocessing@0.15.1-beta.1 init 0.15.1-beta.1
 ```
+
+# Wiki
+
+Diagrams are maintained in internal SeaSketch [drive share](https://drive.google.com/drive/folders/1JL7BkOf2mP2VaXQKlM2kkENqHW9LtCbm?usp=sharing)

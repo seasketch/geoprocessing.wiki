@@ -38,7 +38,7 @@ Unless otherwise instructed:
 
 This tutorial gets your system ready to [create a new geoprocessing project](#create-a-new-geoprocessing-project) or [setup an existing project](#setup-an-exising-geoprocessing-project).
 
-Examples of existing projects for reference and inspiration:
+Examples of existing projects for reference and inspiration.  Note, some may use older versions of the geoprocessing library and may look a little different.
 
 * [FSM Reports](https://github.com/seasketch/fsm-reports)
 * [Samoa Reports](https://github.com/seasketch/samoa-reports)
@@ -49,7 +49,7 @@ You will need a computer running at least:
 * MacOS 11.6.8 Big Sur
 * Linux: untested but recent versions of Linux such as Ubuntu, Debian, or Fedora should be possible that are capable of running VSCode and Docker Desktop.
 
-Web browser
+Web browser:
 
 * Chrome is the most common but Firefox, Safari, Edge can also work.  Their developer tools will all be a little different.
 
@@ -67,9 +67,12 @@ Web browser
   * `npm --version` to check
   * `npm install -g latest`
 
+* Create a free Github account if you don't have one already
+  * Set your git username
+
 ## Windows
 
-For Windows, your `geoprocessing` project and the underlying code run in a Docker container running Ubuntu Linux.  This is done using the Windows Subsystem for Linux (WSL2).  Docker Desktop and VSCode both know how to work seamlessly with WSL2.  Some of the building blocks you will install in Windows (Git, AWSCLI) and link them into the Ubuntu Docker container.  The rest will be installed directly in the Ubuntu Docker container.
+For Windows, your `geoprocessing` project and the underlying code run in a Docker container running Ubuntu Linux.  This is done using the Windows Subsystem for Linux (WSL2) so performance is actually quite good.  Docker Desktop and VSCode both know how to work seamlessly with WSL2.  Some of the building blocks you will install in Windows (Git, AWSCLI) and link them into the Ubuntu Docker container.  The rest will be installed directly in the Ubuntu Docker container.
 
 In Windows:
 
@@ -91,13 +94,32 @@ In Ubuntu:
   * `npm --version` to check
   * `npm install -g latest`
 
+## Final Steps
+
+If you haven't already, establish the [username](https://docs.github.com/en/get-started/getting-started-with-git/setting-your-username-in-git?platform=mac) and email address git should associate with your commits
+
+You can set these per repository, or set them globall on your system for all repositories and override them as needed.  Here's the commands to set globally
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "yourusername@yourprovider.com"
+```
+
+Now verify it was set:
+
+```bash
+# If you set global - all repos
+cat ~/.gitconfig
+
+# If you set local - current repo
+cat .git/config
+```
+
 At this point your system is ready for you to `create a new project`, or `setup an existing project`
 
 # Create a New Geoprocessing Project
 
 Assuming [initial system setup](#initial-system-setup) is complete.
-
-First, establish a safe place to keep your code.  [Create a new Github repository](https://github.com/new) called `fsm-reports-test` (change to your own name as appropriate). When creating, do not initialize this repository with any files like a README.
 
 This tutorial now walks through generating a new geoprocessing project codebase and committing it to Github.
 
@@ -145,71 +167,121 @@ Now paste the URL of the github repository you created in the first step
 ? Source code repository location https://github.com/[YOUR_USERNAME_OR_ORG]/fsm-reports-test
 ```
 
-Now provide your user information that establishes you as the author
+You will then be asked for the name and email that establishes you as the author of this project.  It will default to your git settings.  Change it as you see fit for establishing you as the author of the project.
 
 ```text
 ? Your name Alex
 ? Your email alex@gmail.com
-? Organization name (optional) 
 ```
 
-Choose an open source license.  A license is not required.  Skipping will default it to being closed source "All rights reserved"
+Now provide your organization name associated with authoring this project
 
 ```text
-? Choose a license. MIT
+? Organization name (optional)
 ```
 
-Choose an AWS region you would like to deploy the project. The most common is to choose `us-west-1` or `us-east-1`, the US coast closes to the project location.  In some circumstances it can make sense to choose locations in Europe, Asia, Australia, etc. but in practice it's usually not necessary.
+Choose a software license.  [SeaSketch](https://github.com/seasketch/next/blob/master/LICENSE) and [Geoprocessing](https://github.com/seasketch/geoprocessing/blob/dev/LICENSE) both use BSD-3 (the default choice).  If you are not a member of SeaSketch you are not required to choose this.  In fact, you can choose `UNLICENSED` meaning proprietary or "All rights reserved" by you, the creator of the work.
 
 ```text
-? What AWS region would you like to deploy functions in? us-west-1
+? What software license would you like to use? BSD-3-Clause
 ```
 
-Now enter the bounding box extent of your projects planning area.  For marine planning projects this is typically the extent of the EEZ.
-
-If you have an EEZ polygon boundary dataset, you can lookup the extent in QGIS. Or, to come up with some rough numbers, use the [coordinate display](https://tools.geofabrik.de/calc/#type=geofabrik_standard&bbox=5.538062,47.236312,15.371071,54.954937&tab=1&proj=EPSG:4326&places=2) tool from GeoFabrik to identify the bounding box of your planning area.  Use the values from the `Osmosis Copy` section for the top, bottom, left, and right values.  You can change these values later after they are written to `src/project/basic.json` in your project directory.
+Choose an AWS region you would like to deploy the project. The most common is to choose `us-west-1` or `us-east-1`, the US coast closest to the project location.  In some circumstances it can make sense to choose locations in Europe, Asia, Australia, etc. that are even closer but in practice this usually doesn't make a significant difference.
 
 ```text
-? What is the projects minimum latitude in degrees (bottom)? (-180.0 to 180.0) -1.174
-? What is the projects maximum latitude in degrees (top)? (-180.0 to 180.0) 13.45
-? What is the projects minimum longitude in degrees (left)? (-180.0 to 180.0) 135.31
-? What is the projects minimum longitude in degrees (right)? (-180.0 to 180.0) 165.68
+? What AWS region would you like to deploy functions in?
 ```
 
-The answers to the next questions provide useful nouns for use in report display
+Now enter the type of planning area for your project.  Choose Exclusive Economic Zone which is the area from the coastline to 200 nautical miles that a country has jurisdiction over.
+
+```text
+? What type of planning area does your project have? Exclusive Economic Zone (EEZ)
+```
+
+Since you selected EEZ, it will now ask what countries EEZ to use.  Choose Micronesia
+
+```text
+? What countries EEZ is this for? Micronesia.
+```
+
+If you answered `Other` to type of planning area it will now ask you for the name of this planning area.
 
 ```text
 ? What is the name of the country/site/planning area? (e.g. Samoa) Micronesia
-? Is there a possessive form of this name? (e.g. Samoan) Leave blank if not Micronesian
 ```
 
-Finally, there are templates available that provide functions and reports for specific use cases.  Currently, these templates are out of date and need an update.  You can skip them.  Stay tuned for more there.
+You will then be asked for a possessive form of this name, which should be an established term used to define this place and possibly its inhabitants and those that associate with it.
 
 ```text
-? What templates would you like to install? (you can always add them later) 
+?  Your planning area name is Alhucemas Islands. Is there a possessive name for this place? (e.g. possessive form of Samoa is Samoan) Leave blank if not
 ```
 
-Once complete your project will have been created in your home directory, `~/src/fsm-reports`.
+Finally, you will be asked to choose a starter template.  Choose `template-ocean-eez`. It will come with some features out of the box that are designed for EEZ planning.  `template-blank-project` is a barebones template and let's you start almost from scratch.
+
+```text
+? What starter-template would you like to install?
+  template-blank-project - blank starter project
+❯ template-ocean-eez - template for ocean EEZ planning project
+```
+
+After pressing Enter, your project will finish being created and installing all dependencies in `~/src/fsm-reports`.
+
+## Blank starter project
+
+Note, if you had selected `Blank starter project` as your template, it would then ask you for the bounding box extent of your projects planning area, in latitude and longitude.
+
+```text
+? What is the projects minimum longitude (left) in degrees (-180.0 to 180.0)?
+? What is the projects minimum latitude (bottom) in degrees (-180.0 to 180.0)?
+? What is the projects maximum longitude (right) in degrees (-180.0 to 180.0)?
+? What is the projects maximum latitude (top) in degrees (-180.0 to 180.0)?
+```
+
+The bounding box can be used to represent the area that users will draw shapes. It can be used as a boundary for clipping, to generate examples sketches, and as a window for fetching from global datasources.
+
+There are a couple of ways you can figure the bounding box extent out:
+
+* If you have a polygon or raster dataset representing the extent of your project, you can lookup the extent in QGIS under [layer properties](https://docs.qgis.org/3.22/en/docs/user_manual/working_with_vector/vector_properties.html#information-properties).
+* Use the [coordinate display](https://tools.geofabrik.de/calc/#type=geofabrik_standard&bbox=5.538062,47.236312,15.371071,54.954937&tab=1&proj=EPSG:4326&places=2) tool from GeoFabrik to identify the bounding box of your planning area.  Use the values from the `Osmosis Copy` section for the top, bottom, left, and right values.
+* Use Google Maps and click on a location in the bottom left of your planning area.  It will display a coordinate in the order (min latitude, min, longitude).  Enter these numbers one at atime. Then click on a location in the rop right of your planning area.  It will display a coordinate in the order (max latitude, max longitude).  Enter these numbers one at a time.
+
+The reason you will need to define a bounding box is so that any preprocessing or geoprocessing functions that use global datasets can Just keep in mind that this bounding box should encompass the area that users are allowed to draw.
+
+# Re-open as workspace and save your work
+
+To take full advantage of VSCode you will need to open your new project and establish it as a workspace.
+
+Type `Command-O` on MacOS or `Ctrl-O` on Windows or just click `File`->`Open` and select your project under `[your_username]/src/fsm-reports-test`
+
+VSCode will re-open and you should see all your project files in the left hand file navigator.
+
+* Type `Command-J` (MacOS) or `Ctrl-J` (Windows) to reopen your terminal.  Make this a habit to have open.
 
 # Project Structure
 
+Now let's learn more about the structure of your new project
+
 ## Configuration Files
 
-Most of these files you can hand edit, with some noted exceptions.
+There are a variety of project configuration files.  Many have been pre-populated usings your answers to the initial questions.  You can hand edit most of these files later to change them, with some noted exceptions.
+
+The full country list, should you want to change the name our the bounding box extent, are located in Github
 
 * `package.json` - Javascript [package](https://docs.npmjs.com/cli/v9/configuring-npm/package-json) configuration that defines things like the project name, author, and third-party dependencies.  The [npm](https://docs.npmjs.com/cli/v6/commands) command is typically used to add, upgrade, or remove dependencies using `npm install`, otherwise it can be hand-edited.
 * `geoprocessing.json` - file used to register assets to be bundled for deployment.  If they aren't registered here, then they won't be included in the bundle.
 * `tsconfig.json` - contains configuration for the [Typescript](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) compiler
 * `project/` - contains project configuration files.  
   * `basic.json` - contains basic project configuration.
-    * bbox - the bounding box of the project as [bottom, top, left, right]
-    * noun - the name of the planning region (e.g. Micronesia)
-    * nounPossessive - the name of the planning region as a form of membership (e.g. Micronesian)
+    * `planningAreaType`: eez or other
+    * bbox - the bounding box of the project as [bottom, top, left, right].  This generally represents the area that users will draw shapes.  It can be used as a boundary for clipping, to generate examples sketches, and as a window for fetching from global datasources.
+    * `planningAreaName` - the name of the planning region (e.g. Micronesia)
+    * `planningAreaPossessive` - the name of the planning region as a form of membership (e.g. Micronesian)
+    * `externalLinks` - central store of links that you want to populate in your reports.
   * `datasources.json` - contains an array of one or more registered datasources, which can be global (url) or local (file path), with a format of vector or raster or subdivided.  Global datasources can be manually added/edited in this file, but local datasources should use the [import](#import-datasource) process.
   * `metrics.json` - contains an array of one or more metric groups.  Each group defines a metric to calculate, with one or more data classes, derived from one or more datasources, measuring progress towards a planning objective.  An initial boundaryAreaOverlap metric group is included in the file by default that uses the global eez datasource.
   * `objectives.json` - contains an array of one or more objectives for your planning process.  A default objective is included for protection of `20%` of the EEZ.
 
-The JSON objects in these files all follow a strict structure (schema) that must be maintained or you will get validation errors when running commands.
+The JSON objects in these files all follow strict naming and structure (schema) that must be maintained or you will get validation errors when running commands.  Adding additional undocumented properties may be possible, but is not tested.  The schemas are defined here:
 
 * [Basic](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/types/projectBasic.ts)
 * [Datasources](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/types/datasource.ts)
@@ -220,18 +292,20 @@ The JSON objects in these files all follow a strict structure (schema) that must
 ## Project Assets
 
 * `src/` - contains all source code
-  * `clients/` - UI clients defining report pages
-  * `components/` - UI building blocks of a report page
-  * `functions/` - contains preprocessor and geoprocessor functions that take input and return output.  Get bundled into AWS Lambda functions and run on-demand.
+  * `clients/` - report clients are React UI components that can be registered with SeaSketch and when given a sketch URL as input, are able to run the appropriate geoprocessing functions and display a complete report.  This can include multiple report pages with tabbed navigation.
+  * `components/` - components are the UI building blocks of report clients.  They are small and often reusable UI elements.  They can be top-level ReportPage components, ResultCard components within a page that invoke geoprocessing functions and display the results, or much lower level components like custom Table or Chart components.  You choose how to build them up into sweet report goodness.
+  * `functions/` - contains preprocessor and geoprocessor functions that take input (typicall sketch features) and return output (typically metrics).  They get bundled into AWS Lambda functions and run on-demand.
 
 A [ProjectClient](https://seasketch.github.io/geoprocessing/api/classes/geoprocessing.ProjectClientBase.html) class is available in `project/projectClients.ts` that, on import by your code, validates and provides quick access to all project configuration including methods that ease working with them.  It is often the first thing you'll see in functions and UI clients and is the bridge that connects your configuration with your code.
 
 ### Other
 
-* `node_modules` - contains all of the third-party dependencies added with `npm install`
+* `node_modules` - contains all of the npm installed third-party code dependencies defined in package.json
 * `README.md` - default readme file that becomes the published front page of your repo on github.com.  Edit this with information to help your users understand your project.  It could include information or sources on metric calculations and more.
 * `package-lock.json` - contains [cached metadata](https://docs.npmjs.com/cli/v9/configuring-npm/package-lock-json) on the 3rd party modules you have installed.  Updates to this file are made automatically and you should commit the changes to your repository at the same time as changes to your package.json.
 * `.nvmrc` - a lesser used config file that works with nvm to define the node version to use for this project.  If you use nvm to manage your node version as suggested then you can run `nvm use` in your project and it will install and switch to this version of node.
+
+To learn more, check out the [Architecture](/Architecture.md) page
 
 ## Templates
 
@@ -240,33 +314,125 @@ Templates are bite-sized bundles that can be installed into your project to get 
 Choose the templates you would like to install during `init` or you can add them later at any time by running:
 
 ```bash
-geoprocessing add:template
+npm run add:template
 ```
 
 This will copy template files directly into your project.  If there happens to be a naming collision, for example if you attempt to install a template twice, then you will get an error and the installation will stop.
 
-Available templates include:
 
-* [`gp-area`](packages/gp-area/README.md)
-* [`gp-clip-bbox`](packages/gp-clip-bbox/README.md)
-* [`gp-clip-ocean`](packages/gp-clip-ocean/README.md)
-* [`gp-raster-stats`](packages/gp-raster-stats/README.md)
+# Create Examples
 
-## Reopen VSCode in your new workspace
+## Using genRandomSketch
 
-VSCode will have much more features if you establish your new project directory as its workspace.
+A `genRandomSketch` script is available that will generate random Sketch polygons within the extent of your planning area.  This is useful for quickly generating sample data you can test your functions and clients with.
 
-Type `Command-O` on MacOS or `Ctrl-O` on Windows or just click `File`->`Open` and select your new project under `[your_username]/src/fsm-reports-test`
+Now run it without any arguments to generate a single Sketch polygon in the `examples/sketches` directory of your project.  Run it with an argument of `10` and it will generate a SketchCollection with 10 random Sketch polygons.
 
-VSCode will re-open and you should see all your project files in the left hand file navigator.
+```bash
+npm run ts-node data/scripts/genRandomSketch.ts
+npm run ts-node data/scripts/genRandomSketch.ts 10
+```
 
-* `Command-J` (MacOS) or `Ctrl-J` (Windows) to reopen your terminal.  Make this a habit to have open.
+Look closely at this sample data. Sketch and sketch collection's are just GeoJSON Feature and FeatureCollection's with some extra attributes.  Sketch collections are not technically valid GeoJSON but they are often passable as such in most tools.
 
-ToDo: add exploration of project directory config files - default datasources, metrics, objectives
+## Using SeaSketch export
+
+After setting up a SeaSketch project for your country, you can draw sketches and then export them by selecting a sketch and then selecting `Edig -> Export as GeoJSON`.  You can save this to the `examples/sketches` directory in your geoprocessing project and rename the file to match your sketch name, e.g. MySketch.json.
+
+You can read these sketches and use them to test your preprocessing and geoprocessing functions using utilities available [outside of the main geoprocessing library](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/scripts/testing/getExamples.ts):
+
+```javascript
+import {
+getExamplePolygonSketches,
+getExamplePolygonSketchCollections,
+getExamplePolygonSketchAll,
+} from "@seasketch/geoprocessing/scripts/testing";
+
+const sketches = getExamplePolygonSketches()
+const sketchCollections = getExamplePolygonSketchCollections()
+const sketchesAndCollections = getExamplePolygonSketchAll()
+```
+## Using genRandomFeature
+
+There are scenarios where you will want to work with plain GeoJSON objects instead of Sketch objects.  Preprocessing functions for example take a GeoJSON Feature as input and return another as output.  You can usually pass a sketch instead, but the 
+
+A `genRandomFeature` script is available that will generate random Feature Polygons within the extent of your planning area.  This is useful for quickly generating sample data you can test your functions and clients with.
+
+Now run it without any arguments to generate a single Sketch polygon in the `examples/sketches` directory of your project.  Run it with an argument of `10` and it will generate a SketchCollection with 10 random Sketch polygons.
+
+```bash
+npm run ts-node data/scripts/genRandomSketch.ts
+npm run ts-node data/scripts/genRandomSketch.ts 10
+```
+
+To do this you can populate the `examples/features` directory usingusing the `data/scripts/genRandomFeature` script, your GIS tool of choice, or draw your own polygons using [geojson.io](https://geojson.io)
+
+You can read these features and use them in your tests using:
+
+```javascript
+import {
+  getExampleFeatures,
+  getExampleFeaturesByName,
+} from "@seasketch/geoprocessing/scripts/testing";
+
+getExampleFeatures()
+getExampleFeaturesByName()
+```
+
+# Your first Preprocessing function
+
+Your new project comes with a `clipToOceanEez` preprocessor
+
+First learn [what is a preprocessor](Concepts/#preprocessing-functions)? [What is a datasource](Concepts/#datasources)?
+
+# Create a geoprocessing function
+
+Geoprocessing projects have a number of npm scripts available. Run `npm run create:function`, and choose "Geoprocessing" for the function type. After following the prompts a template function implementation and unit test file will appear under `src/functions`, as well as a new entry in `geoprocessing.json`. Run `npm test` to run these new unit tests against your examples and verify the initialization of the project if you'd like.
+
+To implement the geoprocessing function, modify the template to incoporate new spatial operations or data. The framework expects your function to accept a Sketch or Sketch Collection (GeoJSON will certain required properties), and it can return any json-serializable object. It can be very helpful to implement a Typescript interface definition to help debug your function and aid the development of the report client ui, and the template includes such a definition to start with.
+
+# Create a report UI client
+
+Client report UI's are React components that run in iframes within SeaSketch. To generate a new report, run `npm run create:client`. This will create a template under `src/clients/` along with a simple unit test and entry in `geoprocessing.json`. 
+
+The framework uses [Storybook](https://storybook.js.org/) to provide a environment to test your client using the results of your geoprocessing functions run on `examples/sketches`. To start, run `npm run storybook`. Be sure to run `npm test` to generate or update test outputs before using the storybook.
+
+# Build your project
+
+A `build` of your application packages it for deployment so you don't have to build it until you are ready.  Specifically it:
+
+* Checks all the Typescript code to make sure it's valid and types are used properly.
+* Transpiles all Typescript to Javascript
+* Bundles UI report clients into the `.build-web` directory
+* Bundles geoprocessing and preprocessing functions into the `.build` directory.
+
+Before you build, you should `npm run test` and make sure all tests are passing and the output of smoke tests hasn't changed unexpectedly.
+
+To build your application run the following:
+
+```bash
+npm run build
+```
+
+## Debugging build failure
+
+If the build step fails, you will need to look at the error message and figure out what you need to do.  Did it fail in building the functions or the clients?  99% of the time you should be able to catch these errors sooner.  If VSCode finds invalid Typescript code, it will warn you with files marked in `red` in the Explorer panel or with red markes and squiggle text in any of the files.
+
+If you're still not sure try some of the following:
+
+* Run your smoke tests, see if they pass
+* When was the last time your build did succeed?  You can be sure the error is caused by a change you made since then either in your project code, by upgrading your geoprocessing library version and not migratin fully, or by changing something on your system.
+* You can stash your current changes or commit them to a branch so they are not lost.  Then sequentially check out previous commits of the code until you find one that builds properly.  Now you know that the next commit cause the build error.
+
 
 ## Commit Initial Code To Github
 
-In your VSCode terminal, make sure you are in your projects top-level directory.  A shorthand way to do this is `cd ~/src/fsm-reports-test`.  Now enter the following commands to establish your project as a git repository, connect it to your Github repository you created as a remote called "origin", and finally push your code up to origin.
+Now we'll establish a remote place to store your code as a checkpoint and to allow you to collaborate on it with others.
+
+* [Create a new Github repository](https://github.com/new) called `fsm-reports-test` (you can pick your own name but the tutorial will assume this name). When creating, do not initialize this repository with any files like a README.
+* In your VSCode terminal, make sure you are in your projects top-level directory.  A shorthand way to do this is `cd ~/src/fsm-reports-test`.
+
+Now enter the following commands to establish your project as a git repository, connect it to your Github repository you created as a remote called "origin", and finally push your code up to origin.
 
 ```bash
 git init
@@ -563,49 +729,6 @@ If the import fails, try again double checking everything.  It is most likely on
 * You aren't running Docker Desktop (required for running GDAL commands)
 * You provided a source file path that doesn't point to a valid dataset
 * You aren't using a file format supported by GDAL
-
-# Create a Preprocessing function
-
-ToDo: using global eez and land datasources
-
-# Create a geoprocessing function
-
-Geoprocessing projects have a number of npm scripts available. Run `npm run create:function`, and choose "Geoprocessing" for the function type. After following the prompts a template function implementation and unit test file will appear under `src/functions`, as well as a new entry in `geoprocessing.json`. Run `npm test` to run these new unit tests against your examples and verify the initialization of the project if you'd like.
-
-To implement the geoprocessing function, modify the template to incoporate new spatial operations or data. The framework expects your function to accept a Sketch or Sketch Collection (GeoJSON will certain required properties), and it can return any json-serializable object. It can be very helpful to implement a Typescript interface definition to help debug your function and aid the development of the report client ui, and the template includes such a definition to start with.
-
-# Create a report UI client
-
-Client report UI's are React components that run in iframes within SeaSketch. To generate a new report, run `npm run create:client`. This will create a template under `src/clients/` along with a simple unit test and entry in `geoprocessing.json`. 
-
-The framework uses [Storybook](https://storybook.js.org/) to provide a environment to test your client using the results of your geoprocessing functions run on `examples/sketches`. To start, run `npm run storybook`. Be sure to run `npm test` to generate or update test outputs before using the storybook.
-
-# Build your project
-
-A `build` of your application packages it for deployment so you don't have to build it until you are ready.  Specifically it:
-
-* Checks all the Typescript code to make sure it's valid and types are used properly.
-* Transpiles all Typescript to Javascript
-* Bundles UI report clients into the `.build-web` directory
-* Bundles geoprocessing and preprocessing functions into the `.build` directory.
-
-Before you build, you should `npm run test` and make sure all tests are passing and the output of smoke tests hasn't changed unexpectedly.
-
-To build your application run the following:
-
-```bash
-npm run build
-```
-
-## Debugging build failure
-
-If the build step fails, you will need to look at the error message and figure out what you need to do.  Did it fail in building the functions or the clients?  99% of the time you should be able to catch these errors sooner.  If VSCode finds invalid Typescript code, it will warn you with files marked in `red` in the Explorer panel or with red markes and squiggle text in any of the files.
-
-If you're still not sure try some of the following:
-
-* Run your smoke tests, see if they pass
-* When was the last time your build did succeed?  You can be sure the error is caused by a change you made since then either in your project code, by upgrading your geoprocessing library version and not migratin fully, or by changing something on your system.
-* You can stash your current changes or commit them to a branch so they are not lost.  Then sequentially check out previous commits of the code until you find one that builds properly.  Now you know that the next commit cause the build error.
 
 # Deploy your project
 

@@ -1,33 +1,50 @@
+# Spatial Planning
 
-The geoprocessing framework is designed to be integrated with a platform like SeaSketch, allowing a user to quickly create and iterate on a spatial design, receiving feedback on how well it meets planning objectives.
+A SeaSketch planning process typically does the following:
 
-![System Model](img/SystemModel.jpg "System Model")
-# Planning Process
+![System Model](img/SystemModelBasic.jpg "System Model Basic")
 
-`Goal` - aka vision, aim, or long-term objectives. These are general summaries of the desired future state of an area.
+1. Captures user input in the form of spatial features (sketches) with attributes (e.g. allowed activities, notes, etc.).  Sketches are then organized into proposals (sketch collections).
+2. Provides feedback (reports) on how well sketches and sketch collections meet measurable planning objectives and their targets (using geoprocessing functions).
+3. Users then share and iterate on their designs until the group together can make proposals, narrow them down, and come to a decision.
 
-[`Objective`](https://seasketch.github.io/geoprocessing/api/modules/geoprocessing.html#Objective) - aka purpose.  These are specific statements that describe how the goal will be reached.  What will be measured to assess that the objective has been met.
+The project goal is met if all measurable objectives are met and the proposal is legally viable.
+
+The `core SeaSketch platform` is designed to accomplish #1 and #3.  The `geoprocessing framework` is primarily used to accomplish #2, as well as #1 (using preprocessing functions).  The two systems work together to provide an end-to-end spatial planning solution.
+
+What's unique about the geoprocessing framework is it's flexibility.  It's not one-size-fits-all.  A developer can create custom reports through code starting with a template.
+
+# Where to start
+
+A geoprocessing project starts with a design phase, using something like this [planning tool design template](https://docs.google.com/document/d/1Qe7pZYmwg7ggRY9ocu3tpdTQkvuIHMr38wLxrjSitpU/edit?usp=sharing).
+
+Here's some core terms and concepts:
+
+* `MPA` - [marine protected area].  Protected areas of seas, oceans, estuaries. (https://en.wikipedia.org/wiki/Marine_protected_area)
+
+* `Goal` - also known as vision or aim. These are general summaries of the desired future state of an area.
+
+  * Example - Protect biological diversity, productivity, and ecological function across all habitat types
+
+* [`Objective`](https://seasketch.github.io/geoprocessing/api/modules/geoprocessing.html#Objective) - aka purpose.  These are specific statements that describe how the goal will be reached and are typically measurable or quantifiable in some way.
+
+  * Example - Designate a minimum of 20% of the EEZ as fully protected no-take Marine Protected Areas.
 
 * `Target` - The measurement to reach to say that an objective has been met.
 
-An example of an objective with target is:
+  * Example - 20% of the EEZ
 
-```json
-{
-  "objectiveId": "eez",
-  "shortDesc": "EEZ Objective",
-  "target": 0.3,
-  "countsToward": {
-      "Fully Protected Area": "yes"
-  }
-}
-```
+Datasources are then gathered that can be used to measure progress towards an objective.  For example:
 
-It's an objective to target protection of at least `30%` of the `eez` boundary, which is defined as the shoreline out to 200 nautical miles.
+* A polygon boundary of a countries Exclusive Economic Zone is used to measure what % of the EEZ a proposed area covers.
+* A coral reef dataset can be used to measure whether a proposed area covers at least 50% of each coral type.
+* A geomorphology dataset can be used to measure whether a proposed area covers at least 20% of each seabottom type.
+
+Planning processes may leverage a `classification system` for defining what levels of protection can be assigned to proposed areas. They then decide what protection levels are required at minimum to count towards meeting a planning objective.  Marine Protected Areas or MPA's for example have multiple [classification schemes](https://docs.google.com/document/d/1i0baxgK8JEUjtU8mnzFiG5VB_gO8lmxCrAtJ5rltk30/edit?usp=sharing) to choose from.
 
 # Sketching
 
-The core SeaSketch platform allows users to create and collaborate on the design of the following entities.  They are the main input to a geoprocessing project for processing and display of reports.
+The core SeaSketch platform allows users to create and collaborate on the design of areas or features.  They are the main input to a geoprocessing project for processing and display of reports.
 
 ## Sketch
 
@@ -189,14 +206,33 @@ A [Sketch Collection](https://seasketch.github.io/geoprocessing/api/interfaces/g
 }
 ```
 
+# Objectives
+
+Each planning [objective](https://github.com/seasketch/geoprocessing/blob/d633b202a855689655032bdb290e036f2733b33d/packages/geoprocessing/src/types/objective.ts) defines a target and 1 or more protection levels that count towards that target. The default protection level is `Fully Protected Area` which means no activities are allowed.  You can learn more about MPA [classification schemes](https://docs.google.com/document/d/1i0baxgK8JEUjtU8mnzFiG5VB_gO8lmxCrAtJ5rltk30/edit?usp=sharing)
+
+In the geoprocessing framework, objectives are structured as follows:
+
+```json
+{
+  "objectiveId": "eez",
+  "shortDesc": "EEZ Objective",
+  "target": 0.2,
+  "countsToward": {
+      "Fully Protected Area": "yes"
+  }
+}
+```
+
+This is an objective to target protection of at least `20%` of the `eez` boundary, which is defined as the shoreline out to 200 nautical miles.  A proposed area must be classified as a `Fully Protected Area` to count towards this objective.
+
 # Metrics
 
 ## Metric Types
 
-There are 6 [types](https://github.com/seasketch/geoprocessing/blob/d633b202a855689655032bdb290e036f2733b33d/packages/geoprocessing/src/types/metricGroup.ts#L6) of metrics to date and they all came out of the need to measure the overlap between a feature (usually a sketch) and another set of features (represented by a class of data, whether vector or raster).  Defining metric types allows the framework to look at a metric measurement and know how to work with and display it in reports.
+There are 6 [types](https://github.com/seasketch/geoprocessing/blob/d633b202a855689655032bdb290e036f2733b33d/packages/geoprocessing/src/types/metricGroup.ts#L6) of metrics provided out-of-the-box and they all came out of the need to measure the overlap between a feature (usually a sketch) and another set of features (represented by a class of data, whether vector or raster).  Defining metric types allows the framework to look at a metric measurement and know how to work with and display it in reports.
 
 * `areaOverlap` - the area of overlap between features and a sketch.
-  * Example - a sketch overlaps with 100,000 square meters of a countries EEZ boundary.  The `areaOverlap is `100000`.
+  * Example - a sketch overlaps with 100,000 square meters of a countries EEZ boundary.  The areaOverlap is `100000`.
 * `areaOverlapPerc` - the percent of the total area of all features that a sketch overlaps with.
   * Example - assume there are 100 features totaling 1000 square meters and a sketch overlaps with 250 square meters of those meters, then the % overlap value is `25%`.
 * `countOverlap` - count of features that a sketch overlaps with.
@@ -212,7 +248,7 @@ There are 6 [types](https://github.com/seasketch/geoprocessing/blob/d633b202a855
 
 ## Metric Group
 
-A [MetricGroup](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/types/metricGroup.ts#L11) represents a specific metric for your project, with a base metric type, and one or more data classes.
+A [MetricGroup](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/types/metricGroup.ts#L11) represents a specific metric for your project, with a base metric type, and one or more data classes.  Think of it as a unifying object, that pulls everything together.
 
 * [DataClass](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/types/dataclass.ts#L8) - represents a single class of data.  It ties it to an underlying datasource, and holds attributes used for displaying the class in user interfaces.
 
@@ -248,13 +284,13 @@ The following is an example of a MetricGroup:
 }
 ```
 
-It defines a `boundaryAreaOverlap` metric of type `areaOverlap`, which represents the area of overlap between a sketch and a given boundary polygon or multipolygon.  In this case 3 different boundaries are configured as data classes:
+This defines a `boundaryAreaOverlap` metric of type `areaOverlap`, which we define to represent the area of overlap between a sketch and a given boundary polygon or multipolygon.  In this case 3 different boundaries are configured as data classes:
 
 * eez - 0-200 nautical miles
 * offshore - typically 12-200 nautical miles
 * nearshore - typically 0-12 nautical miles, aka territorial sea boundary.
 
-Each data class has their own datasource (though one top-level datasource could be used instead), providing the spatial extent of that boundary for metric calculation.  Each data class is tied to its own planning objective, and its own layer published on the map as a visual representation of its spatial extent.
+In thise case, each data class has their own datasource, each of which contains a polygon boundary.  A single top-level datasource could also be used, with classes defined using an attribute, if the data happened to be structured that way.  Each data class is tied to its own planning objective, and its own layer published on the map as a visual representation of its spatial extent.
 
 ## Metric Value
 
@@ -331,21 +367,13 @@ Internal:
 
 ## External Datasources
 
-External [vector](https://seasketch.github.io/geoprocessing/api/modules/geoprocessing.html#ExternalVectorDatasource) and [raster](https://seasketch.github.io/geoprocessing/api/modules/geoprocessing.html#ExternalRasterDatasource) datasources are published on the Internet, external to the geoprocessing project and its [stack](#geoprocessing-stack).  This is commonly used for what are called global datasets that any geoprocessing project can use.
+External [vector](https://seasketch.github.io/geoprocessing/api/modules/geoprocessing.html#ExternalVectorDatasource) and [raster](https://seasketch.github.io/geoprocessing/api/modules/geoprocessing.html#ExternalRasterDatasource) datasources are published on the Internet, external to the geoprocessing project and its stack.  This is commonly used for what are called `global` datasets that any geoprocessing project can use.
 
-This example is for a global `land` datasource published by OpenStreetmap.  It was published external to the geoprocessing project as [subdivided](https://github.com/seasketch/union-subdivided-polygons) polygons.
+Global datasets are published independently and available for use in each project.  They include:
 
-```json
-{
-    "datasourceId": "global-clipping-osm-land",
-    "geo_type": "vector",
-    "formats": [
-      "subdivided"
-    ],
-    "classKeys": [],
-    "url": "https://d3p1dsef9f0gjr.cloudfront.net/"
-}
-```
+* `eez_union_land` (version 3, based on EEZ version 11).  This is the union of world country boundaries and Exclusive Economic Zones (EEZs) which are 200 nautical miles .  This allows a polygon be clipped to the outer EEZ boundary without using the Marine Regions interpretation of the shoreline which can be very coarse - https://marineregions.org/downloads.php
+
+* `osm_land` (latest snapshot at time of download).  Derived from OpenStreetMap ways tagged with natural=coastline.  Uses the OSMCoastline program to assembline a single contigous polygon dataset.
 
 ## Internal Vector Datasource
 
@@ -406,40 +434,3 @@ An [internal raster datasource]()
     "src": " data/src/Data_Received/EmLab/offshore/inputs/features/photic_zone.tif"
 }
 ```
-
-# Geoprocessing Stack
-
-A geoprocessing project at its heart is made up of geospatial functions and UI building blocks that combine to create reports.  A project gets deployed as a single monolithic [GeoprocessingStack](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/scripts/aws/GeoprocessingStack.ts#L58) using AWS CloudFormation.
-
-## Preprocessing Functions
-
-The SeaSketch platform executes a preprocessing function every time a user finishes drawing their sketch.
-
-![Shape Draw](img/ShapeDraw.png "Shape Draw")
-Drawing new sketch
-
-![Preprocessor Success](img/PreprocessorSuccess.png "Preprocessor Success")
-Preprocessor successfully removed inner portion of sketch
-
-[Preprocessing](https://seasketch.github.io/geoprocessing/api/classes/geoprocessing.PreprocessingHandler.html#func) functions are published by a geoprocessing project, and take a GeoJSON Feature or Sketch, validates it, potentially transforms it to make it usable in a planning process, and then returns the result.  Common transformations include clipping a sketch to planning boundaries (e.g. EEZ, land, territorial sea).
-
-[Offshore boundary intersect example](https://github.com/seasketch/fsm-reports/blob/main/src/functions/clipToOceanOffshore.ts)
-
-Preprocessing funtions are wrapped into a [PreprocessingHandler](https://seasketch.github.io/geoprocessing/api/classes/geoprocessing.PreprocessingHandler.html) which allow them to be deployed as Lambda functions, with some additional metadata for integration with SeaSketch (name, description), and a configurable amount of memory and processing power.
-
-## Geoprocessing Clients
-
-When a SeaSketch user clicks to "View Reports" in the core platform for their Sketch or SketchCollection, it opens an iFrame in the users sidebar and loads the appropriate report client published by the geoprocessing project.
-
-![View Report](img/ViewReport.png "View Report")
-Viewing sketch report
-
-A report client is a React component, and it is usually made up of one or more report pages, each with one or more report sections.  Typically, each of those report sections has a geoprocessing written for it.  The report client is respsonsible for running all of the functions and displaying the results as they come back.
-
-## Geoprocessing Functions
-
-[Geoprocessing](https://seasketch.github.io/geoprocessing/api/classes/geoprocessing.GeoprocessingHandler.html#func) functions take a GeoJSON Feature or Sketch, whether singular or a collection, and perform geospatial operations on it and return a result.  The result can take any form but typically are [metrics](#metrics).
-
-[Boundary overlap example](https://github.com/seasketch/fsm-reports/blob/main/src/functions/boundaryAreaOverlap.ts#L23)
-
-Geoprocessing functions are wrapped into a [GeoprocessingHandler](https://seasketch.github.io/geoprocessing/api/classes/geoprocessing.GeoprocessingHandler.html) which allow them to be deployed as Lambda functions, with some additional metadata for integration with SeaSketch (name, description), and a configurable amount of memory and processing power.

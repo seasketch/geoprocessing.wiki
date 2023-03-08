@@ -25,7 +25,7 @@ If the escape hatches above aren't enough, it is possible to skip the use of `da
 
 # I need to extend the base types or code
 
-Most things exported via the `client-core` and `client-ui` modules can be extended in `project-space`, whether it's UI component, base types, or utility functions.  Here are some examples to get your started.
+Most things exported via the `client-core` and `client-ui` modules can be extended in `project-space`, whether it's UI components, base types/schemas, or utility functions.  Here are some examples to get you started.
 
-* The [rbcs](https://github.com/seasketch/geoprocessing/tree/dev/packages/geoprocessing/src/rbcs) module is a great example of extending all of these to create things specific to use of the `regulation-based classification system`.  
+* The [rbcs](https://github.com/seasketch/geoprocessing/tree/dev/packages/geoprocessing/src/rbcs) module is a great example of extending all of these to create things specific to use of the `regulation-based classification system`.
 * The ClassTable component is an extension of the base[Table](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/components/table/Table.tsx) component, capable of displaying metrics for one or more classes of data.  And you can layer this multiple levels deep as the [SketchClassTable](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/components/table/SketchClassTable.tsx) component is an extension of the [ClassTable](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/src/components/table/ClassTable.tsx) component, capable of displaying metrics for all classes, for a SketchCollection with one or more sketches.

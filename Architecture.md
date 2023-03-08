@@ -10,13 +10,7 @@
 
 The geoprocessing library is modeled after [create-react-app](https://github.com/facebook/create-react-app) in that it allows a new project to be generated with a single command.
 
-It does this by publishing a CLI via the [geoprocessing](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/package.json#L45) script registered using the [bin](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#bin) field.
-
-```json
-"geoprocessing": "dist/scripts/geoprocessing.js"
-```
-
-This runs the geoprocessing [script](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/scripts/geoprocessing.ts), which publishes a variety of commands.
+It publishes a CLI (command line interface) via the `geoprocessing` command [registered](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/package.json#L45), which runs the accompanying [script](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/scripts/geoprocessing.ts), which publishes all of the CLI commands.
 
 The [init](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/scripts/init/init.ts) command is runnable using `npx` without installing the geoprocessing library (see Tutorials).  The init command [creates a new project](https://github.com/seasketch/geoprocessing/blob/dev/packages/geoprocessing/scripts/init/createProject.ts) using the [base-project](https://github.com/seasketch/geoprocessing/tree/dev/packages] as a template followed by merging in one of the available [templates](https://github.com/seasketch/geoprocessing/tree/dev/packages).
 

@@ -348,8 +348,9 @@ To do this it:
 - Fetches the manifest from the root of the published project and finds the URL of the given function name, which is to the published Lambda function.
 - If its an sync geoprocessing function it calls out to the function and waits for the result.
 - If its an async geoprocessing function then it receives back a task ID and an estimate of how long it will take, and subscribes to the project web socket, listening for the task to be complete.  The hook caller is provided with an updated estimate of how long the task will take so that it can give a better indication to the user.
+- In either case, a `cacheKey` is usually provided by the hook, which is used server-side as the unique ID to cache the result in DynamoDB, and to notify via websocket the result is ready.
 - Once the task is complete the hook calls a final time to the Lambda function synchronously, with `checkCacheOnly` parameter set, and receives back the result from the DynamoDB cache.
-- The result is then stored in the local in-memory cache, for easy lookup should the geoprocessing function get called multiple times in a single session.
+- The result is then stored in the local in-memory cache, using the `cacheKey`, for easy lookup should the geoprocessing function get called multiple times in a single session.
 - The result is finally returned by the useFunction hook for the caller (usually ResultsCard) to display the result.
 
 ### 6. Geoprocessing Handler

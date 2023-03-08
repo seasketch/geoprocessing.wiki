@@ -41,17 +41,17 @@ You will interact with a number of building blocks when creating a `geoprocessin
 * [VS Code](https://code.visualstudio.com/) - provides an integrated development environment (IDE) for managing a geoprocessing project including code editing, command-line terminal, Github integration, and more.
 * [Amazon Web Service (AWS)](https://aws.amazon.com/what-is-aws/) - AWS is the cloud service provider that ultimately hosts your geoprocessing project and integrates with a SeaSketch project to run reports on demand.  It provisions the necessary storage, compute and database infrastructure automatically using [CDK](https://aws.amazon.com/cdk/).
 
-## Known Limitations
+# Known Limitations
 
-### Javascript-only
+## Javascript-only
 
-- The current version of the library only supports spatial libraries written in Javascript.  This includes [Turf JS](http://turfjs.org/), [Geoblaze](https://geoblaze.io/), [cheap-ruler](https://github.com/mapbox/cheap-ruler) and anything else you can find.  There is discussion about supporting any analysis that can be packaged into a Docker container now that Lambda has [added container support](https://aws.amazon.com/blogs/aws/new-for-aws-lambda-container-image-support/).  This will be done as need arises.
+* The current version of the library only supports spatial libraries written in Javascript.  This includes [Turf JS](http://turfjs.org/), [Geoblaze](https://geoblaze.io/), [cheap-ruler](https://github.com/mapbox/cheap-ruler) and anything else you can find.  There is discussion about supporting any analysis that can be packaged into a Docker container now that Lambda has [added container support](https://aws.amazon.com/blogs/aws/new-for-aws-lambda-container-image-support/).  This will be done as need arises.
 
-### WGS84
+## WGS84
 
-- Geoprocessing functions in this library currently only support GeoJSON data in the World Geodetic System 1984 (WGS 84) [WGS84] datum (aka Lat/Lon), with longitude and latitude units of decimal degrees.
+* Geoprocessing functions in this library currently only support GeoJSON data in the World Geodetic System 1984 (WGS 84) [WGS84] datum (aka Lat/Lon), with longitude and latitude units of decimal degrees.
 
-### Calculation Error
+## Calculation Error
 
 Since the data is spherical (WGS84), most geoprocessing functions in this library (particularly [Turf.JS](http://turfjs.org/docs/#distance)) measure distance and area by approximating them on a sphere.  Algorithms are typically chosen that strike a balance between speed and accuracy.  So choose accordingly.  That said:
 

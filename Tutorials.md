@@ -1414,6 +1414,36 @@ This should give you the sense that you can create different report clients for 
 
 Create a sketch and run your reports to make sure it all works!
 
+## Upgrading your project
+
+First, make sure you don't have any unsaved work.  Then run the upgrade script.
+
+```bash
+npm run upgrade
+```
+
+- Review the code changes made to your project.  If you have made customizations to any scripts or config files, you may need to recover those changes now.
+- Check the [release notes](https://github.com/seasketch/geoprocessing/releases) for any additional required steps.
+
+Run the following and verify your reports are working as expected:
+```bash
+npm install
+npm test
+npm storybook
+npm run build
+```
+When ready re-deploy your project as normal.
+
+```bash
+npm run deploy
+```
+
+If you are seeing errors or unexpected behavior, try any one of the following steps:
+- Rebuild dependencies: `rm -rf node_modules && rm package-lock.json && npm install`
+- Reimport all datasources: `npm run reimport:data`
+- Republish all datasources: `npm run publish:data`
+- Clear AWS cache: `npm run clear-all-results`
+
 # Additional Tutorials
 
 ## Creating a geoprocessing function

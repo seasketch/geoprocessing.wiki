@@ -1,25 +1,53 @@
 # Migration Guide
 
-Instructions to migrate existing geoprocessing projects to next version.
+Instructions to migrate existing geoprocessing projects to newer versions.
 
-[NPM](https://www.npmjs.com/package/@seasketch/geoprocessing) is the source of truth for each version.
+## Initial upgrade
 
-When you create a geoprocessing project, it will be pinned to a specific version of the geoprocessing library in package.json. If all you need to do is update to the latest version you can run:
+An existing project will be pinned to a specific version of the geoprocessing library in package.json, under `devDependencies`. To update to the latest version you can simply run:
 
 ```bash
 npm update @seasketch/geoprocessing@latest
+npm install
+npm run upgrade
 ```
 
-But in many cases you will need to do some manual migration steps
+If you are upgrading to a new major version (e.g 6.1.x to 7.0.x), then there will be breaking changes that may affect your project.  It is suggested that you upgrade only one major version at a time if there are significant manual steps required to migrate your project. If you need to upgrade 2 or more major versions, consider simply creating a new project from scratch, them migrating everything over one at a time (datasources, metric groups, functions and report clients).
+
+After upgrading you should always rerun your tests and storybook to verify everything is working properly and test output changes are as expected.
+
+```bash
+npm test
+npm run storybook
+```
+
+Make sure to commit all of your changes to your git repo, and re-deploy your project to AWS when ready.
+
+```bash
+npm run build
+npm run deploy
+```
+After deploy, you may also need to reimport and republish all of your datasources using `reimport:data` and `publish:data` commands.  Follow the steps for your particular migration below.
+
+## Test Stack
+
+If you'd like to deploy to a test stack first, alongside your existing production stack, to make sure everything is working properly:
+
+* Change the `name` field of your project in package.json (e.g. `"name": "my-reports"` becomes `"name": "my-reports-7x".
+* Then `npm run build` and `npm run deploy`.  This will deploy to a new AWS CloudFormation stack, separate from your production stack.
+* Once deployed, repoint your existing sketch classes to the new geoprocessing service, or create separate "admin only" sketch classes that point to your new test service.  Make sure that all required sketch class attributes are in place.
+* When you are ready to update production, change the `name` in package.json back, and rerun `build` and `deploy`.
 
 ## 6.x to 7.x
 
-Numerous updates are required, including a number of breaking changes.  See the fsm-reports [conversion] for a complete example.
+Numerous manual migration steps are required, including a number of breaking changes:
 
-Notable changes:
 - Testing framework switched from Jest to Vite
-- Use of new Node features (e.g. switch from __dirname to import.meta.dirname)
-- Switch to ES Module structure requiring code modifications
+- Required use of new Node features (e.g. switch from __dirname to import.meta.dirname)
+- Required use of ES Module structure and import style
+- Lambda functions are now maintained in one or more LambdaStack(s) nested within the root CloudFormation stack.  The number of nested stacks auto-scales as functions are added to the project (about 15-20 functions per LambdaStack).  This change typically will cause an error when re-deploying an existing project, because the logical ID's for lambda functions are unique and fixed and migrating functions from the root stack to a nested LambdaStack causes a `duplicate identifier` error.  If you see this error, the solution is to run `npm run destroy` to delete your stack first.  Then run `deploy` again.  You will need to `publish` your datasources again after deploy.  Follow the instructions up top for how to use a `test stack`
+
+See [fsm-reports](https://github.com/seasketch/fsm-nearshore-reports/pull/3) for a migration from 6.x to 7.x and [brazil-reports](https://github.com/seasketch/brazil-reports/pull/10) for migration from 3.x to 7.x which was done by starting with a freshly created project in a git branch and slowly migrating the datasources, metric groups, functions, and report clients over.
 
 ### Upgrade dev environment
 

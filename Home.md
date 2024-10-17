@@ -1,3 +1,5 @@
+The documentation in this wiki is now maintained at [https://seasketch.github.io/geoprocessing](https://seasketch.github.io/geoprocessing)
+
 Table of Contents
 
 * [Concepts](Concepts)
